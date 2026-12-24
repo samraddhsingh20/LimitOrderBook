@@ -55,10 +55,10 @@ def misses(table, counter):
 
 
 print(f"{len(throughput)} runs. Median of the runs (lowest to highest). Latency in ns.\n")
-print(f"{'':42}{'p50':>24}{'p99':>24}{'p99.9':>26}{'worst of all runs':>19}")
+print(f"{'':42}{'p50':>28}{'p99':>28}{'p99.9':>30}{'worst of all runs':>19}")
 for name, runs in latency.items():
-    print(f"{name:42}{show([r[0] for r in runs]):>24}{show([r[2] for r in runs]):>24}"
-          f"{show([r[3] for r in runs]):>26}{max(r[4] for r in runs):>19}")
+    print(f"{name:42}{show([r[0] for r in runs]):>28}{show([r[2] for r in runs]):>28}"
+          f"{show([r[3] for r in runs]):>30}{max(r[4] for r in runs):>19}")
 print(f"\nengine throughput, million commands/s: {show(throughput, 1)}")
 if queues:
     print(f"queue throughput, million items/s: ring {show([q[0] for q in queues], 1)}, "
