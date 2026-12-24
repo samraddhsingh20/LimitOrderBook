@@ -5,6 +5,8 @@
 //   round trip  as the client sees it: adds two sends and two receives through the kernel.
 //
 // Loopback has no network card, so neither is a wire-to-wire figure.
+//
+// Usage: gateway_latency [part of a load's name]
 #include "lob/client.hpp"
 #include "lob/platform.hpp"
 #include "lob/server.hpp"
@@ -103,7 +105,7 @@ void run(const Load& load) {
 
 }  // namespace
 
-int main() {
+int main(int argc, char** argv) {
     using enum Client::Transport;
     constexpr Load loads[] = {
         {"TCP one at a time", Tcp, 1, 0},
@@ -118,5 +120,6 @@ int main() {
         {"TCP 500 in one send, every 5ms", Tcp, 500, 5'000'000, true},
     };
     print_header();
-    for (const Load& load : loads) run(load);
+    for (const Load& load : loads)
+        if (argc < 2 || std::string(load.name).find(argv[1]) != std::string::npos) run(load);
 }
