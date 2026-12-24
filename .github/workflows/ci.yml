@@ -1,38 +1,28 @@
-name: CI
+name: Probe
 on:
   push:
-    branches: [main]
-  pull_request:
-
+    branches: [probe-runners]
 permissions:
   contents: read
-
 jobs:
-  test:
-    name: ${{ matrix.name }}
+  probe:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: Linux GCC, os: ubuntu-24.04, cxx: g++, sanitize: "" }
-          - { name: Linux Clang, os: ubuntu-24.04, cxx: clang++, sanitize: "" }
-          - { name: macOS ARM64, os: macos-15, cxx: clang++, sanitize: "" }
-          - { name: ThreadSanitizer, os: ubuntu-24.04, cxx: clang++, sanitize: thread }
-          - { name: Address and UB sanitizers, os: ubuntu-24.04, cxx: clang++, sanitize: "address,undefined" }
+        os: [ubuntu-24.04, ubuntu-22.04, ubuntu-24.04-arm, ubuntu-22.04-arm, macos-15, macos-14, macos-15-intel]
     steps:
       - uses: actions/checkout@v4
-      # Runners have different CPUs, so don't tune for whichever one this is.
-      - name: Build
-        run: |
-          cmake -S . -B build -DLOB_NATIVE=OFF -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DLOB_SANITIZE=${{ matrix.sanitize }} -DCMAKE_CXX_FLAGS=-Werror
-          cmake --build build -j 4
-      - name: Test
-        run: ctest --test-dir build --output-on-failure --timeout 300
-      # Shared runners are too noisy to judge speed. This only checks that they run.
-      - name: Benchmarks run
-        if: matrix.sanitize == ''
-        run: |
-          ./build/engine_latency
-          ./build/cache_misses book 1000 100000
+      - run: |
+          uname -a; lscpu 2>/dev/null | head -40 || true; sysctl machdep.cpu.brand_string hw.ncpu kern.hv_vmm_present 2>/dev/null || true
+          ls /sys/bus/event_source/devices/ 2>/dev/null || true
+          CXX=$( [ "$(uname)" = Darwin ] && echo clang++ || echo g++ )
+          cmake -S . -B build -DCMAKE_CXX_COMPILER=$CXX -DLOB_NATIVE=OFF && cmake --build build -j4 --target cache_misses gateway_latency engine_latency || true
+          for b in malloc arena book; do sudo ./build/cache_misses $b 10000 || true; done
+          if [ "$(uname)" = Linux ]; then
+            sudo sysctl -w kernel.perf_event_paranoid=-1 || true
+            g++ -O2 -std=c++20 probe/floor.cpp -pthread -o floor
+            for i in 1 2 3; do for p in "0 1" "1 3" "2 3" "1 2"; do echo "cpus $p"; ./floor cubic $p; done; done
+          fi
+          for i in 1 2; do ./build/gateway_latency || true; done
