@@ -39,7 +39,7 @@ foreach(name containers order_book spsc_ring server)
   add_test(NAME ${name} COMMAND test_${name})
 endforeach()
 
-foreach(name engine_latency gateway_latency cache_misses ring_vs_mutex)
+foreach(name engine_latency gateway_latency cache_misses ring_vs_mutex loopback_echo)
   add_executable(${name} bench/${name}.cpp)
   target_link_libraries(${name} PRIVATE lob)
 endforeach()

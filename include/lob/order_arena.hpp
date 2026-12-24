@@ -38,17 +38,14 @@ public:
 
     // The oldest order. Precondition: the queue is not empty.
     [[nodiscard]] Ref front(const Queue& queue) const noexcept {
-        const Block& block = blocks_[queue.head];
-        // Without branches, because which slots are empty is hard for the CPU to predict.
-        unsigned open = 0;  // bit k: slot k holds an order. Never 0 for a block in use
-        for (unsigned k = 0; k < kSlots; ++k) open |= static_cast<unsigned>(block.qty[k] != 0) << k;
-        return queue.head * kSlots + static_cast<std::uint32_t>(std::countr_zero(open));
+        return queue.head * kSlots +
+               static_cast<std::uint32_t>(std::countr_zero(blocks_[queue.head].open));
     }
 
     Ref push_back(Queue& queue, OrderId id, Quantity qty, Price price, Side side) noexcept {
         if (queue.tail == kNull || blocks_[queue.tail].used == kSlots) {
             const std::uint32_t index = blocks_.allocate();
-            blocks_[index] = Block{{}, {}, queue.tail, kNull, static_cast<std::uint16_t>(price), side, 0};
+            blocks_[index] = Block{{}, {}, queue.tail, kNull, static_cast<std::uint16_t>(price), side, 0, 0};
             if (queue.tail == kNull) queue.head = index;
             else blocks_[queue.tail].next = index;
             queue.tail = index;
@@ -57,6 +54,7 @@ public:
         const std::uint32_t slot = block.used++;
         block.id[slot] = id;
         block.qty[slot] = qty;
+        block.open |= static_cast<std::uint8_t>(1u << slot);
         return queue.tail * kSlots + slot;
     }
 
@@ -64,8 +62,8 @@ public:
     void remove(Queue& queue, Ref r) noexcept {
         const std::uint32_t index = r / kSlots;
         Block& block = blocks_[index];
-        block.qty[r % kSlots] = 0;
-        if ((block.qty[0] | block.qty[1] | block.qty[2] | block.qty[3]) != 0) return;
+        block.open &= static_cast<std::uint8_t>(~(1u << (r % kSlots)));
+        if (block.open != 0) return;
 
         if (block.prev == kNull) queue.head = block.next;
         else blocks_[block.prev].next = block.next;
@@ -81,12 +79,13 @@ private:
 
     struct alignas(64) Block {
         OrderId id[kSlots];
-        Quantity qty[kSlots];  // 0: cancelled, filled, or not used yet
+        Quantity qty[kSlots];
         std::uint32_t prev;
         std::uint32_t next;
         std::uint16_t price;
         Side side;
         std::uint8_t used;     // slots ever filled. They fill in order, so slot order is age
+        std::uint8_t open;     // bit k: slot k holds an open order. Never 0 for a block in use
     };
     static_assert(sizeof(Block) == 64);
 

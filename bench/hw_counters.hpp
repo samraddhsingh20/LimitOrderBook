@@ -58,7 +58,7 @@ private:
         if (type == 0) return void(why_ = "no ARM performance unit");
         add("L1D_refill", type, 0x03);
         add("L2D_refill", type, 0x17);
-        add("L1D_access", type, 0x04);
+        add("L2D_refill_read", type, 0x52);  // leaves out what the prefetcher fetched
         add("branch_misses", type, 0x10);
         add("instructions", type, 0x08);
 #else

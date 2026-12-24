@@ -27,15 +27,31 @@ public:
 
     // Producer thread only. False when full.
     [[nodiscard]] bool try_push(const T& item) noexcept {
-        const std::size_t tail = tail_.load(std::memory_order_relaxed);  // only we write it
-        if (tail - cached_head_ == Capacity) {
-            cached_head_ = head_.load(std::memory_order_acquire);
-            if (tail - cached_head_ == Capacity) return false;
-        }
-        (*slots_)[tail & (Capacity - 1)] = item;
-        // Release: a consumer that sees the new tail also sees the item written above.
-        tail_.store(tail + 1, std::memory_order_release);
+        if (!try_stage(item)) return false;
+        publish();
         return true;
+    }
+
+    // Producer thread only. The two halves of try_push(), so that several items can be
+    // published at once. Then the cache line that holds tail_ moves to the other core once,
+    // not once per item. The consumer cannot see a staged item before publish().
+    [[nodiscard]] bool try_stage(const T& item) noexcept {
+        if (staged_tail_ - cached_head_ == Capacity) {
+            cached_head_ = head_.load(std::memory_order_acquire);
+            if (staged_tail_ - cached_head_ == Capacity) return false;
+        }
+        (*slots_)[staged_tail_ & (Capacity - 1)] = item;
+        ++staged_tail_;
+        return true;
+    }
+    void publish() noexcept {
+        // Release: a consumer that sees the new tail also sees the items written above.
+        tail_.store(staged_tail_, std::memory_order_release);
+    }
+    // Producer thread only. The item staged last, which must not be published yet.
+    [[nodiscard]] T& last_staged() noexcept { return (*slots_)[(staged_tail_ - 1) & (Capacity - 1)]; }
+    [[nodiscard]] std::size_t unpublished() const noexcept {
+        return staged_tail_ - tail_.load(std::memory_order_relaxed);
     }
 
     // Consumer thread only. False when empty.
@@ -58,6 +74,7 @@ private:
     // It reads the shared one only when the copy says full or empty, so in steady flow the
     // two cores rarely pass a cache line back and forth.
     alignas(kNoShare) std::atomic<std::size_t> tail_{0};  // written by the producer
+    std::size_t staged_tail_ = 0;                          // tail_, plus the staged items
     std::size_t cached_head_ = 0;
     alignas(kNoShare) std::atomic<std::size_t> head_{0};  // written by the consumer
     std::size_t cached_tail_ = 0;

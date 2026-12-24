@@ -54,24 +54,26 @@ def misses(table, counter):
                   f"{change(b, 'stl-malloc'):>15}")
 
 
-print(f"{len(throughput)} runs. Median of the runs (lowest to highest). Latency in ns.\n")
+print(f"{len(next(iter(latency.values())))} runs. Median of the runs (lowest to highest). Latency in ns.\n")
 print(f"{'':42}{'p50':>28}{'p99':>28}{'p99.9':>30}{'worst of all runs':>19}")
 for name, runs in latency.items():
     print(f"{name:42}{show([r[0] for r in runs]):>28}{show([r[2] for r in runs]):>28}"
           f"{show([r[3] for r in runs]):>30}{max(r[4] for r in runs):>19}")
-print(f"\nengine throughput, million commands/s: {show(throughput, 1)}")
+if throughput:
+    print(f"\nengine throughput, million commands/s: {show(throughput, 1)}")
 if queues:
     print(f"queue throughput, million items/s: ring {show([q[0] for q in queues], 1)}, "
           f"mutex {show([q[1] for q in queues], 1)}")
 
-print("\nns per command in a burst, and speed-up over stl-malloc in the same run")
+if burst:
+    print("\nns per command in a burst, and speed-up over stl-malloc in the same run")
 for (depth, book), values in burst.items():
     if book != "none":
         ns = values["ns_per_command"]
         base = burst[depth, "stl-malloc"]["ns_per_command"]
         print(f"{depth:>7} {book:17}{show(ns, 1):>26}{show([a / b for a, b in zip(base, ns)], 2):>26}")
 
-for counter in ("L1D_refill", "L2D_refill", "L1D_read_misses", "last_level_misses"):
+for counter in ("L1D_refill", "L2D_refill", "L2D_refill_read", "L1D_read_misses", "last_level_misses"):
     if any(counter in v for v in burst.values()):
         misses(burst, counter)
 if simulated:

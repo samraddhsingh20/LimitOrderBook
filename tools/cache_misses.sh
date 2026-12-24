@@ -17,7 +17,7 @@ books="none stl-malloc stl-arena book-malloc book-plain-arena book"
 if [[ $mode == hw ]]; then
   cmake -S . -B build >/dev/null
   cmake --build build --target cache_misses >/dev/null
-  for depth in 1000 10000 100000; do
+  for depth in 1000 10000 30000 100000 300000; do
     for book in $books; do
       echo "burst $depth $book $(./build/cache_misses "$book" "$depth")"
     done
@@ -37,6 +37,6 @@ simulate() {
       END { printf "simulated %s L1 %.3f L2 %.3f\n", name, l1 / 1e6, l2 / 1e6 }'
 }
 export -f simulate
-for depth in 1000 10000 100000; do
+for depth in 1000 10000 30000 100000 300000; do
   for book in $books; do echo "$depth $book"; done
 done | xargs -P "$(nproc)" -L1 bash -c 'simulate "$0" "$@"' | sort -k2,2n -k3,3
