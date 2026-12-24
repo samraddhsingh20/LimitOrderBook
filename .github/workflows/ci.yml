@@ -1,0 +1,38 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux GCC, os: ubuntu-24.04, cxx: g++, sanitize: "" }
+          - { name: Linux Clang, os: ubuntu-24.04, cxx: clang++, sanitize: "" }
+          - { name: macOS ARM64, os: macos-15, cxx: clang++, sanitize: "" }
+          - { name: ThreadSanitizer, os: ubuntu-24.04, cxx: clang++, sanitize: thread }
+          - { name: Address and UB sanitizers, os: ubuntu-24.04, cxx: clang++, sanitize: "address,undefined" }
+    steps:
+      - uses: actions/checkout@v4
+      # Runners have different CPUs, so don't tune for whichever one this is.
+      - name: Build
+        run: |
+          cmake -S . -B build -DLOB_NATIVE=OFF -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DLOB_SANITIZE=${{ matrix.sanitize }} -DCMAKE_CXX_FLAGS=-Werror
+          cmake --build build -j 4
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --timeout 300
+      # Shared runners are too noisy to judge speed. This only checks that they run.
+      - name: Benchmarks run
+        if: matrix.sanitize == ''
+        run: |
+          ./build/engine_latency
+          ./build/cache_misses book 1000 100000
