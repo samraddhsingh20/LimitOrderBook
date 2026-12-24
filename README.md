@@ -92,7 +92,7 @@ timestamps off.
 | Bare echo, p50 / p99 | 6.3 / 7.2 | 6.4 / 7.0 | 7.0 / 7.6 | 7.5 / 9.7 | 8.6 / 30.2 |
 | Order round trip, p50 / p99 | 7.0 / 8.0 | 7.1 / 8.2 | 7.6 / 9.0 | 8.3 / 11.5 | 11.0 / 33.4 |
 | Bare echo, tuned | 5.5 / 6.0 | 5.4 / 6.2 | 6.7 / 7.2 | 6.5 / 7.6 | |
-| Order round trip, tuned | 6.1 / 6.9 | 6.2 / 7.2 | 7.4 / 8.6 | 7.3 / 9.3 | |
+| Order round trip, tuned | 6.1 / 6.9 | 6.2 / 7.2 | 7.4 / 8.6 | 7.3 / 9.2 | |
 
 About nine tenths of the round trip is the kernel. In bursts the client waits longer. For 500
 orders in one send, the round trip is 45 to 62 µs at p50 and 71 to 96 at p99, counted from when
