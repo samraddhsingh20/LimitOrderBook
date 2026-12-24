@@ -83,7 +83,7 @@ void tcp_messages_may_arrive_split_or_joined() {
         wire::encode(limit(i + 1, Side::Buy, 100, 1), bytes.data() + i * wire::kMessageSize);
     // 5 bytes, then the rest of message 1 with all of 2 and half of 3, then the rest.
     std::size_t from = 0;
-    for (const std::size_t to : {5, 60, 72}) {
+    for (const std::size_t to : {5u, 60u, 72u}) {
         client.send_bytes(bytes.data() + from, to - from);
         from = to;
         std::this_thread::sleep_for(std::chrono::milliseconds(20));
