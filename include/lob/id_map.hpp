@@ -24,9 +24,9 @@ namespace lob {
 // grow as orders come and go all day.
 class IdMap {
 public:
-    // At least twice as many slots as entries, so the load factor never exceeds 0.5.
+    // At least a third more slots than entries, so the table is never over 75% full.
     explicit IdMap(std::uint32_t max_entries)
-        : mask_(std::bit_ceil(static_cast<std::size_t>(max_entries) * 2 + 2) - 1),
+        : mask_(std::bit_ceil(static_cast<std::size_t>(max_entries) * 4 / 3 + 2) - 1),
           lines_(std::make_unique<Line[]>(mask_ / kPerLine + 1)) {}
 
     template <typename IdOf>

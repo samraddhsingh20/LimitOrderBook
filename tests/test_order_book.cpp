@@ -83,6 +83,18 @@ void partial_fill_keeps_its_place_in_the_queue() {
     CHECK(e.size() == 3 && e[1].id == 1 && e[1].remaining == 0);
 }
 
+// Six orders span two four-order blocks. Emptying the first block must not disturb the rest,
+// and a new order must go to the back, not into the freed slots.
+void priority_survives_cancels_across_blocks() {
+    OrderBook book(8);
+    for (OrderId id = 1; id <= 6; ++id) run(book, limit(id, Side::Buy, 100, 10));
+    for (const OrderId id : {2u, 4u, 1u, 3u}) run(book, cancel(id));
+    run(book, limit(7, Side::Buy, 100, 10));
+    const auto e = run(book, limit(8, Side::Sell, 100, 30));
+    CHECK(e.size() == 7 && e[1].id == 5 && e[3].id == 6 && e[5].id == 7);
+    CHECK(book.open_orders() == 0 && book.best_bid() == kNull);
+}
+
 void remainder_rests_at_its_own_limit() {
     OrderBook book(8);
     run(book, limit(1, Side::Sell, 100, 5));
@@ -165,6 +177,7 @@ int main() {
     RUN(better_price_trades_first);
     RUN(earlier_order_trades_first_at_the_same_price);
     RUN(partial_fill_keeps_its_place_in_the_queue);
+    RUN(priority_survives_cancels_across_blocks);
     RUN(remainder_rests_at_its_own_limit);
     RUN(market_order_never_rests);
     RUN(bad_commands_are_rejected_and_change_nothing);

@@ -51,12 +51,6 @@ public:
         return true;
     }
 
-    // Producer thread only. How many pushes are certain to succeed right now.
-    [[nodiscard]] std::size_t free_space() noexcept {
-        cached_head_ = head_.load(std::memory_order_acquire);
-        return Capacity - (tail_.load(std::memory_order_relaxed) - cached_head_);
-    }
-
 private:
     std::unique_ptr<std::array<T, Capacity>> slots_;
 

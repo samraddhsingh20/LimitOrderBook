@@ -5,6 +5,7 @@
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <netinet/tcp.h>
+#include <poll.h>
 #include <sys/socket.h>
 #include <unistd.h>
 
@@ -21,9 +22,7 @@ constexpr std::size_t kMaxSessions = 1u << (64 - wire::kClientIdBits);
 constexpr std::size_t kMaxUdpSessions = 1024;       // datagram senders can be forged; bound them
 constexpr std::size_t kMaxTcpConnections = 64;
 constexpr std::size_t kMaxUnsentBytes = 1 << 20;    // beyond this, a TCP client is too slow
-constexpr int kDatagramsPerTurn = 32;               // so that UDP cannot starve TCP
-constexpr int kEventsPerTurn = 256;
-constexpr int kTurnsPerAccept = 1024;               // accept() is a system call; don't spin on it
+constexpr std::size_t kDatagramsPerTurn = 32;       // so that UDP cannot starve TCP
 
 #if defined(MSG_NOSIGNAL)
 constexpr int kSendFlags = MSG_NOSIGNAL;  // a closed peer must not kill us with SIGPIPE
@@ -122,67 +121,90 @@ void Server::stop() {
 
 void Server::engine_loop() {
     place_thread(config_.engine_cpu);
-    const auto publish = [this](const Event& event) {
+    // Holds each event back until the next one, so that the final one can be marked.
+    Event held;
+    bool holding = false;
+    const auto push = [this](const Event& event) {
         while (!outbound_.try_push(event)) cpu_relax();
     };
+    const auto publish = [&](const Event& event) {
+        if (holding) push(held);
+        held = event;
+        holding = true;
+    };
+    const auto process = [&](const Command& cmd) {
+        book_.process(cmd, publish);  // always reports at least one event
+        held.last = true;
+        push(held);
+        holding = false;
+    };
+
     Command cmd;
     while (true) {
         if (inbound_.try_pop(cmd)) {
-            book_.process(cmd, publish);
+            process(cmd);
         } else if (input_closed_.load(std::memory_order_acquire)) {
-            // The gateway's last push came before it set the flag, so one more look is enough.
-            if (!inbound_.try_pop(cmd)) break;
-            book_.process(cmd, publish);
+            break;  // the gateway collected every reply before it set this: nothing is left
         } else if (config_.yield_when_idle) {
             std::this_thread::yield();
         } else {
             cpu_relax();
         }
     }
-    engine_done_.store(true, std::memory_order_release);
 }
 
 // --------------------------------------------------------------- gateway thread
 
 void Server::gateway_loop() {
     place_thread(config_.gateway_cpu);
-    for (unsigned turn = 0; !stop_.load(std::memory_order_relaxed); ++turn) {
-        bool busy = drain_events();
+    std::vector<pollfd> polled;
+    std::vector<Session*> readable;
+    while (!stop_.load(std::memory_order_relaxed)) {
+        // One system call asks about every socket.
+        polled.assign({{udp_fd_, POLLIN, 0}, {listen_fd_, POLLIN, 0}});
+        for (const Session* s : tcp_) polled.push_back({s->fd, POLLIN, 0});
+        if (poll(polled.data(), static_cast<nfds_t>(polled.size()), 0) <= 0) {
+            flush_dirty();  // a slow client's socket may have room again
+            if (config_.yield_when_idle) std::this_thread::yield();
+            continue;
+        }
+
+        // Reading can close a session and change tcp_, so first note which ones to read.
+        readable.clear();
+        for (std::size_t i = 0; i < tcp_.size(); ++i)
+            if (polled[i + 2].revents != 0) readable.push_back(tcp_[i]);
+        if (polled[0].revents != 0) read_udp();
+        for (Session* s : readable) read_tcp(*s);
+        collect_replies();
         flush_dirty();
-        busy |= read_udp();
-        busy |= read_tcp();
-        if (turn % kTurnsPerAccept == 0) accept_tcp();
-        if (!busy && config_.yield_when_idle) std::this_thread::yield();
+        if (polled[1].revents != 0) accept_tcp();
     }
     input_closed_.store(true, std::memory_order_release);
-    while (!engine_done_.load(std::memory_order_acquire)) {
-        drain_events();
-        flush_dirty();
-    }
-    while (drain_events()) flush_dirty();
 }
 
-bool Server::drain_events() {
+// Returns when the engine has answered every command passed to it.
+void Server::collect_replies() {
     Event event;
-    int count = 0;
-    while (count < kEventsPerTurn && outbound_.try_pop(event)) {
-        ++count;
-        Session& session = *sessions_[event.id >> wire::kClientIdBits];
-        queue_response(session,
-                       {event.type, event.reason, event.remaining, event.id & wire::kMaxClientId,
-                        event.price, event.qty},
-                       event.recv_ns);
+    while (in_flight_ > 0) {
+        if (!outbound_.try_pop(event)) {
+            if (config_.yield_when_idle) std::this_thread::yield();
+            else cpu_relax();
+            continue;
+        }
+        queue_response(event);
+        if (event.last) --in_flight_;
     }
-    return count > 0;
 }
 
-void Server::queue_response(Session& session, const wire::Response& response,
-                            std::uint64_t recv_ns) {
+void Server::queue_response(const Event& event) {
+    Session& session = *sessions_[event.id >> wire::kClientIdBits];
     if (!session.is_udp && session.fd < 0) return;  // the client left; its orders remain
     const std::size_t end = session.out.size();
     session.out.resize(end + wire::kMessageSize);
-    wire::encode(response, session.out.data() + end);
-    if (config_.latency_samples > 0) session.out_recv_ns.push_back(recv_ns);
+    wire::encode(wire::Response{event.type, event.reason, event.remaining,
+                                event.id & wire::kMaxClientId, event.price, event.qty},
+                 session.out.data() + end);
+    if (config_.latency_samples > 0) session.out_recv_ns.push_back(event.recv_ns);
     if (!session.dirty) {
         session.dirty = true;
         dirty_.push_back(&session);
@@ -241,26 +263,48 @@ void Server::flush(Session& session) {
     session.out_sent = 0;
 }
 
-bool Server::read_udp() {
-    std::array<std::uint8_t, wire::kMaxDatagram + 1> buffer;  // +1 exposes oversized datagrams
-    bool busy = false;
-    for (int i = 0; i < kDatagramsPerTurn; ++i) {
-        // Read only what is certain to fit. Otherwise it waits in the kernel, whose buffer
-        // then overflows and drops: for UDP, loss is how overload shows.
-        if (inbound_.free_space() < wire::kMaxDatagram / wire::kMessageSize) break;
-        sockaddr_in peer{};
-        socklen_t length = sizeof(peer);
-        const ssize_t n = recvfrom(udp_fd_, buffer.data(), buffer.size(), 0,
-                                   reinterpret_cast<sockaddr*>(&peer), &length);
+void Server::read_udp() {
+    // One byte more than allowed, so that an oversized datagram shows.
+    using Datagram = std::array<std::uint8_t, wire::kMaxDatagram + 1>;
+    static_assert(kDatagramsPerTurn * (wire::kMaxDatagram / wire::kMessageSize) <= 1 << 15);
+    std::array<Datagram, kDatagramsPerTurn> buffers;
+    std::array<sockaddr_in, kDatagramsPerTurn> peers;
+    std::array<std::size_t, kDatagramsPerTurn> sizes;
+    std::size_t count = 0;
+
+#if defined(__linux__)
+    // One system call for the whole batch.
+    std::array<iovec, kDatagramsPerTurn> vectors;
+    std::array<mmsghdr, kDatagramsPerTurn> headers{};
+    for (std::size_t i = 0; i < kDatagramsPerTurn; ++i) {
+        vectors[i] = {buffers[i].data(), buffers[i].size()};
+        headers[i].msg_hdr.msg_name = &peers[i];
+        headers[i].msg_hdr.msg_namelen = sizeof(peers[i]);
+        headers[i].msg_hdr.msg_iov = &vectors[i];
+        headers[i].msg_hdr.msg_iovlen = 1;
+    }
+    const int received = recvmmsg(udp_fd_, headers.data(), kDatagramsPerTurn, 0, nullptr);
+    for (; received > 0 && count < static_cast<std::size_t>(received); ++count)
+        sizes[count] = headers[count].msg_len;
+#else
+    for (; count < kDatagramsPerTurn; ++count) {
+        socklen_t length = sizeof(peers[count]);
+        const ssize_t n = recvfrom(udp_fd_, buffers[count].data(), buffers[count].size(), 0,
+                                   reinterpret_cast<sockaddr*>(&peers[count]), &length);
         if (n < 0) break;
-        busy = true;
-        const std::uint64_t now = now_ns();
-        const auto size = static_cast<std::size_t>(n);
+        sizes[count] = static_cast<std::size_t>(n);
+    }
+#endif
+
+    const std::uint64_t now = now_ns();
+    for (std::size_t i = 0; i < count; ++i) {
+        const std::size_t size = sizes[i];
         if (size == 0 || size > wire::kMaxDatagram || size % wire::kMessageSize != 0) {
             ++stats_.malformed;
             continue;
         }
 
+        const sockaddr_in& peer = peers[i];
         const std::uint64_t key = (std::uint64_t{peer.sin_addr.s_addr} << 16) | peer.sin_port;
         Session* session = nullptr;
         if (const auto it = udp_sessions_.find(key); it != udp_sessions_.end()) {
@@ -274,66 +318,51 @@ bool Server::read_udp() {
         for (std::size_t at = 0; at < size; at += wire::kMessageSize) {
             // The network may repeat or reorder datagrams. Acting only on increasing
             // sequence numbers means that a repeated order is never placed twice.
-            const auto seq = wire::get<std::uint32_t>(buffer.data() + at + 4);
+            const auto seq = wire::get<std::uint32_t>(buffers[i].data() + at + 4);
             if (seq <= session->last_seq) {
                 ++stats_.udp_stale;
                 continue;
             }
             stats_.udp_gaps += seq - session->last_seq - 1;
             session->last_seq = seq;
-            handle(*session, buffer.data() + at, now);
+            handle(*session, buffers[i].data() + at, now);
         }
     }
-    return busy;
 }
 
-bool Server::read_tcp() {
-    bool busy = false;
-    for (std::size_t i = 0; i < tcp_.size();) {
-        Session& s = *tcp_[i];
-        // Reading only what the ring can take gives TCP real backpressure: the kernel buffer
-        // fills, the advertised window closes, and the sender has to slow down.
-        const std::size_t room = inbound_.free_space() * wire::kMessageSize;
-        const std::size_t want = std::min(s.in.size() - s.in_size, room);
-        if (want == 0) break;
+// One recv() per turn, so that a busy client cannot starve the others. What it leaves waits
+// in the kernel. If that fills up, TCP itself slows the client down: that is backpressure.
+void Server::read_tcp(Session& s) {
+    const ssize_t n = recv(s.fd, s.in.data() + s.in_size, s.in.size() - s.in_size, 0);
+    if (n == 0 || (n < 0 && !would_block())) return close_tcp(s);
+    if (n < 0) return;
 
-        const ssize_t n = recv(s.fd, s.in.data() + s.in_size, want, 0);
-        if (n == 0 || (n < 0 && !would_block())) {
-            close_tcp(s);  // also removes it from tcp_, so i now names the next session
-            continue;
-        }
-        if (n > 0) {
-            busy = true;
-            const std::uint64_t now = now_ns();
-            s.in_size += static_cast<std::size_t>(n);
-            // TCP is a byte stream: one recv() may return half a message, or several.
-            std::size_t at = 0;
-            for (; s.in_size - at >= wire::kMessageSize; at += wire::kMessageSize)
-                handle(s, s.in.data() + at, now);
-            std::memmove(s.in.data(), s.in.data() + at, s.in_size - at);
-            s.in_size -= at;
-        }
-        ++i;
-    }
-    return busy;
+    const std::uint64_t now = now_ns();
+    s.in_size += static_cast<std::size_t>(n);
+    // TCP is a byte stream: one recv() may return half a message, or several.
+    std::size_t at = 0;
+    for (; s.in_size - at >= wire::kMessageSize; at += wire::kMessageSize)
+        handle(s, s.in.data() + at, now);
+    std::memmove(s.in.data(), s.in.data() + at, s.in_size - at);
+    s.in_size -= at;
 }
 
-void Server::handle(Session& session, const std::uint8_t* message, std::uint64_t now) {
+void Server::handle(const Session& session, const std::uint8_t* message, std::uint64_t now) {
     wire::Request request;
-    if (!wire::decode(message, request)) {
+    if (wire::decode(message, request)) {
+        ++stats_.commands;
+    } else {
         ++stats_.malformed;
-        queue_response(session,
-                       {EventType::Rejected, RejectReason::Malformed, 0, request.client_id,
-                        request.price, request.qty},
-                       now);
-        return;
+        request.type = CommandType::Malformed;
     }
-    ++stats_.commands;
-    const OrderId id =
-        (static_cast<OrderId>(session.number) << wire::kClientIdBits) | request.client_id;
-    // Cannot fail: the callers read no more than the ring has room for.
-    (void)inbound_.try_push(
-        Command{id, now, request.price, request.qty, request.type, request.side});
+    const OrderId id = (static_cast<OrderId>(session.number) << wire::kClientIdBits) |
+                       (request.client_id & wire::kMaxClientId);
+    // The ring is rarely full: one turn reads at most 32 datagrams and one buffer per client.
+    // If it is, the engine is behind, and collecting its replies makes room.
+    while (!inbound_.try_push(
+        Command{id, now, request.price, request.qty, request.type, request.side}))
+        collect_replies();
+    ++in_flight_;
 }
 
 void Server::accept_tcp() {

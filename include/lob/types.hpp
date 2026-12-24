@@ -15,7 +15,9 @@ inline constexpr std::uint32_t kNull = 0xFFFFFFFFu;  // "no index"
 inline constexpr std::size_t kNoShare = 128;
 
 enum class Side : std::uint8_t { Buy = 0, Sell = 1 };
-enum class CommandType : std::uint8_t { Limit = 0, Market = 1, Cancel = 2 };
+// Malformed never comes from a client. The gateway uses it for messages it cannot decode, so
+// that their rejects travel the same path, in order, as every other reply.
+enum class CommandType : std::uint8_t { Limit = 0, Market = 1, Cancel = 2, Malformed = 3 };
 
 enum class EventType : std::uint8_t { Accepted = 0, Fill = 1, Cancelled = 2, Rejected = 3 };
 
@@ -46,6 +48,7 @@ struct Event {
     Quantity remaining;     // open quantity left on this order
     EventType type;
     RejectReason reason;
+    bool last = false;      // the final event of its command. Set by the engine thread
 };
 
 }  // namespace lob
