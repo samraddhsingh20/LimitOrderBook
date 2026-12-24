@@ -42,7 +42,7 @@ namespace {
 struct NoBook {
     template <typename Sink>
     void process(const Command& c, Sink&& sink) {
-        sink(Event{c.id, 0, c.price, c.qty, 0, EventType::Accepted, RejectReason::None});
+        sink(Event{c.id, c.price, c.qty, 0, EventType::Accepted, RejectReason::None});
     }
 };
 

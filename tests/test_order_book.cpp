@@ -27,12 +27,12 @@ void operator delete(void* p, std::size_t) noexcept { std::free(p); }
 namespace {
 
 Command limit(OrderId id, Side side, Price price, Quantity qty) {
-    return {id, 0, price, qty, CommandType::Limit, side};
+    return {id, price, qty, CommandType::Limit, side};
 }
 Command market(OrderId id, Side side, Quantity qty) {
-    return {id, 0, 0, qty, CommandType::Market, side};
+    return {id, 0, qty, CommandType::Market, side};
 }
-Command cancel(OrderId id) { return {id, 0, 0, 0, CommandType::Cancel, Side::Buy}; }
+Command cancel(OrderId id) { return {id, 0, 0, CommandType::Cancel, Side::Buy}; }
 
 template <typename Book>
 std::vector<Event> run(Book& book, const Command& c) {

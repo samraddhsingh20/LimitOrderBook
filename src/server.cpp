@@ -60,7 +60,7 @@ struct Server::Session {
 
     std::vector<std::uint8_t> out;  // bytes waiting for send()
     std::size_t out_sent = 0;       // how many of them are already sent
-    std::vector<std::uint64_t> out_recv_ns;  // when each unsent response's command arrived
+    std::size_t new_responses = 0;  // added this turn, for latency accounting
     bool dirty = false;
 };
 
@@ -171,6 +171,7 @@ void Server::gateway_loop() {
 
         // Reading can close a session and change tcp_, so first note which ones to read.
         readable.clear();
+        received_ns_ = 0;
         for (std::size_t i = 0; i < tcp_.size(); ++i)
             if (polled[i + 2].revents != 0) readable.push_back(tcp_[i]);
         if (polled[0].revents != 0) read_udp();
@@ -204,7 +205,7 @@ void Server::queue_response(const Event& event) {
     wire::encode(wire::Response{event.type, event.reason, event.remaining,
                                 event.id & wire::kMaxClientId, event.price, event.qty},
                  session.out.data() + end);
-    if (config_.latency_samples > 0) session.out_recv_ns.push_back(event.recv_ns);
+    ++session.new_responses;
     if (!session.dirty) {
         session.dirty = true;
         dirty_.push_back(&session);
@@ -223,13 +224,13 @@ void Server::flush_dirty() {
 }
 
 void Server::flush(Session& session) {
-    if (!session.out_recv_ns.empty()) {
-        const std::uint64_t now = now_ns();
-        for (const std::uint64_t t : session.out_recv_ns)
+    if (config_.latency_samples > 0) {
+        const auto latency = static_cast<std::uint32_t>(now_ns() - received_ns_);
+        for (; session.new_responses > 0; --session.new_responses)
             if (stats_.latency_ns.size() < config_.latency_samples)
-                stats_.latency_ns.push_back(static_cast<std::uint32_t>(now - t));
-        session.out_recv_ns.clear();
+                stats_.latency_ns.push_back(latency);
     }
+    session.new_responses = 0;
 
     if (session.is_udp) {
         for (std::size_t at = 0; at < session.out.size(); at += wire::kMaxDatagram) {
@@ -296,7 +297,7 @@ void Server::read_udp() {
     }
 #endif
 
-    const std::uint64_t now = now_ns();
+    note_received();
     for (std::size_t i = 0; i < count; ++i) {
         const std::size_t size = sizes[i];
         if (size == 0 || size > wire::kMaxDatagram || size % wire::kMessageSize != 0) {
@@ -325,7 +326,7 @@ void Server::read_udp() {
             }
             stats_.udp_gaps += seq - session->last_seq - 1;
             session->last_seq = seq;
-            handle(*session, buffers[i].data() + at, now);
+            handle(*session, buffers[i].data() + at);
         }
     }
 }
@@ -337,17 +338,21 @@ void Server::read_tcp(Session& s) {
     if (n == 0 || (n < 0 && !would_block())) return close_tcp(s);
     if (n < 0) return;
 
-    const std::uint64_t now = now_ns();
+    note_received();
     s.in_size += static_cast<std::size_t>(n);
     // TCP is a byte stream: one recv() may return half a message, or several.
     std::size_t at = 0;
     for (; s.in_size - at >= wire::kMessageSize; at += wire::kMessageSize)
-        handle(s, s.in.data() + at, now);
+        handle(s, s.in.data() + at);
     std::memmove(s.in.data(), s.in.data() + at, s.in_size - at);
     s.in_size -= at;
 }
 
-void Server::handle(const Session& session, const std::uint8_t* message, std::uint64_t now) {
+void Server::note_received() {
+    if (received_ns_ == 0) received_ns_ = now_ns();
+}
+
+void Server::handle(const Session& session, const std::uint8_t* message) {
     wire::Request request;
     if (wire::decode(message, request)) {
         ++stats_.commands;
@@ -360,7 +365,7 @@ void Server::handle(const Session& session, const std::uint8_t* message, std::ui
     // The ring is rarely full: one turn reads at most 32 datagrams and one buffer per client.
     // If it is, the engine is behind, and collecting its replies makes room.
     while (!inbound_.try_push(
-        Command{id, now, request.price, request.qty, request.type, request.side}))
+        Command{id, request.price, request.qty, request.type, request.side}))
         collect_replies();
     ++in_flight_;
 }
@@ -402,7 +407,7 @@ void Server::close_tcp(Session& session) {
     session.fd = -1;
     session.out.clear();
     session.out_sent = 0;
-    session.out_recv_ns.clear();
+    session.new_responses = 0;
     tcp_.erase(std::find(tcp_.begin(), tcp_.end(), &session));
 }
 
