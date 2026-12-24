@@ -1,0 +1,202 @@
+date      2026-12-24T18:55Z
+commit    af55e38ce1cee867874eebd72f5bfce460eee727 (runs alternated with the file without -before)
+system    Linux 6.18.44-fc-v5705 x86_64
+cpu       Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cpus, hypervisor: KVM
+compiler  c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, -O3 -march=native
+
+=== run 1: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                          samples      p50      p90      p99    p99.9       max
+clock overhead                        100000       26       27       27       30     11656
+new order, rests                      548958       45       62      122      179     28933
+new order, trades                      52710      186      334      462      583     16159
+cancel                                398332       61       92      152      241     32774
+
+throughput 32.6 million commands/s, 30.7 ns each  (check 145784318)
+
+=== run 1: gateway_latency
+nanoseconds                          samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution          281930     1232     2400     6494    19351   1501144
+TCP one at a time, round trip         200000     9326    10740    21749    38773   4142489
+UDP one at a time, execution          281930     1216     2088     4348    19285   2254826
+UDP one at a time, round trip         200000     5508     6653    14920    47761  25124525
+TCP steady 50k/s, execution           281930     1304     2500     7486    55679   1068278
+TCP steady 50k/s, round trip          200000    10236    12498    34030   179350   1080419
+UDP steady 50k/s, execution           281930     1514     3703    19535   556444   1359131
+UDP steady 50k/s, round trip          200000     6630     8461   102863  3540043   7264369
+TCP 50 every 1ms, execution           281930     5573     9442    19006  1937293   3332005
+TCP 50 every 1ms, round trip          200000   131451   233339   720040 11463897  15444623
+UDP 50 every 1ms, execution           281930     6025    23260    43290  7699819  10742727
+UDP 50 every 1ms, round trip          200000    63742    94395   415285  6792947  10762500
+
+=== run 1: speed against standard containers
+speed 1000 malloc ns_per_command 145.5
+speed 1000 arena ns_per_command 109.6
+speed 1000 book ns_per_command 33.7
+speed 10000 malloc ns_per_command 117.1
+speed 10000 arena ns_per_command 69.1
+speed 10000 book ns_per_command 34.2
+speed 100000 malloc ns_per_command 205.8
+speed 100000 arena ns_per_command 155.6
+speed 100000 book ns_per_command 105.6
+
+=== run 2: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                          samples      p50      p90      p99    p99.9       max
+clock overhead                        100000       26       27       29       36     44148
+new order, rests                      548958       46       68      127      210     29947
+new order, trades                      52710      190      347      494     3398     25721
+cancel                                398332       63      104      176     2681     35342
+
+throughput 31.0 million commands/s, 32.2 ns each  (check 145784318)
+
+=== run 2: gateway_latency
+nanoseconds                          samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution          281930     1617     4770     7960    19575    412175
+TCP one at a time, round trip         200000    11476    15330    30938    56597    984419
+UDP one at a time, execution          281930     1405     2390     4651    15387    205969
+UDP one at a time, round trip         200000     5928     6845    11920    26865   1931340
+TCP steady 50k/s, execution           281930     1508     4705     7032    25095    309454
+TCP steady 50k/s, round trip          200000    10281    11729    33445   258201    738658
+UDP steady 50k/s, execution           281930     1405     3527     6121    84033   1226650
+UDP steady 50k/s, round trip          200000     6247     8178    35976   153105   1234204
+TCP 50 every 1ms, execution           281930     5782    10375    14986    24209    220489
+TCP 50 every 1ms, round trip          200000   125755   211089   280359   606082   2019487
+UDP 50 every 1ms, execution           281930     3367     7970    18694    41459    410364
+UDP 50 every 1ms, round trip          200000    55541    97632   137841   183361    839104
+
+=== run 2: speed against standard containers
+speed 1000 malloc ns_per_command 85.9
+speed 1000 arena ns_per_command 85.7
+speed 1000 book ns_per_command 34.9
+speed 10000 malloc ns_per_command 113.9
+speed 10000 arena ns_per_command 90.0
+speed 10000 book ns_per_command 35.6
+speed 100000 malloc ns_per_command 194.1
+speed 100000 arena ns_per_command 151.3
+speed 100000 book ns_per_command 102.8
+
+=== run 3: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                          samples      p50      p90      p99    p99.9       max
+clock overhead                        100000       26       27       27       35     28588
+new order, rests                      548958       46       66      125      185     61367
+new order, trades                      52710      187      339      478      649     24801
+cancel                                398332       62      103      182      285    122811
+
+throughput 32.5 million commands/s, 30.7 ns each  (check 145784318)
+
+=== run 3: gateway_latency
+nanoseconds                          samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution          281930     1218     2575     6857    22514   1345055
+TCP one at a time, round trip         200000    10188    12116    28038   122990   1766702
+UDP one at a time, execution          281930     1147     1934     4472    18343    402859
+UDP one at a time, round trip         200000     6287     7227    15358    41962    408698
+TCP steady 50k/s, execution           281930     1232     4366     7203    21420    288793
+TCP steady 50k/s, round trip          200000     8662    11295    28516   186957   1578230
+UDP steady 50k/s, execution           281930     1297     3350    15985   137198   1206683
+UDP steady 50k/s, round trip          200000     6154     7579    69835 14538613  18292934
+TCP 50 every 1ms, execution           281930     4967     9175    25616   417067   2512985
+TCP 50 every 1ms, round trip          200000    88931   186889   265859   540833   2721750
+UDP 50 every 1ms, execution           281930     6623    22700    40497   575925   2615867
+UDP 50 every 1ms, round trip          200000    62654    94792   141579   862010   2637032
+
+=== run 3: speed against standard containers
+speed 1000 malloc ns_per_command 106.7
+speed 1000 arena ns_per_command 84.6
+speed 1000 book ns_per_command 34.0
+speed 10000 malloc ns_per_command 133.5
+speed 10000 arena ns_per_command 93.0
+speed 10000 book ns_per_command 34.1
+speed 100000 malloc ns_per_command 203.3
+speed 100000 arena ns_per_command 158.0
+speed 100000 book ns_per_command 82.2
+
+=== run 4: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                          samples      p50      p90      p99    p99.9       max
+clock overhead                        100000       26       27       27       29     14409
+new order, rests                      548958       46       62      127      193     36847
+new order, trades                      52710      185      335      465      591     18149
+cancel                                398332       61       93      156      254     35268
+
+throughput 31.7 million commands/s, 31.5 ns each  (check 145784318)
+
+=== run 4: gateway_latency
+nanoseconds                          samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution          281930     1069     2060     6039    19328    399149
+TCP one at a time, round trip         200000     9126    10378    21076    37577   1036804
+UDP one at a time, execution          281930     1299     2488     4810    15644    310135
+UDP one at a time, round trip         200000     6192     7082    13083    29474    367390
+TCP steady 50k/s, execution           281930     1247     2554     6980   110221   1132566
+TCP steady 50k/s, round trip          200000     9487    11234    31804   368105   1552176
+UDP steady 50k/s, execution           281930     1573     3526     6944   436853   2633522
+UDP steady 50k/s, round trip          200000     6745     8393   135686 13705530  17324928
+TCP 50 every 1ms, execution           281930     3818     5197    70848   988521   2950372
+TCP 50 every 1ms, round trip          200000    67066   108120   157147  1041452   2968913
+UDP 50 every 1ms, execution           281930     6059    23526    60157   354627   1702114
+UDP 50 every 1ms, round trip          200000    63100   118453   189612   635172   1721143
+
+=== run 4: speed against standard containers
+speed 1000 malloc ns_per_command 95.1
+speed 1000 arena ns_per_command 82.2
+speed 1000 book ns_per_command 46.0
+speed 10000 malloc ns_per_command 107.5
+speed 10000 arena ns_per_command 87.7
+speed 10000 book ns_per_command 35.7
+speed 100000 malloc ns_per_command 214.2
+speed 100000 arena ns_per_command 159.1
+speed 100000 book ns_per_command 104.1
+
+=== run 5: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                          samples      p50      p90      p99    p99.9       max
+clock overhead                        100000       25       26       32       41     34522
+new order, rests                      548958       45       72      130      198     31653
+new order, trades                      52710      187      349      525      901     41530
+cancel                                398332       63      134      228      335     62967
+
+throughput 30.9 million commands/s, 32.3 ns each  (check 145784318)
+
+=== run 5: gateway_latency
+nanoseconds                          samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution          281930     1149     2191     6177    22061    811223
+TCP one at a time, round trip         200000     9313    10676    22628    48736    927637
+UDP one at a time, execution          281930     1123     2446     4548    19661    288465
+UDP one at a time, round trip         200000     6069     6979    16700    35244   1559411
+TCP steady 50k/s, execution           281930     1089     2403     6518    35148   1927300
+TCP steady 50k/s, round trip          200000     9938    12126    32949   273662   1947764
+UDP steady 50k/s, execution           281930     1242     3105    10972   927799   3992923
+UDP steady 50k/s, round trip          200000     5785     7203    42787  1241349   4003481
+TCP 50 every 1ms, execution           281930     5625    10285    17149    28522    279277
+TCP 50 every 1ms, round trip          200000    97625   160873   219321   308834   3002411
+UDP 50 every 1ms, execution           281930     3185     7926    17186    33678    258041
+UDP 50 every 1ms, round trip          200000    47635    75970   101297   133268    332423
+
+=== run 5: speed against standard containers
+speed 1000 malloc ns_per_command 106.2
+speed 1000 arena ns_per_command 80.3
+speed 1000 book ns_per_command 34.0
+speed 10000 malloc ns_per_command 118.9
+speed 10000 arena ns_per_command 71.8
+speed 10000 book ns_per_command 46.9
+speed 100000 malloc ns_per_command 259.7
+speed 100000 arena ns_per_command 126.4
+speed 100000 book ns_per_command 84.1
+
+=== cache misses per command, SIMULATED by valgrind-3.22.0 Cachegrind
+resting  book           L1       L2  L1 change  L2 change
+1000     malloc       3.94     0.00         0%          -
+1000     arena        3.22     0.00       -18%          -
+1000     book         1.01     0.00       -74%          -
+10000    malloc       5.60     0.06         0%          -
+10000    arena        5.15     0.04        -8%          -
+10000    book         2.17     0.15       -61%          -
+100000   malloc       5.86     2.95         0%        +0%
+100000   arena        5.39     2.61        -8%       -11%
+100000   book         2.67     1.46       -54%       -50%
