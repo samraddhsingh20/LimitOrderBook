@@ -130,16 +130,25 @@ These are the Linux 6.8 servers. The other two agree within 3 percentage points 
 within 6 for L2.
 
 - Up to 10,000 orders everything fits in L2, so there are no L2 misses to save.
-- L2 misses include lines that the hardware prefetcher fetched, so there can be more of them than
-  L1 misses. Counting only what the program itself asked for, the arena saves 92%, 63% and 54%.
+- The L2 column counts every line brought into L2, and some of those are neither reads nor writes
+  by the program. They are probably hardware prefetches. The counter for those reads 0 here, so
+  this could not be confirmed. Counting only reads, the arena saves 92%, 63% and 54%.
 - The N2 servers report 0 for every L2 event, so L2 was only measured on the V3.
 - A plain arena, with one order in each slot, saves 24 to 47% of L1 misses. The rest comes from
   packing four orders into each cache line.
 
 **Against standard containers** (`std::map`, `std::list`, `std::unordered_map`) this book has 59
-to 80% fewer L1 misses. Putting those containers' own nodes in an arena saves only 7 to 29%. For
-L2 the gain over them depends on the size: 87 to 88% at 30,000 orders, 42 to 52% at 100,000, and
-only 17 to 20% at 300,000.
+to 80% fewer L1 misses. Putting those containers' own nodes in an arena saves only 7 to 29%.
+
+For L2 the standard containers are the tougher comparison, because the version with one `malloc`
+for each order brings 34 to 66% more lines into L2 than they do. In reads the two are close. This
+book against the standard containers, on the V3 servers:
+
+| Resting orders | Every line brought into L2 | Reads only |
+|---|---|---|
+| 30,000 | 87 to 88% fewer | 92 to 93% fewer |
+| 100,000 | 42 to 52% fewer | 63 to 69% fewer |
+| 300,000 | **17 to 20% fewer** | 48 to 52% fewer |
 
 `tools/cache_misses.sh sim` repeats this in a simulator, Cachegrind, on any Linux machine. It
 gives 47 to 50% fewer L1 misses for the arena's own share.
