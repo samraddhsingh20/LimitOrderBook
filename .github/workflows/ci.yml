@@ -19,6 +19,6 @@ jobs:
           sudo sysctl -w kernel.perf_event_paranoid=-1
           cmake -S . -B build -DCMAKE_CXX_COMPILER=g++ && cmake --build build -j4
           ./build/test_order_book | tail -1
-          for i in 1 2 3; do for d in 1000 10000 100000; do for b in none malloc arena heap-orders plain-arena book; do echo "M $d $b $(./build/cache_misses $b $d)"; done; done; done
-          ./build/engine_latency
+          for i in 1 2 3; do for d in 1000 10000 100000; do for b in none stl-malloc stl-arena book-malloc book-plain-arena book; do echo "M $d $b $(./build/cache_misses $b $d)"; done; done; done
+          ./build/gateway_latency
           ./build/gateway_latency
