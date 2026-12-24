@@ -41,40 +41,49 @@ kernel. A TCP client that stops reading its reports is disconnected.
 
 ## Measurements
 
-Taken in December 2026 on a cloud virtual machine: 4 vCPUs of an Intel Xeon at 2.1 GHz, Linux
-6.18, GCC 13.3. Ranges cover three runs. A virtual machine is noisy, above all in the tail.
+Taken on 24 December 2026 with `tools/measure.sh` on a cloud virtual machine: 4 vCPUs of an
+Intel Xeon at 2.1 GHz, KVM, Linux 6.18, GCC 13.3, `-O3 -march=native`. The raw output is in
+[`results/`](results/2026-12-24-cloud-vm.txt), and `tools/summarise.py` turns it into the
+figures below.
+
+Each figure is the median of 5 runs, then the lowest and highest run in brackets. A virtual
+machine is noisy, above all in the tail.
 
 ### Matching engine alone (`build/engine_latency`)
 
-10,000 resting orders and 1 million commands. Each figure includes about 26 ns of clock overhead.
+One pinned thread, no queue and no network. The book holds 10,000 resting orders and receives
+1 million commands. Each is timed with `steady_clock`, whose own cost of about 26 ns is included.
 
 | | p50 | p99 |
 |---|---|---|
-| New order that rests | 45 ns | 122 to 127 ns |
-| New order that trades | 184 to 187 ns | 462 to 479 ns |
-| Cancel | 61 ns | 155 to 204 ns |
+| New order that rests | 45 ns (42 to 48) | 124 ns (122 to 127) |
+| New order that trades | 185 ns (178 to 194) | 467 ns (462 to 540) |
+| Cancel | 61 ns (60 to 64) | 169 ns (148 to 220) |
 
-Throughput: 32 million commands per second on one thread.
+Throughput, timed over the whole burst with no clock inside the loop: 32 million commands per
+second (31.6 to 40.6).
 
 ### Through the gateway (`build/gateway_latency`)
 
+A client, the gateway and the engine each have a CPU to themselves. The client sends 200,000
+commands over loopback into a book of 10,000 resting orders.
+
 **Execution latency** runs from `recv()` returning to just before `send()` is called. It covers
 decoding, both ring hops, matching and encoding. It leaves out the kernel's network stack. The
-**round trip** is what the client sees over loopback, kernel included. There is no network card
-in either.
+**round trip** is what the client sees, kernel included. Except for "one at a time", it counts
+from when each command was due. There is no network card in either.
 
-| Load | Execution p50 | Execution p99 | Round trip p50 |
+| Load | Execution p50, µs | Execution p99, µs | Round trip p50, µs |
 |---|---|---|---|
-| TCP, one at a time | 1.0 to 1.3 µs | 6.2 to 6.6 µs | 8.9 to 9.4 µs |
-| UDP, one at a time | 0.9 to 1.3 µs | 3.8 to 4.6 µs | 5.2 to 5.8 µs |
-| TCP, 50,000 per second | 1.0 to 1.3 µs | 6.8 to 14.7 µs | 9.6 to 9.8 µs |
-| UDP, 50,000 per second | 0.9 to 1.4 µs | 4.4 to 15.2 µs | 5.7 to 6.2 µs |
-| TCP, 50 at once every 1 ms | 5.4 to 5.8 µs | 13.7 to 17.6 µs | 103 to 118 µs |
-| UDP, 50 at once every 1 ms | 1.9 to 6.3 µs | 16.5 to 201 µs | 58 to 63 µs |
+| TCP, one at a time | 1.2 (1.0 to 1.6) | 6.7 (6.0 to 9.0) | 9.5 (9.1 to 10.4) |
+| UDP, one at a time | 1.2 (0.9 to 1.5) | 4.9 (4.1 to 5.4) | 6.4 (5.6 to 6.5) |
+| TCP, 50,000 per second | 1.4 (1.0 to 1.6) | 13.3 (6.4 to 22.5) | 9.8 (9.5 to 10.7) |
+| UDP, 50,000 per second | 1.2 (1.2 to 1.6) | 5.2 (4.6 to 10.2) | 5.9 (5.8 to 6.7) |
+| TCP, 50 at once every 1 ms | 5.3 (5.0 to 6.6) | 27.1 (13.5 to 44.2) | 120 (116 to 177) |
+| UDP, 50 at once every 1 ms | 3.1 (1.2 to 5.5) | 19.9 (7.7 to 32.1) | 66 (61 to 97) |
 
 So execution is under 10 µs at the median under every load tested. At p99 it is under 10 µs
-with one order at a time, sometimes above it at 50,000 per second, and always above it under
-bursts.
+with one order at a time, but not under bursts.
 
 ### Cache misses (`tools/cache_misses.sh sim`)
 
