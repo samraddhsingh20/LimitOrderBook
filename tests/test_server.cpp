@@ -5,7 +5,6 @@
 
 #include <array>
 #include <chrono>
-#include <csignal>
 #include <thread>
 #include <vector>
 
@@ -147,20 +146,26 @@ void a_burst_over_tcp_gives_the_same_events_as_a_direct_book() {
     CHECK(server.stats().commands == commands.size());
 }
 
+// The slow client sends nothing after its first order. If it kept sending, its own kernel
+// could stall it: a full receive buffer drops the acknowledgements for what it sends.
 void a_client_that_never_reads_is_disconnected_and_others_carry_on() {
     Server server(test_config());
     server.start();
     Client slow(Tcp, server.port());
-    bool disconnected = false;
-    try {
-        for (int i = 0; i < 3'000'000; ++i) slow.send(cancel(1));  // each earns a reply
-    } catch (const std::system_error&) {
-        disconnected = true;
+    slow.send(limit(1, Side::Sell, 100, 4'000'000'000));
+    CHECK(next(slow).type == EventType::Accepted);
+
+    // Each trade sends the slow client one 24-byte report. 700,000 of them are 16 MB: more
+    // than the kernel's buffers and the server's own limit hold together.
+    Client busy(Tcp, server.port());
+    std::uint64_t id = 0;
+    for (int batch = 0; batch < 700; ++batch) {
+        for (int i = 0; i < 1'000; ++i) busy.send(limit(++id, Side::Buy, 100, 1));
+        for (int i = 0; i < 1'000; ++i) {
+            CHECK(next(busy).type == EventType::Accepted);
+            CHECK(next(busy).type == EventType::Fill);
+        }
     }
-    CHECK(disconnected);
-    Client other(Tcp, server.port());
-    other.send(limit(1, Side::Buy, 100, 1));
-    CHECK(next(other).type == EventType::Accepted);
     server.stop();
     CHECK(server.stats().slow_disconnects == 1);
 }
@@ -168,7 +173,6 @@ void a_client_that_never_reads_is_disconnected_and_others_carry_on() {
 }  // namespace
 
 int main() {
-    std::signal(SIGPIPE, SIG_IGN);  // the last test writes to a closed socket
     RUN(wire_layout_is_fixed);
     RUN(a_tcp_order_trades_with_a_udp_order_and_both_are_told);
     RUN(clients_cannot_cancel_each_others_orders);
