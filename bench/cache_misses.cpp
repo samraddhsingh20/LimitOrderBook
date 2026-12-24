@@ -13,6 +13,7 @@
 #include "lob/order_book.hpp"
 #include "lob/platform.hpp"
 #include "node_arena.hpp"
+#include "other_order_stores.hpp"
 #include "stl_book.hpp"
 #include "workload.hpp"
 
@@ -78,6 +79,12 @@ int main(int argc, char** argv) {
         measure(book, w);
     } else if (variant == "book") {
         OrderBook book(capacity);
+        measure(book, w);
+    } else if (variant == "heap-orders") {
+        BasicOrderBook<HeapOrders> book(capacity);
+        measure(book, w);
+    } else if (variant == "plain-arena") {
+        BasicOrderBook<PlainArenaOrders> book(capacity);
         measure(book, w);
     } else if (variant == "none") {
         NoBook book;

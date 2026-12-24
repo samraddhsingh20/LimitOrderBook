@@ -38,7 +38,7 @@ void id_map_matches_unordered_map() {
         const std::uint32_t capacity = 1 + rng() % 60;
         const std::uint32_t distinct = capacity * 2;
         const unsigned stride = rng() % 2 == 0 ? 0 : 12;  // consecutive ids, or 4096 apart
-        IdMap map(capacity);
+        IdMap<std::uint32_t, kNull> map(capacity);
         std::vector<OrderId> id_at(5'000);  // plays the part of the arena
         std::unordered_map<OrderId, std::uint32_t> expected;
         const auto id_of = [&](std::uint32_t index) { return id_at[index]; };
