@@ -17,5 +17,5 @@ jobs:
       - run: |
           lscpu | head -45; free -g; cat /sys/kernel/mm/transparent_hugepage/enabled; getconf PAGESIZE
           sudo sysctl -w kernel.perf_event_paranoid=-1
-          for v in base cap10 lim64 batch batch64; do g++ -std=c++20 -O3 -DNDEBUG -march=native -Iprobe/$v/include -Iprobe/$v/bench probe/$v/src/server.cpp probe/$v/bench/gateway_latency.cpp -pthread -o gw-$v & done; wait
-          for i in 1 2 3 4; do for v in base cap10 lim64 batch batch64; do for l in "50 in one" "500 in" "TCP one" "TCP steady 50k" "50 every 1ms"; do ./gw-$v "$l" | grep -v nanosec | sed "s/^/Q $v /"; done; done; done
+          for v in base c24 c24b c24lim; do g++ -std=c++20 -O3 -DNDEBUG -march=native -Iprobe/$v/include -Iprobe/$v/bench probe/$v/src/server.cpp probe/$v/bench/gateway_latency.cpp -pthread -o gw-$v & done; wait
+          for i in 1 2 3 4; do for v in base c24 c24b c24lim; do for l in "50 in one" "500 in" "TCP one" "TCP 50 every"; do ./gw-$v "$l" | grep -v nanosec | sed "s/^/Q $v /"; done; done; done
