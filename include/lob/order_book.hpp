@@ -23,8 +23,9 @@ public:
     static constexpr Price kMinPrice = 1;
     static constexpr Price kMaxPrice = PriceBitmap::kTicks - 1;
 
+    // Every block in use holds at least one open order, so max_orders blocks always suffice.
     explicit OrderBook(std::uint32_t max_orders)
-        : orders_(max_orders), ids_(max_orders), books_{HalfBook{}, HalfBook{}} {}
+        : blocks_(max_orders), ids_(max_orders), max_orders_(max_orders) {}
 
     template <typename Sink>
     void process(const Command& cmd, Sink&& sink) {
@@ -32,8 +33,8 @@ public:
             case CommandType::Limit: return on_limit(cmd, sink);
             case CommandType::Market: return on_market(cmd, sink);
             case CommandType::Cancel: return on_cancel(cmd, sink);
+            case CommandType::Malformed: return reject(cmd, RejectReason::Malformed, sink);
         }
-        reject(cmd, RejectReason::Malformed, sink);
     }
 
     // kNull when that side is empty.
@@ -43,21 +44,32 @@ public:
     [[nodiscard]] std::uint64_t quantity_at(Side side, Price price) const noexcept {
         return price <= kMaxPrice ? half(side).levels[price].quantity : 0;
     }
-    [[nodiscard]] std::uint32_t open_orders() const noexcept { return orders_.in_use(); }
+    [[nodiscard]] std::uint32_t open_orders() const noexcept { return open_orders_; }
 
 private:
-    // 32 bytes, aligned: two orders per 64-byte cache line, and none straddles two lines.
-    struct alignas(32) Order {
-        OrderId id;
-        Quantity qty;
-        Price price;
+    // Four consecutive orders of one price level, in exactly one 64-byte cache line.
+    //
+    // A level is a linked list of blocks: an "unrolled" list. Cancelling usually touches only
+    // the order's own block, where a list of single orders would also touch both neighbours.
+    // Matching reads four orders per cache line.
+    struct alignas(64) Block {
+        static constexpr std::uint32_t kSlots = 4;
+        OrderId id[kSlots];
+        Quantity qty[kSlots];  // 0: cancelled, filled, or not used yet
         std::uint32_t prev;
         std::uint32_t next;
+        std::uint16_t price;
         Side side;
+        std::uint8_t used;     // slots ever filled. They fill in order, so slot order is age
     };
-    static_assert(sizeof(Order) == 32);
+    static_assert(sizeof(Block) == 64 && kMaxPrice <= 0xFFFF);
 
-    // FIFO queue of the orders at one price. The head is the oldest and trades first.
+    // An order's location is one number: its block's index times four, plus its slot.
+    static constexpr std::uint32_t location(std::uint32_t block, std::uint32_t slot) noexcept {
+        return block * Block::kSlots + slot;
+    }
+
+    // FIFO queue of the orders at one price. The head block holds the oldest.
     struct Level {
         std::uint32_t head = kNull;
         std::uint32_t tail = kNull;
@@ -73,7 +85,9 @@ private:
     const HalfBook& half(Side s) const noexcept { return books_[static_cast<std::size_t>(s)]; }
 
     [[nodiscard]] std::uint32_t find(OrderId id) const noexcept {
-        return ids_.find(id, [this](std::uint32_t index) { return orders_[index].id; });
+        return ids_.find(id, [this](std::uint32_t at) {
+            return blocks_[at / Block::kSlots].id[at % Block::kSlots];
+        });
     }
 
     template <typename Sink>
@@ -84,7 +98,7 @@ private:
         if (find(cmd.id) != kNull) return reject(cmd, RejectReason::DuplicateId, sink);
         // Checked before matching, so that an order is never half executed then refused.
         // Slightly strict: a crossing order might not have needed a slot.
-        if (orders_.full()) return reject(cmd, RejectReason::BookFull, sink);
+        if (open_orders_ == max_orders_) return reject(cmd, RejectReason::BookFull, sink);
 
         sink(Event{cmd.id, cmd.recv_ns, cmd.price, cmd.qty, cmd.qty, EventType::Accepted,
                    RejectReason::None});
@@ -108,12 +122,15 @@ private:
 
     template <typename Sink>
     void on_cancel(const Command& cmd, Sink& sink) {
-        const std::uint32_t index = find(cmd.id);
-        if (index == kNull) return reject(cmd, RejectReason::UnknownOrder, sink);
-        const Order order = orders_[index];
-        remove(index);
-        sink(Event{order.id, cmd.recv_ns, order.price, order.qty, 0, EventType::Cancelled,
-                   RejectReason::None});
+        const std::uint32_t at = find(cmd.id);
+        if (at == kNull) return reject(cmd, RejectReason::UnknownOrder, sink);
+        const std::uint32_t index = at / Block::kSlots;
+        const std::uint32_t slot = at % Block::kSlots;
+        const Price price = blocks_[index].price;
+        const Quantity open = blocks_[index].qty[slot];
+        half(blocks_[index].side).levels[price].quantity -= open;
+        remove(index, slot);
+        sink(Event{cmd.id, cmd.recv_ns, price, open, 0, EventType::Cancelled, RejectReason::None});
     }
 
     // Trades cmd against the opposite side while prices cross. Returns the unfilled quantity.
@@ -129,56 +146,69 @@ private:
             if (buying ? best > limit : best < limit) break;  // prices no longer cross
 
             Level& level = opposite.levels[best];
-            const std::uint32_t index = level.head;  // oldest order at the best price
-            Order& maker = orders_[index];
-            const Quantity traded = std::min(left, maker.qty);
+            const std::uint32_t index = level.head;
+            Block& block = blocks_[index];
+            std::uint32_t slot = 0;  // the oldest open order at the best price
+            while (block.qty[slot] == 0) ++slot;  // ends: a block in use has an open order
+
+            const OrderId maker = block.id[slot];
+            const Quantity traded = std::min(left, block.qty[slot]);
+            const Quantity maker_left = block.qty[slot] - traded;
             left -= traded;
-            maker.qty -= traded;
             level.quantity -= traded;
 
             // The resting order set the price, so both sides trade at `best`.
-            sink(Event{maker.id, cmd.recv_ns, best, traded, maker.qty, EventType::Fill,
+            sink(Event{maker, cmd.recv_ns, best, traded, maker_left, EventType::Fill,
                        RejectReason::None});
             sink(Event{cmd.id, cmd.recv_ns, best, traded, left, EventType::Fill,
                        RejectReason::None});
-            if (maker.qty == 0) remove(index);
+            if (maker_left == 0) remove(index, slot);
+            else block.qty[slot] = maker_left;
         }
         return left;
     }
 
-    // Appends to the tail of its price level: last in time priority.
+    // Takes the next slot of the level's last block: last in time priority.
     void rest(const Command& cmd, Quantity qty) noexcept {
-        const std::uint32_t index = orders_.allocate();  // cannot fail: full() was checked
         HalfBook& book = half(cmd.side);
         Level& level = book.levels[cmd.price];
-        orders_[index] = Order{cmd.id, qty, cmd.price, level.tail, kNull, cmd.side};
-
-        if (level.tail == kNull) {
-            level.head = index;
-            book.occupied.set(cmd.price);
-        } else {
-            orders_[level.tail].next = index;
+        if (level.tail == kNull || blocks_[level.tail].used == Block::kSlots) {
+            const std::uint32_t index = blocks_.allocate();  // cannot fail: see the constructor
+            blocks_[index] = Block{{}, {}, level.tail, kNull, static_cast<std::uint16_t>(cmd.price),
+                                   cmd.side, 0};
+            if (level.tail == kNull) {
+                level.head = index;
+                book.occupied.set(cmd.price);
+            } else {
+                blocks_[level.tail].next = index;
+            }
+            level.tail = index;
         }
-        level.tail = index;
+        Block& block = blocks_[level.tail];
+        const std::uint32_t slot = block.used++;
+        block.id[slot] = cmd.id;
+        block.qty[slot] = qty;
         level.quantity += qty;
-        ids_.insert(cmd.id, index);
+        ids_.insert(cmd.id, location(level.tail, slot));
+        ++open_orders_;
     }
 
-    // Unlinks an order from anywhere in its queue, in constant time.
-    void remove(std::uint32_t index) noexcept {
-        const Order order = orders_[index];
-        HalfBook& book = half(order.side);
-        Level& level = book.levels[order.price];
+    // Removes an order in constant time. The block goes too once all its orders are gone.
+    void remove(std::uint32_t index, std::uint32_t slot) noexcept {
+        Block& block = blocks_[index];
+        ids_.erase(block.id[slot], location(index, slot));
+        --open_orders_;
+        block.qty[slot] = 0;
+        if ((block.qty[0] | block.qty[1] | block.qty[2] | block.qty[3]) != 0) return;
 
-        if (order.prev == kNull) level.head = order.next;
-        else orders_[order.prev].next = order.next;
-        if (order.next == kNull) level.tail = order.prev;
-        else orders_[order.next].prev = order.prev;
-
-        level.quantity -= order.qty;
-        if (level.head == kNull) book.occupied.clear(order.price);
-        ids_.erase(order.id, index);
-        orders_.release(index);
+        HalfBook& book = half(block.side);
+        Level& level = book.levels[block.price];
+        if (block.prev == kNull) level.head = block.next;
+        else blocks_[block.prev].next = block.next;
+        if (block.next == kNull) level.tail = block.prev;
+        else blocks_[block.next].prev = block.prev;
+        if (level.head == kNull) book.occupied.clear(block.price);
+        blocks_.release(index);
     }
 
     template <typename Sink>
@@ -186,9 +216,11 @@ private:
         sink(Event{cmd.id, cmd.recv_ns, cmd.price, cmd.qty, 0, EventType::Rejected, reason});
     }
 
-    Arena<Order> orders_;
+    Arena<Block> blocks_;
     IdMap ids_;
     std::array<HalfBook, 2> books_;
+    std::uint32_t open_orders_ = 0;
+    std::uint32_t max_orders_;
 };
 
 }  // namespace lob

@@ -12,7 +12,7 @@ namespace lob {
 // Fixed-capacity arena of equally sized slots, addressed by 32-bit index.
 //
 // - One allocation, made at construction. allocate() and release() never call malloc.
-// - An index is half the size of a pointer, so an order fits in 32 bytes.
+// - An index is half the size of a pointer, so more data fits in a cache line.
 // - The free list is LIFO: the slot freed last is reused first, and is the one most
 //   likely to still be in cache.
 // - Slots never handed out come from a bump index, so a fresh book fills memory in order.

@@ -44,8 +44,12 @@ struct ServerStats {
 // One gateway thread owns every socket, TCP and UDP. That is what makes the
 // single-producer, single-consumer rings correct.
 //
-// It cannot deadlock: the engine may wait for space in the outbound ring, but the gateway
-// never waits for anything, so it always comes back to drain that ring.
+// The gateway works in turns: read what has arrived, collect every reply to it, then send.
+// System calls take microseconds and matching takes tens of nanoseconds, so no reply should
+// wait behind a system call. Collecting first also puts a whole burst's replies in one send.
+//
+// It cannot deadlock: the engine may wait for space in the outbound ring, but whenever the
+// gateway waits for the engine, it is draining that ring.
 class Server {
 public:
     explicit Server(ServerConfig config);  // binds the sockets; throws std::system_error
@@ -66,12 +70,12 @@ private:
     void gateway_loop();
     void engine_loop();
 
-    bool drain_events();
-    bool read_udp();
-    bool read_tcp();
+    void read_udp();
+    void read_tcp(Session& session);
+    void collect_replies();
     void accept_tcp();
-    void handle(Session& session, const std::uint8_t* message, std::uint64_t now);
-    void queue_response(Session& session, const wire::Response& response, std::uint64_t recv_ns);
+    void handle(const Session& session, const std::uint8_t* message, std::uint64_t now);
+    void queue_response(const Event& event);
     void flush_dirty();
     void flush(Session& session);
     void close_tcp(Session& session);
@@ -91,11 +95,11 @@ private:
     std::vector<Session*> tcp_;                                 // those with an open socket
     std::vector<Session*> dirty_;                               // those with bytes to send
     std::unordered_map<std::uint64_t, Session*> udp_sessions_;  // by address and port
+    std::size_t in_flight_ = 0;  // commands whose last event has not come back yet
     ServerStats stats_;
 
     std::atomic<bool> stop_{false};
     std::atomic<bool> input_closed_{false};
-    std::atomic<bool> engine_done_{false};
     std::thread gateway_thread_;
     std::thread engine_thread_;
 };

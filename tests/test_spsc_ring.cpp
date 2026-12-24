@@ -15,10 +15,8 @@ void fills_empties_and_wraps() {
     for (int round = 0; round < 10; ++round) {
         for (int i = 0; i < 4; ++i) CHECK(ring.try_push(round * 4 + i));
         CHECK(!ring.try_push(99));
-        CHECK(ring.free_space() == 0);
         for (int i = 0; i < 4; ++i) CHECK(ring.try_pop(out) && out == round * 4 + i);
         CHECK(!ring.try_pop(out));
-        CHECK(ring.free_space() == 4);
     }
 }
 

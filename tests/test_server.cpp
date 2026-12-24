@@ -119,8 +119,8 @@ void repeated_and_malformed_udp_messages_do_no_harm() {
     CHECK(server.stats().malformed == 2);
 }
 
-// The replies over TCP must equal what a book driven directly produces. The rings hold far
-// fewer commands than this, so it also exercises backpressure.
+// The replies over TCP must equal what a book driven directly produces. The server's
+// buffers hold far fewer commands than this, so it also exercises backpressure.
 void a_burst_over_tcp_gives_the_same_events_as_a_direct_book() {
     const Workload w = make_workload(2'000, 150'000, 3);
     std::vector<Command> commands = w.fill;
