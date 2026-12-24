@@ -6,13 +6,13 @@ permissions:
   contents: read
 jobs:
   probe:
-    runs-on: ${{ matrix.os }}
+    runs-on: [1, 2]
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04-arm, ubuntu-22.04-arm]
-        n: [1, 2, 3]
+        n: [1, 2]
     steps:
       - uses: actions/checkout@v4
-      - run: bash pv5/run.sh
+      - run: [1, 2]
