@@ -46,8 +46,8 @@ public:
     [[nodiscard]] std::uint32_t open_orders() const noexcept { return orders_.in_use(); }
 
 private:
-    // 32 bytes: two orders per 64-byte cache line.
-    struct Order {
+    // 32 bytes, aligned: two orders per 64-byte cache line, and none straddles two lines.
+    struct alignas(32) Order {
         OrderId id;
         Quantity qty;
         Price price;

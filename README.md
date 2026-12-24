@@ -46,16 +46,15 @@ Taken in December 2026 on a cloud virtual machine: 4 vCPUs of an Intel Xeon at 2
 
 ### Matching engine alone (`build/engine_latency`)
 
-10,000 resting orders and 1 million commands. Each figure includes about 26 to 37 ns of clock
-overhead.
+10,000 resting orders and 1 million commands. Each figure includes about 26 ns of clock overhead.
 
 | | p50 | p99 |
 |---|---|---|
-| New order that rests | 46 to 60 ns | 124 to 157 ns |
-| New order that trades | 188 to 248 ns | 472 to 806 ns |
-| Cancel | 68 to 127 ns | 192 to 343 ns |
+| New order that rests | 45 ns | 122 to 127 ns |
+| New order that trades | 184 to 187 ns | 462 to 479 ns |
+| Cancel | 61 ns | 155 to 204 ns |
 
-Throughput: 21 to 32 million commands per second on one thread.
+Throughput: 32 million commands per second on one thread.
 
 ### Through the gateway (`build/gateway_latency`)
 
@@ -66,15 +65,16 @@ in either.
 
 | Load | Execution p50 | Execution p99 | Round trip p50 |
 |---|---|---|---|
-| TCP, one at a time | 1.1 to 1.5 µs | 5.9 to 7.3 µs | 9.1 to 9.5 µs |
-| UDP, one at a time | 1.1 to 1.4 µs | 4.2 to 5.0 µs | 5.4 to 6.0 µs |
-| TCP, 50,000 per second | 1.2 to 1.6 µs | 8.1 to 29.2 µs | 9.4 to 9.6 µs |
-| UDP, 50,000 per second | 1.2 to 1.4 µs | 7.9 to 10.0 µs | 5.8 to 6.3 µs |
-| TCP, 50 at once every 1 ms | 4.8 to 5.6 µs | 12.4 to 16.8 µs | 100 to 113 µs |
-| UDP, 50 at once every 1 ms | 3.3 to 4.9 µs | 29.7 to 34.8 µs | 57 to 66 µs |
+| TCP, one at a time | 1.0 to 1.3 µs | 6.2 to 6.6 µs | 8.9 to 9.4 µs |
+| UDP, one at a time | 0.9 to 1.3 µs | 3.8 to 4.6 µs | 5.2 to 5.8 µs |
+| TCP, 50,000 per second | 1.0 to 1.3 µs | 6.8 to 14.7 µs | 9.6 to 9.8 µs |
+| UDP, 50,000 per second | 0.9 to 1.4 µs | 4.4 to 15.2 µs | 5.7 to 6.2 µs |
+| TCP, 50 at once every 1 ms | 5.4 to 5.8 µs | 13.7 to 17.6 µs | 103 to 118 µs |
+| UDP, 50 at once every 1 ms | 1.9 to 6.3 µs | 16.5 to 201 µs | 58 to 63 µs |
 
 So execution is under 10 µs at the median under every load tested. At p99 it is under 10 µs
-only at light load. Under bursts it is not.
+with one order at a time, sometimes above it at 50,000 per second, and always above it under
+bursts.
 
 ### Cache misses (`tools/cache_misses.sh sim`)
 
@@ -87,13 +87,13 @@ command, without those of the replay loop.
 |---|---|---|---|
 | 1,000 | Standard containers, `malloc` | 3.94 | 0.00 |
 | | Same containers, arena | 3.22 (-18%) | 0.00 |
-| | This order book | 1.07 (-73%) | 0.00 |
+| | This order book | 1.01 (-74%) | 0.00 |
 | 10,000 | Standard containers, `malloc` | 5.60 | 0.06 |
 | | Same containers, arena | 5.15 (-8%) | 0.04 |
-| | This order book | 2.41 (-57%) | 0.15 |
+| | This order book | 2.17 (-61%) | 0.15 |
 | 100,000 | Standard containers, `malloc` | 5.86 | 2.95 |
 | | Same containers, arena | 5.39 (-8%) | 2.61 (-11%) |
-| | This order book | 2.89 (-51%) | 1.61 (-45%) |
+| | This order book | 2.67 (-54%) | 1.46 (-50%) |
 
 Swapping `malloc` for an arena is the smaller part of the gain. Most comes from what the arena
 makes possible: 32-byte orders linked by index, a flat id table, and price levels in an array.

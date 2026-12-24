@@ -12,6 +12,8 @@
 using namespace lob;
 
 // Count every heap allocation in this program, to prove that the engine makes none.
+// Sanitizers bring their own operator new, so those builds leave this check out.
+#if !defined(LOB_SANITIZED)
 static std::size_t g_allocations = 0;
 void* operator new(std::size_t size) {
     ++g_allocations;
@@ -20,6 +22,7 @@ void* operator new(std::size_t size) {
 }
 void operator delete(void* p) noexcept { std::free(p); }
 void operator delete(void* p, std::size_t) noexcept { std::free(p); }
+#endif
 
 namespace {
 
@@ -143,6 +146,7 @@ void random_commands_match_the_reference_book() {
     }
 }
 
+#if !defined(LOB_SANITIZED)
 void processing_never_allocates() {
     const Workload w = make_workload(10'000, 200'000, 7);
     OrderBook book(50'000);
@@ -153,6 +157,7 @@ void processing_never_allocates() {
     CHECK(g_allocations == before);
     CHECK(events > w.burst.size());
 }
+#endif
 
 }  // namespace
 
@@ -164,5 +169,7 @@ int main() {
     RUN(market_order_never_rests);
     RUN(bad_commands_are_rejected_and_change_nothing);
     RUN(random_commands_match_the_reference_book);
+#if !defined(LOB_SANITIZED)
     RUN(processing_never_allocates);
+#endif
 }

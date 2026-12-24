@@ -26,6 +26,7 @@ endif()
 if(LOB_SANITIZE)
   target_compile_options(lob PUBLIC -fsanitize=${LOB_SANITIZE} -fno-sanitize-recover=all -g)
   target_link_options(lob PUBLIC -fsanitize=${LOB_SANITIZE})
+  target_compile_definitions(lob PUBLIC LOB_SANITIZED)
 endif()
 
 add_executable(lob_server src/main.cpp)
