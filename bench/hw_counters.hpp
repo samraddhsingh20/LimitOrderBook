@@ -9,6 +9,7 @@
 #include <array>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <string>
 #include <vector>
 
@@ -56,11 +57,9 @@ private:
                 std::fclose(f);
             }
         if (type == 0) return void(why_ = "no ARM performance unit");
-        add("L1D_refill", type, 0x03);
-        add("L2D_refill", type, 0x17);
-        add("L1D_access", type, 0x04);
-        add("branch_misses", type, 0x10);
-        add("instructions", type, 0x08);
+        if (const char* ev = std::getenv("EV")) {
+            char* end; for (const char* q = ev; *q; q = *end ? end + 1 : end) { const auto c = std::strtoul(q, &end, 16); char n[16]; std::snprintf(n, 16, "x%02lx", c); add(n, type, c); }
+        }
 #else
         const auto cache = [](std::uint64_t which) {
             return which | (PERF_COUNT_HW_CACHE_OP_READ << 8) |

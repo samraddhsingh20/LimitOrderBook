@@ -25,7 +25,7 @@ For the sanitizers, add `-DLOB_SANITIZE=thread` or `-DLOB_SANITIZE=address,undef
 | Part | File | Idea |
 |---|---|---|
 | Order book | `include/lob/order_book.hpp` | Best price first, then oldest first. Limit, market and cancel. |
-| Memory arena | `include/lob/arena.hpp` | One allocation at start-up. Four orders share each 64-byte cache line. |
+| Memory arena | `include/lob/order_arena.hpp`, `arena.hpp` | One allocation at start-up. Four orders share each 64-byte cache line. |
 | Price levels | `include/lob/price_bitmap.hpp` | An array indexed by tick. A 3-level bitmap finds the best price. |
 | Order lookup | `include/lob/id_map.hpp` | Flat hash table with linear probing, 8 bytes per entry. |
 | Ring buffer | `include/lob/spsc_ring.hpp` | One producer, one consumer, acquire/release, no locks. |

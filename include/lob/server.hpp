@@ -32,7 +32,8 @@ struct ServerStats {
     std::uint64_t udp_stale = 0;       // duplicate or late datagrams' messages, dropped
     std::uint64_t udp_gaps = 0;        // sequence numbers that were skipped
     std::uint64_t slow_disconnects = 0;
-    // Per response: from recv() returning to just before send() is called.
+    // Per response: from the turn's first receive call returning to just before send() is
+    // called.
     std::vector<std::uint32_t> latency_ns;
 };
 
@@ -74,7 +75,8 @@ private:
     void read_tcp(Session& session);
     void collect_replies();
     void accept_tcp();
-    void handle(const Session& session, const std::uint8_t* message, std::uint64_t now);
+    void note_received();
+    void handle(const Session& session, const std::uint8_t* message);
     void queue_response(const Event& event);
     void flush_dirty();
     void flush(Session& session);
@@ -86,8 +88,10 @@ private:
     int udp_fd_ = -1;
     int listen_fd_ = -1;
 
-    SpscRing<Command, 1 << 16> inbound_;
-    SpscRing<Event, 1 << 16> outbound_;
+    // Small enough for the slots to stay in the cache. If one fills up, its producer waits.
+    static constexpr std::size_t kRingSize = 1 << 10;
+    SpscRing<Command, kRingSize> inbound_;
+    SpscRing<Event, kRingSize> outbound_;
     OrderBook book_;  // engine thread only
 
     // Gateway thread only.
@@ -96,6 +100,7 @@ private:
     std::vector<Session*> dirty_;                               // those with bytes to send
     std::unordered_map<std::uint64_t, Session*> udp_sessions_;  // by address and port
     std::size_t in_flight_ = 0;  // commands whose last event has not come back yet
+    std::uint64_t received_ns_ = 0;  // when this turn's first bytes arrived. 0: none yet
     ServerStats stats_;
 
     std::atomic<bool> stop_{false};

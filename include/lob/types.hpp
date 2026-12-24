@@ -33,7 +33,6 @@ enum class RejectReason : std::uint8_t {
 
 struct Command {
     OrderId id;
-    std::uint64_t recv_ns;  // when the gateway received it, for latency accounting
     Price price;            // ignored for Market and Cancel
     Quantity qty;           // ignored for Cancel
     CommandType type;
@@ -42,7 +41,6 @@ struct Command {
 
 struct Event {
     OrderId id;             // the order this event is about
-    std::uint64_t recv_ns;  // copied from the command that caused the event
     Price price;            // Fill: the resting order's price
     Quantity qty;           // Fill: traded. Cancelled: quantity removed
     Quantity remaining;     // open quantity left on this order
@@ -50,5 +48,8 @@ struct Event {
     RejectReason reason;
     bool last = false;      // the final event of its command. Set by the engine thread
 };
+
+// Both cross between CPU cores, so every byte counts.
+static_assert(sizeof(Command) == 24 && sizeof(Event) == 24);
 
 }  // namespace lob

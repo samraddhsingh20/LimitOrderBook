@@ -4,7 +4,7 @@
 #   tools/measure.sh results/NAME.txt [runs]
 #   tools/summarise.py results/NAME.txt
 #
-# Close other programs first. Takes about 30 seconds per run, plus a minute for the cache
+# Close other programs first. Takes about a minute per run, plus a minute for the cache
 # simulation, which is left out where Valgrind is not installed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -23,6 +23,8 @@ mkdir -p "$(dirname "$file")"
   else
     echo "cpu       $(lscpu | sed -n 's/^Model name: *//p'), $(nproc) cpus, hypervisor: $(lscpu | sed -n 's/^Hypervisor vendor: *//p')"
   fi
+  # L2 decides what fits, and differs between machines sold under one name.
+  [[ $(uname) == Linux ]] && lscpu | sed -n 's/^\(L[123][^:]*\): */caches    \1 /p'
   compiler=$(sed -n 's/^CMAKE_CXX_COMPILER:[A-Z]*=//p' build/CMakeCache.txt)
   echo "compiler  $("$compiler" --version | head -1), -O3 -march=native"
   for run in $(seq "$runs"); do
@@ -30,12 +32,10 @@ mkdir -p "$(dirname "$file")"
     ./build/engine_latency
     echo; echo "=== run $run: gateway_latency"
     ./build/gateway_latency
-    echo; echo "=== run $run: speed against standard containers"
-    for depth in 1000 10000 100000; do
-      for book in malloc arena book; do
-        echo "speed $depth $book $(./build/cache_misses "$book" "$depth" | grep -oE 'ns_per_command [0-9.]+')"
-      done
-    done
+    echo; echo "=== run $run: ring_vs_mutex"
+    ./build/ring_vs_mutex
+    echo; echo "=== run $run: cache_misses, time and hardware counters"
+    tools/cache_misses.sh hw
   done
   if command -v valgrind >/dev/null; then
     echo; echo "=== cache misses per command, SIMULATED by $(valgrind --version) Cachegrind"

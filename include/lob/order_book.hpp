@@ -81,7 +81,7 @@ private:
         // Slightly strict: a crossing order might not have needed a slot.
         if (open_orders_ == max_orders_) return reject(cmd, RejectReason::BookFull, sink);
 
-        sink(Event{cmd.id, cmd.recv_ns, cmd.price, cmd.qty, cmd.qty, EventType::Accepted,
+        sink(Event{cmd.id, cmd.price, cmd.qty, cmd.qty, EventType::Accepted,
                    RejectReason::None});
         const Quantity left = match(cmd, cmd.price, sink);
         if (left > 0) rest(cmd, left);
@@ -93,12 +93,12 @@ private:
         if (cmd.qty == 0) return reject(cmd, RejectReason::BadQuantity, sink);
         if (find(cmd.id) != Orders::kNone) return reject(cmd, RejectReason::DuplicateId, sink);
 
-        sink(Event{cmd.id, cmd.recv_ns, 0, cmd.qty, cmd.qty, EventType::Accepted,
+        sink(Event{cmd.id, 0, cmd.qty, cmd.qty, EventType::Accepted,
                    RejectReason::None});
         const Price worst = cmd.side == Side::Buy ? kMaxPrice : kMinPrice;
         const Quantity left = match(cmd, worst, sink);
         if (left > 0)
-            sink(Event{cmd.id, cmd.recv_ns, 0, left, 0, EventType::Cancelled, RejectReason::None});
+            sink(Event{cmd.id, 0, left, 0, EventType::Cancelled, RejectReason::None});
     }
 
     template <typename Sink>
@@ -108,7 +108,7 @@ private:
         const Price price = orders_.price(order);
         const Quantity open = orders_.quantity(order);
         remove(half(orders_.side(order)), price, order, open);
-        sink(Event{cmd.id, cmd.recv_ns, price, open, 0, EventType::Cancelled, RejectReason::None});
+        sink(Event{cmd.id, price, open, 0, EventType::Cancelled, RejectReason::None});
     }
 
     // Trades cmd against the opposite side while prices cross. Returns the unfilled quantity.
@@ -132,9 +132,9 @@ private:
             left -= traded;
 
             // The resting order set the price, so both sides trade at `best`.
-            sink(Event{maker, cmd.recv_ns, best, traded, maker_left, EventType::Fill,
+            sink(Event{maker, best, traded, maker_left, EventType::Fill,
                        RejectReason::None});
-            sink(Event{cmd.id, cmd.recv_ns, best, traded, left, EventType::Fill,
+            sink(Event{cmd.id, best, traded, left, EventType::Fill,
                        RejectReason::None});
             if (maker_left == 0) {
                 remove(opposite, best, order, traded);
@@ -169,7 +169,7 @@ private:
 
     template <typename Sink>
     static void reject(const Command& cmd, RejectReason reason, Sink& sink) {
-        sink(Event{cmd.id, cmd.recv_ns, cmd.price, cmd.qty, 0, EventType::Rejected, reason});
+        sink(Event{cmd.id, cmd.price, cmd.qty, 0, EventType::Rejected, reason});
     }
 
     Orders orders_;
