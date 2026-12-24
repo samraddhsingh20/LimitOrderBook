@@ -23,9 +23,10 @@ jobs:
           - { name: Address and UB sanitizers, os: ubuntu-24.04, cxx: clang++, sanitize: "address,undefined" }
     steps:
       - uses: actions/checkout@v4
+      # Runners have different CPUs, so don't tune for whichever one this is.
       - name: Build
         run: |
-          cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DLOB_SANITIZE=${{ matrix.sanitize }} -DCMAKE_CXX_FLAGS=-Werror
+          cmake -S . -B build -DLOB_NATIVE=OFF -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DLOB_SANITIZE=${{ matrix.sanitize }} -DCMAKE_CXX_FLAGS=-Werror
           cmake --build build -j 4
       - name: Test
         run: ctest --test-dir build --output-on-failure --timeout 300
