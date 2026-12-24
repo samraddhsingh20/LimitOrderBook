@@ -28,9 +28,9 @@ For the sanitizers, add `-DLOB_SANITIZE=thread` or `-DLOB_SANITIZE=address,undef
 | Memory arena | `include/lob/order_arena.hpp`, `arena.hpp` | One allocation at start-up. Four orders share each 64-byte cache line. |
 | Price levels | `include/lob/price_bitmap.hpp` | An array indexed by tick. A 3-level bitmap finds the best price. |
 | Order lookup | `include/lob/id_map.hpp` | Flat hash table with linear probing, 8 bytes per entry. |
-| Ring buffer | `include/lob/spsc_ring.hpp` | One producer, one consumer, acquire/release, no locks. |
+| Ring buffer | `include/lob/spsc_ring.hpp` | One producer, one consumer, acquire/release, no locks. In a burst, up to 16 items are published at once. |
 | Wire format | `include/lob/protocol.hpp` | 24-byte little-endian messages. |
-| Gateway | `src/server.cpp` | One thread owns every socket: read a batch, collect the replies, send once. |
+| Gateway | `src/server.cpp` | One thread owns every socket: read a batch, collect the replies, send once. A batch has at most 80 orders from each TCP client. |
 
 Processing a command makes no heap allocation. A test counts them.
 
@@ -68,7 +68,7 @@ and any time an order waits in the kernel before it is read.
 
 | Load | ARM p50, µs | ARM p99, µs | VM p50, µs | VM p99, µs |
 |---|---|---|---|---|
-| TCP or UDP, one order at a time | 0.5 to 0.6 | 1.0 to 1.2 | 1.4 | 4.1 to 5.2 |
+| TCP or UDP, one order at a time | 0.5 to 0.6 | 1.0 to 1.2 | 1.3 to 1.4 | 4.1 to 5.2 |
 | TCP or UDP, 50,000 or 100,000 a second | 0.5 to 0.6 | 1.0 to 1.2 | 1.4 to 1.5 | 8.8 to 13.4 |
 | TCP or UDP, 50 separate sends every 1 ms | 0.6 to 0.7 | 1.2 to 1.3 | 2.0 to 4.7 | 12.4 to 17.6 |
 | TCP, 50 orders in one send, every 1 ms | 3.3 to 4.8 | 4.4 to 6.3 | 15.7 | 29.5 |
