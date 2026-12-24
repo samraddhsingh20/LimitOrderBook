@@ -1,0 +1,179 @@
+#include "check.hpp"
+#include "lob/client.hpp"
+#include "lob/server.hpp"
+#include "workload.hpp"
+
+#include <array>
+#include <chrono>
+#include <csignal>
+#include <thread>
+#include <vector>
+
+using namespace lob;
+using enum Client::Transport;
+
+namespace {
+
+ServerConfig test_config() {
+    ServerConfig config;
+    config.max_orders = 100'000;
+    config.yield_when_idle = true;
+    return config;
+}
+
+wire::Request limit(std::uint64_t id, Side side, Price price, Quantity qty) {
+    return {CommandType::Limit, side, 0, id, price, qty};
+}
+wire::Request cancel(std::uint64_t id) { return {CommandType::Cancel, Side::Buy, 0, id, 0, 0}; }
+
+wire::Response next(Client& client) {
+    wire::Response r{};
+    CHECK(client.receive(r));
+    return r;
+}
+
+void wire_layout_is_fixed() {
+    std::array<std::uint8_t, wire::kMessageSize> b;
+    wire::encode(wire::Request{CommandType::Cancel, Side::Sell, 0x01020304, 0x0A0B0C0D0E0F, 7, 9},
+                 b.data());
+    const std::array<std::uint8_t, 24> expected{1,    2,    1, 0, 4, 3, 2, 1, 0x0F, 0x0E, 0x0D, 0x0C,
+                                                0x0B, 0x0A, 0, 0, 7, 0, 0, 0, 9,    0,    0,    0};
+    CHECK(b == expected);
+    wire::Request r{};
+    CHECK(wire::decode(b.data(), r));
+    CHECK(r.seq == 0x01020304 && r.client_id == 0x0A0B0C0D0E0F && r.price == 7 && r.qty == 9);
+    b[2] = 2;  // no such side
+    CHECK(!wire::decode(b.data(), r));
+}
+
+void a_tcp_order_trades_with_a_udp_order_and_both_are_told() {
+    Server server(test_config());
+    server.start();
+    Client tcp(Tcp, server.port());
+    Client udp(Udp, server.port());
+    tcp.send(limit(1, Side::Sell, 100, 10));
+    CHECK(next(tcp).type == EventType::Accepted);
+    udp.send(limit(1, Side::Buy, 105, 4));  // same client id: no clash between sessions
+    CHECK(next(udp).type == EventType::Accepted);
+    const auto taker = next(udp);
+    CHECK(taker.type == EventType::Fill && taker.price == 100 && taker.qty == 4 && taker.remaining == 0);
+    const auto maker = next(tcp);
+    CHECK(maker.type == EventType::Fill && maker.client_id == 1 && maker.remaining == 6);
+}
+
+void clients_cannot_cancel_each_others_orders() {
+    Server server(test_config());
+    server.start();
+    Client a(Tcp, server.port());
+    Client b(Tcp, server.port());
+    a.send(limit(7, Side::Buy, 100, 10));
+    CHECK(next(a).type == EventType::Accepted);
+    b.send(cancel(7));
+    CHECK(next(b).reason == RejectReason::UnknownOrder);
+    a.send(cancel(7));
+    CHECK(next(a).type == EventType::Cancelled);
+}
+
+void tcp_messages_may_arrive_split_or_joined() {
+    Server server(test_config());
+    server.start();
+    Client client(Tcp, server.port());
+    std::array<std::uint8_t, 3 * wire::kMessageSize> bytes;
+    for (std::uint64_t i = 0; i < 3; ++i)
+        wire::encode(limit(i + 1, Side::Buy, 100, 1), bytes.data() + i * wire::kMessageSize);
+    // 5 bytes, then the rest of message 1 with all of 2 and half of 3, then the rest.
+    std::size_t from = 0;
+    for (const std::size_t to : {5, 60, 72}) {
+        client.send_bytes(bytes.data() + from, to - from);
+        from = to;
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    }
+    for (std::uint64_t i = 0; i < 3; ++i) {
+        const auto r = next(client);
+        CHECK(r.type == EventType::Accepted && r.client_id == i + 1);
+    }
+}
+
+void repeated_and_malformed_udp_messages_do_no_harm() {
+    Server server(test_config());
+    server.start();
+    Client client(Udp, server.port());
+    std::array<std::uint8_t, wire::kMessageSize> bytes;
+    wire::Request request = limit(1, Side::Buy, 100, 1);
+    request.seq = 3;  // 1 and 2 never arrive
+    wire::encode(request, bytes.data());
+    client.send_bytes(bytes.data(), bytes.size());
+    client.send_bytes(bytes.data(), bytes.size());      // repeated by the network
+    client.send_bytes(bytes.data(), bytes.size() - 1);  // wrong size
+    wire::encode(cancel(1), bytes.data());
+    wire::put(bytes.data() + 4, std::uint32_t{4});
+    client.send_bytes(bytes.data(), bytes.size());
+    CHECK(next(client).type == EventType::Accepted);
+    CHECK(next(client).type == EventType::Cancelled);  // and no DuplicateId between them
+    bytes[0] = 9;  // unknown version
+    wire::put(bytes.data() + 4, std::uint32_t{5});
+    client.send_bytes(bytes.data(), bytes.size());
+    CHECK(next(client).reason == RejectReason::Malformed);
+    server.stop();
+    CHECK(server.stats().udp_stale == 1);
+    CHECK(server.stats().udp_gaps == 2);
+    CHECK(server.stats().malformed == 2);
+}
+
+// The replies over TCP must equal what a book driven directly produces. The rings hold far
+// fewer commands than this, so it also exercises backpressure.
+void a_burst_over_tcp_gives_the_same_events_as_a_direct_book() {
+    const Workload w = make_workload(2'000, 150'000, 3);
+    std::vector<Command> commands = w.fill;
+    commands.insert(commands.end(), w.burst.begin(), w.burst.end());
+
+    std::vector<Event> expected;
+    OrderBook book(test_config().max_orders);
+    for (const Command& c : commands) book.process(c, [&](const Event& e) { expected.push_back(e); });
+
+    Server server(test_config());
+    server.start();
+    Client client(Tcp, server.port());
+    std::thread sender([&] {
+        for (const Command& c : commands) client.send({c.type, c.side, 0, c.id, c.price, c.qty});
+    });
+    for (const Event& e : expected) {
+        const auto r = next(client);
+        CHECK(r.type == e.type && r.reason == e.reason && r.client_id == e.id);
+        CHECK(r.price == e.price && r.qty == e.qty && r.remaining == e.remaining);
+    }
+    sender.join();
+    server.stop();
+    CHECK(server.stats().commands == commands.size());
+}
+
+void a_client_that_never_reads_is_disconnected_and_others_carry_on() {
+    Server server(test_config());
+    server.start();
+    Client slow(Tcp, server.port());
+    bool disconnected = false;
+    try {
+        for (int i = 0; i < 3'000'000; ++i) slow.send(cancel(1));  // each earns a reply
+    } catch (const std::system_error&) {
+        disconnected = true;
+    }
+    CHECK(disconnected);
+    Client other(Tcp, server.port());
+    other.send(limit(1, Side::Buy, 100, 1));
+    CHECK(next(other).type == EventType::Accepted);
+    server.stop();
+    CHECK(server.stats().slow_disconnects == 1);
+}
+
+}  // namespace
+
+int main() {
+    std::signal(SIGPIPE, SIG_IGN);  // the last test writes to a closed socket
+    RUN(wire_layout_is_fixed);
+    RUN(a_tcp_order_trades_with_a_udp_order_and_both_are_told);
+    RUN(clients_cannot_cancel_each_others_orders);
+    RUN(tcp_messages_may_arrive_split_or_joined);
+    RUN(repeated_and_malformed_udp_messages_do_no_harm);
+    RUN(a_burst_over_tcp_gives_the_same_events_as_a_direct_book);
+    RUN(a_client_that_never_reads_is_disconnected_and_others_carry_on);
+}
