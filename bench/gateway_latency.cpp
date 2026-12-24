@@ -5,6 +5,8 @@
 //   round trip  as the client sees it: adds two sends and two receives through the kernel.
 //
 // Loopback has no network card, so neither is a wire-to-wire figure.
+//
+// Usage: gateway_latency [part of a load's name]
 #include "lob/client.hpp"
 #include "lob/platform.hpp"
 #include "lob/server.hpp"
@@ -24,12 +26,20 @@ constexpr std::uint32_t kDepth = 10'000;
 
 bool answers_a_command(const wire::Response& r) { return r.type != EventType::Fill; }
 
+struct Load {
+    const char* name;
+    Client::Transport transport;
+    std::size_t batch;           // commands due at the same moment
+    std::uint64_t interval_ns;   // time between batches. 0: wait for each reply, then send
+    bool one_send = false;       // the batch in one send() call, not one call per command
+};
+
 // Sends `batch` commands every `interval_ns`, whether or not earlier replies have arrived.
 // The round trip counts from when a command was due, not from when it was sent. Otherwise a
 // stall would delay the later sends and hide itself ("coordinated omission").
-// interval_ns == 0 means one at a time: wait for the reply, then send the next.
-void run(const char* name, Client::Transport transport, std::size_t count, std::size_t batch,
-         std::uint64_t interval_ns) {
+void run(const Load& load) {
+    const auto& [name, transport, batch, interval_ns, one_send] = load;
+    constexpr std::size_t count = 200'000;
     const Workload w = make_workload(kDepth, count, 42);
     ServerConfig config;
     config.max_orders = kDepth * 4;
@@ -44,6 +54,7 @@ void run(const char* name, Client::Transport transport, std::size_t count, std::
     const auto request = [](const Command& c) {
         return wire::Request{c.type, c.side, 0, c.id, c.price, c.qty};
     };
+    std::vector<wire::Request> requests(one_send ? batch : 1);
     wire::Response r{};
     std::size_t fill_responses = 0;
     for (const Command& c : w.fill) {
@@ -68,7 +79,8 @@ void run(const char* name, Client::Transport transport, std::size_t count, std::
                 client.send(request(w.burst[sent++]));
             }
         } else if (sent < count && now >= due(sent)) {
-            client.send(request(w.burst[sent++]));
+            for (wire::Request& next : requests) next = request(w.burst[sent++]);
+            client.send(requests);
         }
         // Every command gets one non-fill response, in order, so counting pairs them up.
         while (client.receive(r, MSG_DONTWAIT)) {
@@ -93,13 +105,21 @@ void run(const char* name, Client::Transport transport, std::size_t count, std::
 
 }  // namespace
 
-int main() {
+int main(int argc, char** argv) {
     using enum Client::Transport;
+    constexpr Load loads[] = {
+        {"TCP one at a time", Tcp, 1, 0},
+        {"UDP one at a time", Udp, 1, 0},
+        {"TCP steady 50k/s", Tcp, 1, 20'000},
+        {"UDP steady 50k/s", Udp, 1, 20'000},
+        {"TCP steady 100k/s", Tcp, 1, 10'000},
+        {"UDP steady 100k/s", Udp, 1, 10'000},
+        {"TCP 50 every 1ms", Tcp, 50, 1'000'000},
+        {"UDP 50 every 1ms", Udp, 50, 1'000'000},
+        {"TCP 50 in one send, every 1ms", Tcp, 50, 1'000'000, true},
+        {"TCP 500 in one send, every 5ms", Tcp, 500, 5'000'000, true},
+    };
     print_header();
-    run("TCP one at a time", Tcp, 200'000, 1, 0);
-    run("UDP one at a time", Udp, 200'000, 1, 0);
-    run("TCP steady 50k/s", Tcp, 200'000, 1, 20'000);
-    run("UDP steady 50k/s", Udp, 200'000, 1, 20'000);
-    run("TCP 50 every 1ms", Tcp, 200'000, 50, 1'000'000);
-    run("UDP 50 every 1ms", Udp, 200'000, 50, 1'000'000);
+    for (const Load& load : loads)
+        if (argc < 2 || std::string(load.name).find(argv[1]) != std::string::npos) run(load);
 }

@@ -1,0 +1,38 @@
+# Runs tools/measure.sh on GitHub's ARM servers, whose cache counters can be read. Start it
+# from the Actions tab. The job's log ends with the summary, and the raw output is attached.
+name: Measure
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: Number of runs
+        default: "5"
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    # The two images tend to get different CPUs.
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, ubuntu-22.04-arm]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Measure
+        env:
+          RUNS: ${{ inputs.runs }}
+          CXX: g++
+        run: |
+          sudo sysctl -w kernel.perf_event_paranoid=-1  # allow reading the cache counters
+          tools/measure.sh "results/measured.txt" "$RUNS"
+      - name: Summary
+        run: tools/summarise.py results/measured.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}
+          path: results/measured.txt

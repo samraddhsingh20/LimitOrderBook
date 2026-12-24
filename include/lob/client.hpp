@@ -12,6 +12,7 @@
 #include <cerrno>
 #include <cstdint>
 #include <cstring>
+#include <span>
 #include <system_error>
 #include <vector>
 
@@ -42,11 +43,18 @@ public:
     Client& operator=(const Client&) = delete;
 
     // Assigns the next sequence number.
-    void send(wire::Request request) {
-        request.seq = ++seq_;
-        std::array<std::uint8_t, wire::kMessageSize> bytes;
-        wire::encode(request, bytes.data());
-        send_bytes(bytes.data(), bytes.size());
+    void send(const wire::Request& request) { send(std::span(&request, 1)); }
+
+    // Sends them all with one call. Over UDP they must fit in one datagram.
+    void send(std::span<const wire::Request> requests) {
+        out_.resize(requests.size() * wire::kMessageSize);
+        std::uint8_t* at = out_.data();
+        for (wire::Request request : requests) {
+            request.seq = ++seq_;
+            wire::encode(request, at);
+            at += wire::kMessageSize;
+        }
+        send_bytes(out_.data(), out_.size());
     }
 
     void send_bytes(const std::uint8_t* data, std::size_t size) {
@@ -79,6 +87,7 @@ public:
 private:
     int fd_;
     std::uint32_t seq_ = 0;
+    std::vector<std::uint8_t> out_;
     std::array<std::uint8_t, 1 << 16> buffer_;
     std::size_t at_ = 0;
     std::size_t size_ = 0;

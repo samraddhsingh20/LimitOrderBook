@@ -33,7 +33,7 @@ public:
             const Resting o = *it->second;
             if (o.side == Side::Buy) erase(bids_, it);
             else erase(asks_, it);
-            sink(Event{o.id, c.recv_ns, o.price, o.qty, 0, EventType::Cancelled, RejectReason::None});
+            sink(Event{o.id, o.price, o.qty, 0, EventType::Cancelled, RejectReason::None});
             return;
         }
         const bool market = c.type == CommandType::Market;
@@ -41,7 +41,7 @@ public:
         if (!market && (c.price == 0 || c.price > 65535)) return reject(c, RejectReason::BadPrice, sink);
         if (ids_.contains(c.id)) return reject(c, RejectReason::DuplicateId, sink);
         if (!market && ids_.size() == max_orders_) return reject(c, RejectReason::BookFull, sink);
-        sink(Event{c.id, c.recv_ns, market ? 0 : c.price, c.qty, c.qty, EventType::Accepted,
+        sink(Event{c.id, market ? 0 : c.price, c.qty, c.qty, EventType::Accepted,
                    RejectReason::None});
         Quantity left = c.qty;
         if (c.side == Side::Buy) {
@@ -52,7 +52,7 @@ public:
             if (left > 0 && !market) rest(asks_, c, left);
         }
         if (left > 0 && market)
-            sink(Event{c.id, c.recv_ns, 0, left, 0, EventType::Cancelled, RejectReason::None});
+            sink(Event{c.id, 0, left, 0, EventType::Cancelled, RejectReason::None});
     }
 
 private:
@@ -91,9 +91,9 @@ private:
                 left -= traded;
                 maker.qty -= traded;
                 best->second.quantity -= traded;
-                sink(Event{maker.id, c.recv_ns, best->first, traded, maker.qty, EventType::Fill,
+                sink(Event{maker.id, best->first, traded, maker.qty, EventType::Fill,
                            RejectReason::None});
-                sink(Event{c.id, c.recv_ns, best->first, traded, left, EventType::Fill,
+                sink(Event{c.id, best->first, traded, left, EventType::Fill,
                            RejectReason::None});
                 if (maker.qty == 0) {
                     ids_.erase(maker.id);
@@ -114,7 +114,7 @@ private:
 
     template <typename Sink>
     static void reject(const Command& c, RejectReason reason, Sink& sink) {
-        sink(Event{c.id, c.recv_ns, c.price, c.qty, 0, EventType::Rejected, reason});
+        sink(Event{c.id, c.price, c.qty, 0, EventType::Rejected, reason});
     }
 
     std::pmr::map<Price, Level, std::greater<>> bids_;

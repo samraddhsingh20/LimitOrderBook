@@ -44,7 +44,24 @@ private:
     using Values = std::array<std::uint64_t, kMax>;
 
 #if defined(__linux__)
+    // ARM has standard event numbers for each cache level. Elsewhere, Linux's generic names
+    // are the best there is, and "last level" may mean L3.
     void open() {
+#if defined(__aarch64__)
+        std::uint32_t type = 0;
+        for (const char* path : {"/sys/bus/event_source/devices/armv8_pmuv3_0/type",
+                                 "/sys/bus/event_source/devices/armv8_pmuv3/type"})
+            if (std::FILE* f = std::fopen(path, "r")) {
+                if (std::fscanf(f, "%u", &type) != 1) type = 0;
+                std::fclose(f);
+            }
+        if (type == 0) return void(why_ = "no ARM performance unit");
+        add("L1D_refill", type, 0x03);
+        add("L2D_refill", type, 0x17);
+        add("L1D_access", type, 0x04);
+        add("branch_misses", type, 0x10);
+        add("instructions", type, 0x08);
+#else
         const auto cache = [](std::uint64_t which) {
             return which | (PERF_COUNT_HW_CACHE_OP_READ << 8) |
                    (std::uint64_t{PERF_COUNT_HW_CACHE_RESULT_MISS} << 16);
@@ -52,6 +69,7 @@ private:
         add("L1D_read_misses", PERF_TYPE_HW_CACHE, cache(PERF_COUNT_HW_CACHE_L1D));
         add("last_level_misses", PERF_TYPE_HARDWARE, PERF_COUNT_HW_CACHE_MISSES);
         add("instructions", PERF_TYPE_HARDWARE, PERF_COUNT_HW_INSTRUCTIONS);
+#endif
     }
     void add(const char* name, std::uint32_t type, std::uint64_t config) {
         perf_event_attr attr{};

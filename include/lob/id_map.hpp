@@ -8,20 +8,24 @@
 
 namespace lob {
 
-// OrderId -> arena index. Open addressing with linear probing, sized once.
+// OrderId -> where the order is. Open addressing with linear probing, sized once.
 //
 // std::unordered_map allocates a node per insert and chases a pointer per lookup. Here a
 // lookup reads one array, and colliding entries are neighbours in memory.
 //
 // Two choices keep it small in cache:
-//   - An entry is 8 bytes: 32 bits of hash and the index. The full id is not repeated here,
-//     because the order itself holds it. `id_of(index)` reads it to confirm a match.
+//   - An entry is 8 bytes: 32 bits of hash, and where the order is. The full id is not repeated
+//     here, because the order itself holds it. `id_of(ref)` reads it to confirm a match.
 //   - Clients usually number orders 1, 2, 3... So 8 consecutive ids share one 64-byte
 //     cache line. The lines are scattered by a hash, so ids with a regular stride do
 //     not pile up in one place.
 //
 // Erase shifts later entries back instead of leaving tombstones, so probe lengths do not
 // grow as orders come and go all day.
+//
+// Ref is what is stored, and kNone is the value that means "empty". Entries are 8 bytes with
+// a 32-bit Ref, as in the server.
+template <typename Ref, Ref kNone>
 class IdMap {
 public:
     // At least a third more slots than entries, so the table is never over 75% full.
@@ -30,29 +34,29 @@ public:
           lines_(std::make_unique<Line[]>(mask_ / kPerLine + 1)) {}
 
     template <typename IdOf>
-    [[nodiscard]] std::uint32_t find(OrderId id, IdOf&& id_of) const noexcept {
+    [[nodiscard]] Ref find(OrderId id, IdOf&& id_of) const noexcept {
         const std::uint32_t hash = hash_of(id);
         for (std::size_t i = hash & mask_;; i = (i + 1) & mask_) {
             const Entry& e = at(i);
-            if (e.index == kNull) return kNull;
-            if (e.hash == hash && id_of(e.index) == id) return e.index;
+            if (e.ref == kNone) return kNone;
+            if (e.hash == hash && id_of(e.ref) == id) return e.ref;
         }
     }
 
     // Precondition: id is absent, and fewer than max_entries are stored.
-    void insert(OrderId id, std::uint32_t index) noexcept {
+    void insert(OrderId id, Ref ref) noexcept {
         const std::uint32_t hash = hash_of(id);
         std::size_t i = hash & mask_;
-        while (at(i).index != kNull) i = (i + 1) & mask_;
-        at(i) = {hash, index};
+        while (at(i).ref != kNone) i = (i + 1) & mask_;
+        at(i) = {hash, ref};
     }
 
-    // Precondition: id is stored with this index. Indexes are unique, so they identify it.
-    void erase(OrderId id, std::uint32_t index) noexcept {
+    // Precondition: id is stored with this ref. Refs are unique, so they identify it.
+    void erase(OrderId id, Ref ref) noexcept {
         std::size_t hole = hash_of(id) & mask_;
-        while (at(hole).index != index) hole = (hole + 1) & mask_;
+        while (at(hole).ref != ref) hole = (hole + 1) & mask_;
 
-        for (std::size_t i = (hole + 1) & mask_; at(i).index != kNull; i = (i + 1) & mask_) {
+        for (std::size_t i = (hole + 1) & mask_; at(i).ref != kNone; i = (i + 1) & mask_) {
             // Entry i may fill the hole only if its home is not after the hole. Otherwise
             // a later find() would start past it. Distances are cyclic.
             const std::size_t distance_from_home = (i - at(i).hash) & mask_;
@@ -62,15 +66,15 @@ public:
                 hole = i;
             }
         }
-        at(hole).index = kNull;
+        at(hole).ref = kNone;
     }
 
 private:
     struct Entry {
         std::uint32_t hash = 0;
-        std::uint32_t index = kNull;
+        Ref ref = kNone;
     };
-    static constexpr std::size_t kPerLine = 8;
+    static constexpr std::size_t kPerLine = 64 / sizeof(Entry);
     struct alignas(64) Line {
         Entry entries[kPerLine];
     };
