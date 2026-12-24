@@ -130,9 +130,9 @@ These are the Linux 6.8 servers. The other two agree within 3 percentage points 
 within 6 for L2.
 
 - Up to 10,000 orders everything fits in L2, so there are no L2 misses to save.
-- The L2 column counts every line brought into L2, and some of those are neither reads nor writes
-  by the program. They are probably hardware prefetches. The counter for those reads 0 here, so
-  this could not be confirmed. Counting only reads, the arena saves 92%, 63% and 54%.
+- The L2 column counts every line brought into L2, whatever the reason. Counting only the program's
+  reads, the arena saves 92%, 63% and 54%. The rest are probably hardware prefetches, but the
+  counters for prefetches and for writes read 0 on these servers, so this is not confirmed.
 - The N2 servers report 0 for every L2 event, so L2 was only measured on the V3.
 - A plain arena, with one order in each slot, saves 24 to 47% of L1 misses. The rest comes from
   packing four orders into each cache line.
