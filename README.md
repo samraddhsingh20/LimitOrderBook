@@ -41,87 +41,125 @@ kernel. A TCP client that stops reading its reports is disconnected.
 
 ## Measurements
 
-Taken on 24 December 2026 with `tools/measure.sh` on a cloud virtual machine: 4 vCPUs of an
-Intel Xeon at 2.1 GHz, KVM, Linux 6.18, GCC 13.3, `-O3 -march=native`. The raw output is in
-[`results/`](results/2026-12-24-cloud-vm.txt), and `tools/summarise.py` turns it into the
-figures below.
+Taken on 24 December 2026 with `tools/measure.sh`, five runs on each machine. Every figure is the
+median of the five runs. The raw output, with every run, is in [`results/`](results), and
+`tools/summarise.py` turns it into the figures below. Everything is compiled with
+`-O3 -march=native`.
 
-Each figure is the median of 5 runs, then the lowest and highest run in brackets. A virtual
-machine is noisy, above all in the tail. "Before" is the version before the last optimisation
-([raw output](results/2026-12-24-cloud-vm-before.txt)). Its runs alternated with the new ones.
+| Machine | Processor | L2 per core |
+|---|---|---|
+| **V3** | GitHub's ARM server, Neoverse V3, 4 CPUs | 3 MB |
+| **N2** | GitHub's ARM server, Neoverse N2, 4 CPUs | 1 MB |
+| **VM** | Cloud virtual machine, Intel Xeon at 2.1 GHz, 4 CPUs, Linux 6.18 | 2 MB |
 
-### Matching engine alone (`build/engine_latency`)
-
-One pinned thread, no queue and no network. The book holds 10,000 resting orders and receives
-1 million commands. Each is timed with `steady_clock`, whose own cost of 20 to 26 ns is included.
-
-| | p50 | p99 | p99 before |
-|---|---|---|---|
-| New order that rests | 40 ns (39 to 44) | 93 ns (83 to 103) | 127 ns |
-| New order that trades | 135 ns (133 to 151) | 337 ns (325 to 414) | 478 ns |
-| Cancel | 48 ns (47 to 55) | 139 ns (107 to 187) | 176 ns |
-
-Throughput, timed over the whole burst with no clock inside the loop: 37 million commands per
-second (36 to 38). Before: 32 million.
+GitHub's servers ran Linux 6.8 or 7.0, so there are four of them. A range such as "7.0 to 8.3"
+covers all four. On Linux 6.8 the raw output has no processor name, but the cache sizes and
+counters tell the two apart. To repeat it on GitHub's servers, start the
+[Measure workflow](.github/workflows/measure.yml).
 
 ### Through the gateway (`build/gateway_latency`)
 
 A client, the gateway and the engine each have a CPU to themselves. The client sends 200,000
-commands over loopback into a book of 10,000 resting orders.
+commands over loopback into a book of 10,000 resting orders. There is no network card.
 
 **Execution latency** runs from the receive call returning to just before the send call. It
 covers decoding, both ring hops, matching and encoding. It leaves out the kernel's network stack,
-and any time an order waits in the kernel before it is read. The **round trip** is what the
-client sees, all of that included. Except for "one at a time", it counts from when each command
-was due. There is no network card in either.
+and any time an order waits in the kernel before it is read.
 
-| Load | Execution p50, µs | Execution p99, µs | p99 before | Round trip p50, µs |
+| Load | ARM p50, µs | ARM p99, µs | VM p50, µs | VM p99, µs |
 |---|---|---|---|---|
-| TCP, one at a time | 1.2 (1.2 to 1.5) | 5.1 (4.8 to 5.8) | 6.5 | 10.4 (10.1 to 10.6) |
-| UDP, one at a time | 1.1 (1.1 to 1.4) | 4.5 (3.9 to 5.2) | 4.5 | 6.4 (6.0 to 6.9) |
-| TCP, 50,000 per second | 1.2 (1.2 to 1.4) | 6.8 (4.9 to 11.2) | 7.0 | 10.4 (10.0 to 10.7) |
-| UDP, 50,000 per second | 1.3 (1.2 to 1.5) | 5.2 (4.1 to 8.3) | 11.0 | 6.8 (4.7 to 7.0) |
-| TCP, 50 at once every 1 ms | 1.7 (1.6 to 1.9) | 12.3 (5.0 to 17.4) | 19.0 | 109 (101 to 128) |
-| UDP, 50 at once every 1 ms | 2.5 (0.7 to 3.6) | 8.4 (5.1 to 9.7) | 40.5 | 59 (58 to 60) |
+| TCP or UDP, one order at a time | 0.5 to 0.6 | 1.0 to 1.2 | 1.4 | 4.1 to 5.2 |
+| TCP or UDP, 50,000 or 100,000 a second | 0.5 to 0.6 | 1.0 to 1.2 | 1.4 to 1.5 | 8.8 to 13.4 |
+| TCP or UDP, 50 separate sends every 1 ms | 0.6 to 0.7 | 1.2 to 1.3 | 2.0 to 4.7 | 12.4 to 17.6 |
+| TCP, 50 orders in one send, every 1 ms | 3.3 to 4.8 | 4.4 to 6.3 | 15.7 | 29.5 |
+| TCP, 500 orders in one send, every 5 ms | 4.6 to 6.7 | 5.6 to 8.4 | 18.2 | 29.9 |
+| TCP, 10 clients sending 50 each at once, every 5 ms | 27 to 40 | 49 to 69 | 109 | 178 |
 
-Execution is under 3 µs at the median under every load tested. At p99 it is under 10 µs for all
-of them except TCP bursts. The last optimisation did not improve round trips over TCP: the
-median went from 98 to 109 µs under bursts and from 9.3 to 10.4 µs one at a time.
+On the ARM servers p99 is under 10 µs in every load but the last. There, all the replies wait
+until all ten clients have been read, and each client costs its own system calls. In single runs
+of the 500-order load, p99 went as high as 14.9 µs.
 
-### Cache misses (`tools/cache_misses.sh sim`)
+On the VM p99 is under 10 µs only for one order at a time and in some of the steady loads. It is a noisy machine: with no order book
+at all, a bare echo over TCP takes 30 µs at p99.
 
-Simulated with Cachegrind: 48 KB L1 data cache, 2 MB L2, 64-byte lines, no prefetcher. **These
-are not hardware counter readings**, because the virtual machine does not expose any. Each book
-processes the same 1 million commands and emits identical events. Figures are misses per
-command, without those of the replay loop.
+**The round trip** is what the client sees, with the kernel included. `build/loopback_echo` is the
+floor: the same client and message, but the server only sends back what it receives. "Tuned" is
+after `tools/tune_loopback.sh`, which removes the machine's firewall rules and turns TCP
+timestamps off.
 
-| Resting orders | Book | L1 misses | L2 misses |
+| One order at a time over TCP, µs | V3, 6.8 | V3, 7.0 | N2, 6.8 | N2, 7.0 | VM |
+|---|---|---|---|---|---|
+| Bare echo, p50 / p99 | 6.3 / 7.2 | 6.4 / 7.0 | 7.0 / 7.6 | 7.5 / 9.7 | 8.6 / 30.2 |
+| Order round trip, p50 / p99 | 7.0 / 8.0 | 7.1 / 8.2 | 7.6 / 9.0 | 8.3 / 11.5 | 11.0 / 33.4 |
+| Bare echo, tuned | 5.5 / 6.0 | 5.4 / 6.2 | 6.7 / 7.2 | 6.5 / 7.6 | |
+| Order round trip, tuned | 6.1 / 6.9 | 6.2 / 7.2 | 7.4 / 8.6 | 7.3 / 9.3 | |
+
+About nine tenths of the round trip is the kernel. In bursts the client waits longer. For 500
+orders in one send, the round trip is 45 to 62 µs at p50 and 71 to 96 at p99, counted from when
+the whole burst was due.
+
+### The ring against a mutex (`build/ring_vs_mutex`)
+
+The same items between the same two threads. The other queue is a `std::queue` with a
+`std::mutex`, locked once for each operation.
+
+| | Ring | Mutex |
+|---|---|---|
+| Throughput, ARM, million items a second | 73 to 97 | 3.1 to 5.4 |
+| Throughput, VM | 86 | 4.3 |
+| There and back, ARM, p50 / p99 in µs | 0.4 to 0.5 / 0.5 to 0.7 | 1.6 to 2.1 / 2.9 to 6.1 |
+| There and back, VM | 0.9 / 1.2 | 2.5 / 26.7 |
+
+### Cache misses (`tools/cache_misses.sh hw`)
+
+Read from the ARM processors' own counters. Each book processes the same 1 million commands and
+emits identical events. Figures are misses per command, without those of the replay loop.
+
+**The arena's own share.** The same order book, matching code and id table. Only the place where
+orders are stored differs: one `malloc` for each order, or this arena.
+
+| Resting orders | L1, V3 | L1, N2 | L2, V3 |
 |---|---|---|---|
-| 1,000 | Standard containers, `malloc` | 3.98 | 0.00 |
-| | Same containers, arena | 3.21 (-19%) | 0.00 |
-| | This order book | 0.91 (-77%) | 0.00 |
-| 10,000 | Standard containers, `malloc` | 5.59 | 0.06 |
-| | Same containers, arena | 5.15 (-8%) | 0.04 |
-| | This order book | 1.54 (-73%) | 0.05 |
-| 100,000 | Standard containers, `malloc` | 5.86 | 2.95 |
-| | Same containers, arena | 5.38 (-8%) | 2.61 (-11%) |
-| | This order book | 1.93 (-67%) | 0.96 (-67%) |
+| 1,000 | 1.35 to 0.66 (-51%) | 1.42 to 0.71 (-50%) | 0.00 |
+| 10,000 | 2.67 to 1.43 (-46%) | 2.72 to 1.44 (-47%) | 0.03 to 0.01 |
+| 30,000 | 3.12 to 1.64 (-47%) | 3.15 to 1.64 (-48%) | 1.54 to 0.13 (-92%) |
+| 100,000 | 3.87 to 1.92 (-50%) | 3.73 to 1.85 (-50%) | 7.32 to 2.72 (-63%) |
+| 300,000 | 4.53 to 2.29 (-49%) | 4.24 to 2.12 (-50%) | 9.78 to 4.89 (-50%) |
 
-Swapping `malloc` for an arena is the smaller part of the gain. Most comes from what the arena
-makes possible: four orders to a cache line, a flat id table, and price levels in an array. Up to
-10,000 orders everything fits in L2, so there are almost no L2 misses to save.
+These are the Linux 6.8 servers. The other two agree within 3 percentage points for L1, and
+within 6 for L2.
 
-`tools/cache_misses.sh hw` reads real counters on a physical Linux machine, or on a Mac with sudo.
+- Up to 10,000 orders everything fits in L2, so there are no L2 misses to save.
+- L2 misses include lines that the hardware prefetcher fetched, so there can be more of them than
+  L1 misses. Counting only what the program itself asked for, the arena saves 92%, 63% and 54%.
+- The N2 servers report 0 for every L2 event, so L2 was only measured on the V3.
+- A plain arena, with one order in each slot, saves 24 to 47% of L1 misses. The rest comes from
+  packing four orders into each cache line.
 
-### Speed against standard containers (`build/cache_misses`)
+**Against standard containers** (`std::map`, `std::list`, `std::unordered_map`) this book has 59
+to 80% fewer L1 misses. Putting those containers' own nodes in an arena saves only 7 to 29%. For
+L2 the gain over them depends on the size: 87 to 88% at 30,000 orders, 42 to 52% at 100,000, and
+only 17 to 20% at 300,000.
 
-The same three books and commands, in real time rather than simulated. No clock inside the loop.
+`tools/cache_misses.sh sim` repeats this in a simulator, Cachegrind, on any Linux machine. It
+gives 47 to 50% fewer L1 misses for the arena's own share.
 
-| Resting orders | Standard containers | Same, with arena | This order book | Speed-up in the same run |
+### Speed (`build/engine_latency`, `build/cache_misses`)
+
+The matching engine alone, one thread, no queue and no network. With 10,000 resting orders it
+processes 35 to 44 million commands a second on the ARM servers and 26 million on the VM.
+
+| Resting orders | Standard containers | One `malloc` for each order | Plain arena | This arena |
 |---|---|---|---|---|
-| 1,000 | 103 ns | 81 ns | 36 ns | 2.9x (2.3 to 2.9) |
-| 10,000 | 111 ns | 87 ns | 36 ns | 3.2x (3.1 to 3.5) |
-| 100,000 | 181 ns | 153 ns | 107 ns | 1.7x (1.5 to 2.4) |
+| 1,000 | 67 to 83 ns | 27 to 32 ns | 22 to 25 ns | 24 to 28 ns |
+| 10,000 | 70 to 101 ns | 27 to 42 ns | 21 to 27 ns | 24 to 31 ns |
+| 100,000 | 118 to 287 ns | 64 to 97 ns | 50 to 76 ns | 52 to 89 ns |
+
+Time for each command on the ARM servers. **Fewer misses do not mean equally less time.** This
+arena halves L1 misses but is at most 28% faster than one `malloc` for each order, and no faster
+in the worst case. The plain arena misses more and is still 4 to 23% faster than this one,
+because packed blocks need branches that the processor cannot predict. On the VM the difference
+between the three is within the noise.
 
 ## Limits
 
