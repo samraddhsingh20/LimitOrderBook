@@ -71,10 +71,11 @@ struct Server::Session {
 
     std::vector<std::uint8_t> out;  // bytes waiting for send()
     std::size_t out_sent = 0;       // how many of them are already sent
-    // For latency accounting: responses since the last send, and when the bytes arrived that led
-    // to the first of them.
-    std::size_t new_responses = 0;
+    // For latency accounting: when the order arrived that led to each response since the last
+    // send. First the client's own orders, which arrived together, then other clients'.
+    std::size_t own_answers = 0;
     std::uint64_t received_ns = 0;
+    std::vector<std::uint64_t> others_received_ns;
     bool dirty = false;
 };
 
@@ -111,6 +112,7 @@ Server::Server(ServerConfig config) : config_(std::move(config)), book_(config_.
         throw;
     }
     stats_.latency_ns.reserve(config_.latency_samples);
+    stats_.others_fill_ns.reserve(config_.latency_samples);
 }
 
 Server::~Server() {
@@ -239,7 +241,16 @@ void Server::queue_response(const Event& event) {
     wire::encode(wire::Response{event.type, event.reason, event.remaining,
                                 event.id & wire::kMaxClientId, event.price, event.qty},
                  session.out.data() + end);
-    if (session.new_responses++ == 0) session.received_ns = batches_[answered_].received_ns;
+    if (config_.latency_samples > 0) {
+        const Batch& batch = batches_[answered_];
+        // The clients in one group of datagrams count as one.
+        if (batch.client == (session.is_udp ? nullptr : &session)) {
+            ++session.own_answers;
+            session.received_ns = batch.received_ns;
+        } else {
+            session.others_received_ns.push_back(batch.received_ns);
+        }
+    }
     if (!session.dirty) {
         session.dirty = true;
         dirty_.push_back(&session);
@@ -259,12 +270,16 @@ void Server::flush_dirty() {
 
 void Server::flush(Session& session) {
     if (config_.latency_samples > 0) {
-        const auto latency = static_cast<std::uint32_t>(now_ns() - session.received_ns);
-        for (; session.new_responses > 0; --session.new_responses)
-            if (stats_.latency_ns.size() < config_.latency_samples)
-                stats_.latency_ns.push_back(latency);
+        const std::uint64_t now = now_ns();
+        const auto record = [&](std::vector<std::uint32_t>& to, std::uint64_t received_ns) {
+            if (to.size() < config_.latency_samples)
+                to.push_back(static_cast<std::uint32_t>(now - received_ns));
+        };
+        for (; session.own_answers > 0; --session.own_answers)
+            record(stats_.latency_ns, session.received_ns);
+        for (const std::uint64_t ns : session.others_received_ns) record(stats_.others_fill_ns, ns);
+        session.others_received_ns.clear();
     }
-    session.new_responses = 0;
 
     if (session.is_udp) {
         for (std::size_t at = 0; at < session.out.size(); at += wire::kMaxDatagram) {
@@ -440,7 +455,8 @@ void Server::close_tcp(Session& session) {
     session.fd = -1;
     session.out.clear();
     session.out_sent = 0;
-    session.new_responses = 0;
+    session.own_answers = 0;
+    session.others_received_ns.clear();
     tcp_.erase(std::find(tcp_.begin(), tcp_.end(), &session));
 }
 
