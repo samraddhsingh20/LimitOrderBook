@@ -1,9 +1,12 @@
 #include "lob/server.hpp"
 
 #include "lob/platform.hpp"
+#include "lob/protocol.hpp"
+#include "lob/spsc_ring.hpp"
 
 #include <arpa/inet.h>
 #include <fcntl.h>
+#include <netinet/in.h>
 #include <netinet/tcp.h>
 #include <poll.h>
 #include <sys/socket.h>
@@ -14,6 +17,7 @@
 #include <cerrno>
 #include <cstring>
 #include <system_error>
+#include <unordered_map>
 
 namespace lob {
 namespace {
@@ -58,8 +62,65 @@ bool would_block() { return errno == EAGAIN || errno == EWOULDBLOCK || errno == 
 
 }  // namespace
 
-struct Server::Session {
-    std::uint16_t number = 0;
+// One gateway thread and what it owns: its clients, and its own pair of rings to the engine.
+class Server::Gateway {
+public:
+    Gateway(Server& server, std::size_t index) : server_(server), config_(server.config_), index_(index) {
+        stats_.latency_ns.reserve(config_.latency_samples);
+    }
+    ~Gateway();
+    Gateway(const Gateway&) = delete;
+    Gateway& operator=(const Gateway&) = delete;
+
+    void run();
+
+    // Small enough for the slots to stay in the cache. If one fills up, its producer waits.
+    static constexpr std::size_t kRingSize = 1 << 10;
+    SpscRing<Command, kRingSize> inbound_;
+    SpscRing<Event, kRingSize> outbound_;
+    std::atomic<bool> input_closed_{false};
+    ServerStats stats_;
+    std::thread thread_;
+
+private:
+    struct Session;
+    // What one client sent, or one group of UDP datagrams.
+    struct Batch {
+        Session* client;                // null for UDP
+        std::uint64_t received_ns = 0;  // when it arrived
+        std::size_t unanswered = 1;     // commands the engine has not answered, plus 1 while
+                                        // more are being added
+    };
+
+    void turn();
+    void idle() const;
+    void read_udp();
+    void read_tcp(Session& session);
+    void finish_batch();
+    bool take_replies();
+    void accept_tcp();
+    void handle(const Session& session, const std::uint8_t* message);
+    void queue_response(const Event& event);
+    void flush_dirty();
+    void flush(Session& session);
+    void close_tcp(Session& session);
+    Session* new_session(int fd, const sockaddr_in& peer);
+
+    Server& server_;
+    const ServerConfig& config_;
+    const std::size_t index_;
+    std::vector<pollfd> polled_;
+    std::vector<Session*> readable_;
+    std::vector<std::unique_ptr<Session>> sessions_;            // in the order they came
+    std::vector<Session*> tcp_;                                 // those with an open socket
+    std::vector<Session*> dirty_;                               // those with bytes to send
+    std::unordered_map<std::uint64_t, Session*> udp_sessions_;  // by address and port
+    std::vector<Batch> batches_;  // this turn's, in the order the engine gets them
+    std::size_t answered_ = 0;    // how many of them are answered completely
+};
+
+struct Server::Gateway::Session {
+    std::size_t number = 0;  // number % (number of gateways) is the gateway that owns it
     int fd = -1;          // TCP socket. -1 for a UDP session, or once disconnected
     bool is_udp = false;
     sockaddr_in peer{};   // UDP: where replies go
@@ -77,6 +138,10 @@ struct Server::Session {
     std::uint64_t received_ns = 0;
     bool dirty = false;
 };
+
+Server::Gateway::~Gateway() {
+    for (const Session* s : tcp_) close(s->fd);
+}
 
 Server::Server(ServerConfig config) : config_(std::move(config)), book_(config_.max_orders) {
     sockaddr_in addr{};
@@ -110,101 +175,134 @@ Server::Server(ServerConfig config) : config_(std::move(config)), book_(config_.
         if (udp_fd_ >= 0) close(udp_fd_);
         throw;
     }
-    stats_.latency_ns.reserve(config_.latency_samples);
+    for (std::size_t i = 0; i < config_.gateway_cpus.size(); ++i)
+        gateways_.push_back(std::make_unique<Gateway>(*this, i));
 }
 
 Server::~Server() {
     stop();
-    for (Session* s : tcp_) close(s->fd);
     close(listen_fd_);
     close(udp_fd_);
 }
 
 void Server::start() {
     engine_thread_ = std::thread([this] { engine_loop(); });
-    gateway_thread_ = std::thread([this] { gateway_loop(); });
+    for (const auto& gateway : gateways_)
+        gateway->thread_ = std::thread([&g = *gateway] { g.run(); });
 }
 
 void Server::stop() {
+    if (!engine_thread_.joinable()) return;
     stop_.store(true, std::memory_order_relaxed);
-    if (gateway_thread_.joinable()) gateway_thread_.join();
-    if (engine_thread_.joinable()) engine_thread_.join();
+    engine_thread_.join();
+    for (const auto& gateway : gateways_) {
+        gateway->thread_.join();
+        const ServerStats& s = gateway->stats_;
+        stats_.commands += s.commands;
+        stats_.malformed += s.malformed;
+        stats_.udp_stale += s.udp_stale;
+        stats_.udp_gaps += s.udp_gaps;
+        stats_.slow_disconnects += s.slow_disconnects;
+        stats_.latency_ns.insert(stats_.latency_ns.end(), s.latency_ns.begin(), s.latency_ns.end());
+    }
 }
 
 // ---------------------------------------------------------------- engine thread
 
+// Takes one command from each gateway in turn. The order in which it takes them is the time
+// order of price-time priority, for everyone: a book has one queue at each price, and only this
+// thread adds to it.
 void Server::engine_loop() {
     place_thread(config_.engine_cpu);
     const auto report = [this](const Event& event) {
-        while (!outbound_.try_stage(event)) {
-            outbound_.publish();  // full: the gateway must see these to make room
+        auto& ring = gateways_[(event.id >> wire::kClientIdBits) % gateways_.size()]->outbound_;
+        while (!ring.try_stage(event)) {
+            ring.publish();  // full: the gateway must see these to make room
             cpu_relax();
         }
     };
 
     Command cmd;
+    std::size_t next = 0, empty = 0;
     while (true) {
-        if (inbound_.try_pop(cmd)) {
-            book_.process(cmd, report);  // always reports at least one event
-            outbound_.last_staged().last = true;
-            if (outbound_.unpublished() >= kPublishEvery) outbound_.publish();
-        } else if (outbound_.unpublished() > 0) {
-            outbound_.publish();  // no more work for now, so don't keep the gateway waiting
-        } else if (input_closed_.load(std::memory_order_acquire)) {
-            break;  // the gateway collected every reply before it set this: nothing is left
-        } else if (config_.yield_when_idle) {
-            std::this_thread::yield();
-        } else {
-            cpu_relax();
-        }
-    }
-}
-
-// --------------------------------------------------------------- gateway thread
-
-void Server::gateway_loop() {
-    place_thread(config_.gateway_cpu);
-    std::vector<pollfd> polled;
-    std::vector<Session*> readable;
-    while (!stop_.load(std::memory_order_relaxed)) {
-        // One system call asks about every socket.
-        polled.assign({{udp_fd_, POLLIN, 0}, {listen_fd_, POLLIN, 0}});
-        for (const Session* s : tcp_) polled.push_back({s->fd, POLLIN, 0});
-        if (poll(polled.data(), static_cast<nfds_t>(polled.size()), 0) <= 0) {
-            flush_dirty();  // a slow client's socket may have room again
-            if (config_.yield_when_idle) std::this_thread::yield();
+        Gateway& gateway = *gateways_[next];
+        if (++next == gateways_.size()) next = 0;
+        if (gateway.inbound_.try_pop(cmd)) {
+            empty = 0;
+            book_.process(cmd, report);  // always reports at least one event to the sender
+            gateway.outbound_.last_staged().last = true;
+            if (gateway.outbound_.unpublished() >= kPublishEvery) gateway.outbound_.publish();
             continue;
         }
-
-        // Reading can close a session and change tcp_, so first note which ones to read.
-        readable.clear();
-        batches_.clear();
-        answered_ = 0;
-        for (std::size_t i = 0; i < tcp_.size(); ++i)
-            if (polled[i + 2].revents != 0) readable.push_back(tcp_[i]);
-        if (polled[0].revents != 0) {
-            batches_.push_back({nullptr});
-            read_udp();
-            finish_batch();
-        }
-        for (Session* s : readable) {
-            batches_.push_back({s});
-            read_tcp(*s);
-            finish_batch();
-        }
-        while (answered_ < batches_.size()) {
-            if (take_replies()) continue;
-            if (config_.yield_when_idle) std::this_thread::yield();
-            else cpu_relax();
-        }
-        flush_dirty();  // UDP replies, and fills caused by other clients' orders
-        if (polled[1].revents != 0) accept_tcp();
+        // No more work from this gateway for now, so don't keep it waiting.
+        if (gateway.outbound_.unpublished() > 0) gateway.outbound_.publish();
+        if (++empty < gateways_.size()) continue;
+        empty = 0;
+        // A gateway collects every reply to its own commands before it sets this.
+        if (std::all_of(gateways_.begin(), gateways_.end(), [](const auto& g) {
+                return g->input_closed_.load(std::memory_order_acquire);
+            }))
+            break;
+        if (config_.yield_when_idle) std::this_thread::yield();
+        else cpu_relax();
     }
+    for (const auto& g : gateways_) g->outbound_.publish();
+    engine_done_.store(true, std::memory_order_release);
+}
+
+// --------------------------------------------------------------- gateway threads
+
+void Server::Gateway::run() {
+    place_thread(config_.gateway_cpus[index_]);
+    while (!server_.stop_.load(std::memory_order_relaxed)) turn();
     input_closed_.store(true, std::memory_order_release);
+    // The other gateways' last orders may still fill our clients' orders.
+    while (!server_.engine_done_.load(std::memory_order_acquire))
+        if (!take_replies()) idle();
+    (void)take_replies();
+    flush_dirty();
+}
+
+void Server::Gateway::idle() const {
+    if (config_.yield_when_idle) std::this_thread::yield();
+    else cpu_relax();
+}
+
+void Server::Gateway::turn() {
+    // One system call asks about every socket. poll() ignores a negative one.
+    polled_.assign({{index_ == 0 ? server_.udp_fd_ : -1, POLLIN, 0}, {server_.listen_fd_, POLLIN, 0}});
+    for (const Session* s : tcp_) polled_.push_back({s->fd, POLLIN, 0});
+    batches_.clear();
+    answered_ = 0;
+    if (poll(polled_.data(), static_cast<nfds_t>(polled_.size()), 0) <= 0) {
+        const bool any = take_replies();  // fills caused by another gateway's orders
+        flush_dirty();                    // those, and slow clients that may have room again
+        if (!any && config_.yield_when_idle) std::this_thread::yield();
+        return;
+    }
+
+    // Reading can close a session and change tcp_, so first note which ones to read.
+    readable_.clear();
+    for (std::size_t i = 0; i < tcp_.size(); ++i)
+        if (polled_[i + 2].revents != 0) readable_.push_back(tcp_[i]);
+    if (polled_[0].revents != 0) {
+        batches_.push_back({nullptr});
+        read_udp();
+        finish_batch();
+    }
+    for (Session* s : readable_) {
+        batches_.push_back({s});
+        read_tcp(*s);
+        finish_batch();
+    }
+    while (answered_ < batches_.size())
+        if (!take_replies()) idle();
+    flush_dirty();  // UDP replies, and fills caused by other clients' orders
+    if (polled_[1].revents != 0) accept_tcp();
 }
 
 // Everything in the newest batch has been handled.
-void Server::finish_batch() {
+void Server::Gateway::finish_batch() {
     inbound_.publish();
     --batches_.back().unanswered;
     (void)take_replies();
@@ -212,41 +310,42 @@ void Server::finish_batch() {
 
 // Takes the replies that are ready, without waiting, and answers the clients whose batches are
 // complete. False if nothing was ready.
-bool Server::take_replies() {
+bool Server::Gateway::take_replies() {
     bool any = false;
-    while (answered_ < batches_.size()) {
-        Batch& batch = batches_[answered_];  // the engine answers in order
-        Event event;
-        if (batch.unanswered == 0) {
-            if (batch.client) flush(*batch.client);
+    Event event;
+    while (true) {
+        if (answered_ < batches_.size() && batches_[answered_].unanswered == 0) {
+            if (Session* client = batches_[answered_].client) flush(*client);
             ++answered_;
         } else if (outbound_.try_pop(event)) {
             queue_response(event);
-            if (event.last) --batch.unanswered;
+            if (event.last) --batches_[answered_].unanswered;  // the engine answers in order
         } else {
-            break;
+            return any;
         }
         any = true;
     }
-    return any;
 }
 
-void Server::queue_response(const Event& event) {
-    Session& session = *sessions_[event.id >> wire::kClientIdBits];
+void Server::Gateway::queue_response(const Event& event) {
+    Session& session = *sessions_[(event.id >> wire::kClientIdBits) / server_.gateways_.size()];
     if (!session.is_udp && session.fd < 0) return;  // the client left; its orders remain
     const std::size_t end = session.out.size();
     session.out.resize(end + wire::kMessageSize);
     wire::encode(wire::Response{event.type, event.reason, event.remaining,
                                 event.id & wire::kMaxClientId, event.price, event.qty},
                  session.out.data() + end);
-    if (session.new_responses++ == 0) session.received_ns = batches_[answered_].received_ns;
+    // A fill caused by another gateway's order can come when we have nothing to answer. When
+    // that order arrived is not known here.
+    if (session.new_responses++ == 0)
+        session.received_ns = answered_ < batches_.size() ? batches_[answered_].received_ns : now_ns();
     if (!session.dirty) {
         session.dirty = true;
         dirty_.push_back(&session);
     }
 }
 
-void Server::flush_dirty() {
+void Server::Gateway::flush_dirty() {
     std::size_t kept = 0;
     for (std::size_t i = 0; i < dirty_.size(); ++i) {
         Session& session = *dirty_[i];
@@ -257,7 +356,7 @@ void Server::flush_dirty() {
     dirty_.resize(kept);
 }
 
-void Server::flush(Session& session) {
+void Server::Gateway::flush(Session& session) {
     if (config_.latency_samples > 0) {
         const auto latency = static_cast<std::uint32_t>(now_ns() - session.received_ns);
         for (; session.new_responses > 0; --session.new_responses)
@@ -270,7 +369,7 @@ void Server::flush(Session& session) {
         for (std::size_t at = 0; at < session.out.size(); at += wire::kMaxDatagram) {
             const std::size_t size = std::min(wire::kMaxDatagram, session.out.size() - at);
             // UDP promises nothing: if the kernel has no room, this datagram is lost.
-            (void)sendto(udp_fd_, session.out.data() + at, size, kSendFlags,
+            (void)sendto(server_.udp_fd_, session.out.data() + at, size, kSendFlags,
                          reinterpret_cast<const sockaddr*>(&session.peer), sizeof(session.peer));
         }
         session.out.clear();
@@ -298,7 +397,7 @@ void Server::flush(Session& session) {
     session.out_sent = 0;
 }
 
-void Server::read_udp() {
+void Server::Gateway::read_udp() {
     // One byte more than allowed, so that an oversized datagram shows.
     using Datagram = std::array<std::uint8_t, wire::kMaxDatagram + 1>;
     static_assert(kDatagramsPerTurn * (wire::kMaxDatagram / wire::kMessageSize) <= 1 << 15);
@@ -318,13 +417,13 @@ void Server::read_udp() {
         headers[i].msg_hdr.msg_iov = &vectors[i];
         headers[i].msg_hdr.msg_iovlen = 1;
     }
-    const int received = recvmmsg(udp_fd_, headers.data(), kDatagramsPerTurn, 0, nullptr);
+    const int received = recvmmsg(server_.udp_fd_, headers.data(), kDatagramsPerTurn, 0, nullptr);
     for (; received > 0 && count < static_cast<std::size_t>(received); ++count)
         sizes[count] = headers[count].msg_len;
 #else
     for (; count < kDatagramsPerTurn; ++count) {
         socklen_t length = sizeof(peers[count]);
-        const ssize_t n = recvfrom(udp_fd_, buffers[count].data(), buffers[count].size(), 0,
+        const ssize_t n = recvfrom(server_.udp_fd_, buffers[count].data(), buffers[count].size(), 0,
                                    reinterpret_cast<sockaddr*>(&peers[count]), &length);
         if (n < 0) break;
         sizes[count] = static_cast<std::size_t>(n);
@@ -367,7 +466,7 @@ void Server::read_udp() {
 
 // One recv() per turn, so that a busy client cannot starve the others. What it leaves waits
 // in the kernel. If that fills up, TCP itself slows the client down: that is backpressure.
-void Server::read_tcp(Session& s) {
+void Server::Gateway::read_tcp(Session& s) {
     const ssize_t n = recv(s.fd, s.in.data() + s.in_size, s.in.size() - s.in_size, 0);
     if (n == 0 || (n < 0 && !would_block())) return close_tcp(s);
     if (n < 0) return;
@@ -382,7 +481,7 @@ void Server::read_tcp(Session& s) {
     s.in_size -= at;
 }
 
-void Server::handle(const Session& session, const std::uint8_t* message) {
+void Server::Gateway::handle(const Session& session, const std::uint8_t* message) {
     wire::Request request;
     if (wire::decode(message, request)) {
         ++stats_.commands;
@@ -403,13 +502,15 @@ void Server::handle(const Session& session, const std::uint8_t* message) {
     if (inbound_.unpublished() >= kPublishEvery) inbound_.publish();
 }
 
-void Server::accept_tcp() {
-    while (true) {
+void Server::Gateway::accept_tcp() {
+    // The gateways take turns, so that each has the same number of clients.
+    while (server_.accepted_.load(std::memory_order_acquire) % server_.gateways_.size() == index_) {
         sockaddr_in peer{};
         socklen_t length = sizeof(peer);
-        const int fd = accept(listen_fd_, reinterpret_cast<sockaddr*>(&peer), &length);
+        const int fd = accept(server_.listen_fd_, reinterpret_cast<sockaddr*>(&peer), &length);
         if (fd < 0) return;
-        Session* session = tcp_.size() < kMaxTcpConnections ? new_session(fd, peer) : nullptr;
+        server_.accepted_.fetch_add(1, std::memory_order_release);
+        Session* session = tcp_.size() < kMaxTcpConnections / server_.gateways_.size() ? new_session(fd, peer) : nullptr;
         if (!session) {
             close(fd);
             continue;
@@ -424,10 +525,11 @@ void Server::accept_tcp() {
 }
 
 // Session numbers are never reused, so a new client cannot inherit an old one's orders.
-Server::Session* Server::new_session(int fd, const sockaddr_in& peer) {
-    if (sessions_.size() == kMaxSessions) return nullptr;
+Server::Gateway::Session* Server::Gateway::new_session(int fd, const sockaddr_in& peer) {
+    const std::size_t number = sessions_.size() * server_.gateways_.size() + index_;
+    if (number >= kMaxSessions) return nullptr;
     auto session = std::make_unique<Session>();
-    session->number = static_cast<std::uint16_t>(sessions_.size());
+    session->number = number;
     session->fd = fd;
     session->is_udp = fd < 0;
     session->peer = peer;
@@ -435,7 +537,7 @@ Server::Session* Server::new_session(int fd, const sockaddr_in& peer) {
     return sessions_.back().get();
 }
 
-void Server::close_tcp(Session& session) {
+void Server::Gateway::close_tcp(Session& session) {
     close(session.fd);
     session.fd = -1;
     session.out.clear();

@@ -53,7 +53,7 @@ void run(const Load& load) {
     const Workload w = make_workload(kDepth, count, 42);
     ServerConfig config;
     config.max_orders = kDepth * 4;
-    config.gateway_cpu = 1;
+    config.gateway_cpus = {1};
     config.engine_cpu = 2;
     config.latency_samples = w.fill.size() * 3 + count * 3;
     Server server(config);

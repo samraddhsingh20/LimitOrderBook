@@ -27,7 +27,7 @@ int main(int argc, char** argv) {
             if (flag == "--port") config.port = static_cast<std::uint16_t>(std::stoul(value));
             else if (flag == "--bind") config.bind_address = value;
             else if (flag == "--max-orders") config.max_orders = static_cast<std::uint32_t>(std::stoul(value));
-            else if (flag == "--gateway-cpu") config.gateway_cpu = std::stoi(value);
+            else if (flag == "--gateway-cpu") config.gateway_cpus = {std::stoi(value)};
             else if (flag == "--engine-cpu") config.engine_cpu = std::stoi(value);
             else return usage();
         }

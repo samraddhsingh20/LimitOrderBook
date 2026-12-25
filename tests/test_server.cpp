@@ -13,8 +13,11 @@ using enum Client::Transport;
 
 namespace {
 
+std::size_t gateways = 1;  // every test runs with one gateway thread, then with two
+
 ServerConfig test_config() {
     ServerConfig config;
+    config.gateway_cpus.assign(gateways, -1);
     config.max_orders = 100'000;
     config.yield_when_idle = true;
     return config;
@@ -212,6 +215,7 @@ void a_client_that_never_reads_is_disconnected_and_others_carry_on() {
 
 int main() {
     RUN(wire_layout_is_fixed);
+    for (; gateways <= 2; ++gateways) {
     RUN(a_tcp_order_trades_with_a_udp_order_and_both_are_told);
     RUN(clients_cannot_cancel_each_others_orders);
     RUN(clients_that_burst_together_each_get_all_their_own_reports);
@@ -219,4 +223,5 @@ int main() {
     RUN(repeated_and_malformed_udp_messages_do_no_harm);
     RUN(a_burst_over_tcp_gives_the_same_events_as_a_direct_book);
     RUN(a_client_that_never_reads_is_disconnected_and_others_carry_on);
+    }
 }

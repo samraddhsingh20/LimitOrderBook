@@ -1,16 +1,11 @@
 #pragma once
 #include "lob/order_book.hpp"
-#include "lob/protocol.hpp"
-#include "lob/spsc_ring.hpp"
-
-#include <netinet/in.h>
 
 #include <atomic>
 #include <cstdint>
 #include <memory>
 #include <string>
 #include <thread>
-#include <unordered_map>
 #include <vector>
 
 namespace lob {
@@ -19,10 +14,12 @@ struct ServerConfig {
     std::string bind_address = "127.0.0.1";
     std::uint16_t port = 0;            // used for both TCP and UDP; 0 picks a free one
     std::uint32_t max_orders = 1'000'000;
-    int gateway_cpu = -1;              // pin the thread to this CPU (Linux only); -1 = don't
+    // One gateway thread for each entry. The entry is the CPU to pin it to (Linux only); -1 =
+    // don't. TCP clients are dealt out to them in turn. The first one also owns UDP.
+    std::vector<int> gateway_cpus{-1};
     int engine_cpu = -1;
     bool yield_when_idle = false;      // give up the CPU when idle, for tests on shared machines
-    std::size_t latency_samples = 0;   // how many latencies to record; 0 turns this off
+    std::size_t latency_samples = 0;   // how many each gateway thread records; 0 turns this off
 };
 
 // Read these after stop().
@@ -68,53 +65,21 @@ public:
     [[nodiscard]] const ServerStats& stats() const noexcept { return stats_; }
 
 private:
-    struct Session;
-    // What one client sent, or one group of UDP datagrams.
-    struct Batch {
-        Session* client;                // null for UDP
-        std::uint64_t received_ns = 0;  // when it arrived
-        std::size_t unanswered = 1;     // commands the engine has not answered, plus 1 while
-                                        // more are being added
-    };
+    class Gateway;
 
-    void gateway_loop();
     void engine_loop();
-
-    void read_udp();
-    void read_tcp(Session& session);
-    void finish_batch();
-    bool take_replies();
-    void accept_tcp();
-    void handle(const Session& session, const std::uint8_t* message);
-    void queue_response(const Event& event);
-    void flush_dirty();
-    void flush(Session& session);
-    void close_tcp(Session& session);
-    Session* new_session(int fd, const sockaddr_in& peer);
 
     ServerConfig config_;
     std::uint16_t port_ = 0;
     int udp_fd_ = -1;
     int listen_fd_ = -1;
-
-    // Small enough for the slots to stay in the cache. If one fills up, its producer waits.
-    static constexpr std::size_t kRingSize = 1 << 10;
-    SpscRing<Command, kRingSize> inbound_;
-    SpscRing<Event, kRingSize> outbound_;
     OrderBook book_;  // engine thread only
-
-    // Gateway thread only.
-    std::vector<std::unique_ptr<Session>> sessions_;            // indexed by session number
-    std::vector<Session*> tcp_;                                 // those with an open socket
-    std::vector<Session*> dirty_;                               // those with bytes to send
-    std::unordered_map<std::uint64_t, Session*> udp_sessions_;  // by address and port
-    std::vector<Batch> batches_;  // this turn's, in the order the engine gets them
-    std::size_t answered_ = 0;    // how many of them are answered completely
+    std::vector<std::unique_ptr<Gateway>> gateways_;
+    std::atomic<std::size_t> accepted_{0};  // decides which gateway takes the next client
     ServerStats stats_;
 
     std::atomic<bool> stop_{false};
-    std::atomic<bool> input_closed_{false};
-    std::thread gateway_thread_;
+    std::atomic<bool> engine_done_{false};
     std::thread engine_thread_;
 };
 
