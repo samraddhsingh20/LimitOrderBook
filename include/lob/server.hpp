@@ -45,9 +45,11 @@ struct ServerStats {
 // One gateway thread owns every socket, TCP and UDP. That is what makes the
 // single-producer, single-consumer rings correct.
 //
-// The gateway works in turns: read what has arrived, collect every reply to it, then send.
-// System calls take microseconds and matching takes tens of nanoseconds, so no reply should
-// wait behind a system call. Collecting first also puts a whole burst's replies in one send.
+// The gateway works in turns. It reads each client in order, and answers a client as soon as
+// the engine has done that client's orders, while the engine works on the next client's. All the
+// answers to one client's burst go out in one send, because a system call takes microseconds.
+// Fills that a client gets from other people's orders wait for its own answer, or for the end
+// of the turn, rather than cost a system call each.
 //
 // It cannot deadlock: the engine may wait for space in the outbound ring, but whenever the
 // gateway waits for the engine, it is draining that ring.
@@ -67,15 +69,22 @@ public:
 
 private:
     struct Session;
+    // What one client sent, or one group of UDP datagrams.
+    struct Batch {
+        Session* client;                // null for UDP
+        std::uint64_t received_ns = 0;  // when it arrived
+        std::size_t unanswered = 1;     // commands the engine has not answered, plus 1 while
+                                        // more are being added
+    };
 
     void gateway_loop();
     void engine_loop();
 
     void read_udp();
     void read_tcp(Session& session);
-    void collect_replies();
+    void finish_batch();
+    bool take_replies();
     void accept_tcp();
-    void note_received();
     void handle(const Session& session, const std::uint8_t* message);
     void queue_response(const Event& event);
     void flush_dirty();
@@ -99,8 +108,8 @@ private:
     std::vector<Session*> tcp_;                                 // those with an open socket
     std::vector<Session*> dirty_;                               // those with bytes to send
     std::unordered_map<std::uint64_t, Session*> udp_sessions_;  // by address and port
-    std::size_t in_flight_ = 0;  // commands whose last event has not come back yet
-    std::uint64_t received_ns_ = 0;  // when this turn's first bytes arrived. 0: none yet
+    std::vector<Batch> batches_;  // this turn's, in the order the engine gets them
+    std::size_t answered_ = 0;    // how many of them are answered completely
     ServerStats stats_;
 
     std::atomic<bool> stop_{false};

@@ -24,9 +24,10 @@ constexpr std::size_t kMaxTcpConnections = 64;
 constexpr std::size_t kMaxUnsentBytes = 1 << 20;    // beyond this, a TCP client is too slow
 constexpr std::size_t kDatagramsPerTurn = 32;       // so that UDP cannot starve TCP
 
-// The most that one TCP client can have handled in a turn. All replies wait for the end of the
-// turn, so this bounds how long one client's burst holds up everybody. The cost: the end of a
-// long burst comes back later, because each turn needs three more system calls.
+// The most that one TCP client can have handled in a turn. Its answers go out together, so this
+// bounds how long the first order of a burst waits for the last. It also bounds how long one
+// client holds up the others. The cost: the end of a long burst comes back later, because each
+// turn needs three more system calls.
 constexpr std::size_t kCommandsPerTurn = 80;
 
 // Items passed between the threads at a time. Fewer cost more traffic between the cores. With
@@ -70,7 +71,10 @@ struct Server::Session {
 
     std::vector<std::uint8_t> out;  // bytes waiting for send()
     std::size_t out_sent = 0;       // how many of them are already sent
-    std::size_t new_responses = 0;  // added this turn, for latency accounting
+    // For latency accounting: responses since the last send, and when the bytes arrived that led
+    // to the first of them.
+    std::size_t new_responses = 0;
+    std::uint64_t received_ns = 0;
     bool dirty = false;
 };
 
@@ -174,31 +178,57 @@ void Server::gateway_loop() {
 
         // Reading can close a session and change tcp_, so first note which ones to read.
         readable.clear();
-        received_ns_ = 0;
+        batches_.clear();
+        answered_ = 0;
         for (std::size_t i = 0; i < tcp_.size(); ++i)
             if (polled[i + 2].revents != 0) readable.push_back(tcp_[i]);
-        if (polled[0].revents != 0) read_udp();
-        for (Session* s : readable) read_tcp(*s);
-        collect_replies();
-        flush_dirty();
+        if (polled[0].revents != 0) {
+            batches_.push_back({nullptr});
+            read_udp();
+            finish_batch();
+        }
+        for (Session* s : readable) {
+            batches_.push_back({s});
+            read_tcp(*s);
+            finish_batch();
+        }
+        while (answered_ < batches_.size()) {
+            if (take_replies()) continue;
+            if (config_.yield_when_idle) std::this_thread::yield();
+            else cpu_relax();
+        }
+        flush_dirty();  // UDP replies, and fills caused by other clients' orders
         if (polled[1].revents != 0) accept_tcp();
     }
     input_closed_.store(true, std::memory_order_release);
 }
 
-// Returns when the engine has answered every command passed to it.
-void Server::collect_replies() {
+// Everything in the newest batch has been handled.
+void Server::finish_batch() {
     inbound_.publish();
-    Event event;
-    while (in_flight_ > 0) {
-        if (!outbound_.try_pop(event)) {
-            if (config_.yield_when_idle) std::this_thread::yield();
-            else cpu_relax();
-            continue;
+    --batches_.back().unanswered;
+    (void)take_replies();
+}
+
+// Takes the replies that are ready, without waiting, and answers the clients whose batches are
+// complete. False if nothing was ready.
+bool Server::take_replies() {
+    bool any = false;
+    while (answered_ < batches_.size()) {
+        Batch& batch = batches_[answered_];  // the engine answers in order
+        Event event;
+        if (batch.unanswered == 0) {
+            if (batch.client) flush(*batch.client);
+            ++answered_;
+        } else if (outbound_.try_pop(event)) {
+            queue_response(event);
+            if (event.last) --batch.unanswered;
+        } else {
+            break;
         }
-        queue_response(event);
-        if (event.last) --in_flight_;
+        any = true;
     }
+    return any;
 }
 
 void Server::queue_response(const Event& event) {
@@ -209,7 +239,7 @@ void Server::queue_response(const Event& event) {
     wire::encode(wire::Response{event.type, event.reason, event.remaining,
                                 event.id & wire::kMaxClientId, event.price, event.qty},
                  session.out.data() + end);
-    ++session.new_responses;
+    if (session.new_responses++ == 0) session.received_ns = batches_[answered_].received_ns;
     if (!session.dirty) {
         session.dirty = true;
         dirty_.push_back(&session);
@@ -229,7 +259,7 @@ void Server::flush_dirty() {
 
 void Server::flush(Session& session) {
     if (config_.latency_samples > 0) {
-        const auto latency = static_cast<std::uint32_t>(now_ns() - received_ns_);
+        const auto latency = static_cast<std::uint32_t>(now_ns() - session.received_ns);
         for (; session.new_responses > 0; --session.new_responses)
             if (stats_.latency_ns.size() < config_.latency_samples)
                 stats_.latency_ns.push_back(latency);
@@ -301,7 +331,7 @@ void Server::read_udp() {
     }
 #endif
 
-    note_received();
+    batches_.back().received_ns = now_ns();
     for (std::size_t i = 0; i < count; ++i) {
         const std::size_t size = sizes[i];
         if (size == 0 || size > wire::kMaxDatagram || size % wire::kMessageSize != 0) {
@@ -342,7 +372,7 @@ void Server::read_tcp(Session& s) {
     if (n == 0 || (n < 0 && !would_block())) return close_tcp(s);
     if (n < 0) return;
 
-    note_received();
+    batches_.back().received_ns = now_ns();
     s.in_size += static_cast<std::size_t>(n);
     // TCP is a byte stream: one recv() may return half a message, or several.
     std::size_t at = 0;
@@ -350,10 +380,6 @@ void Server::read_tcp(Session& s) {
         handle(s, s.in.data() + at);
     std::memmove(s.in.data(), s.in.data() + at, s.in_size - at);
     s.in_size -= at;
-}
-
-void Server::note_received() {
-    if (received_ns_ == 0) received_ns_ = now_ns();
 }
 
 void Server::handle(const Session& session, const std::uint8_t* message) {
@@ -369,9 +395,11 @@ void Server::handle(const Session& session, const std::uint8_t* message) {
     // The ring is rarely full: one turn reads at most 32 datagrams and one buffer per client.
     // If it is, the engine is behind, and collecting its replies makes room.
     while (!inbound_.try_stage(
-        Command{id, request.price, request.qty, request.type, request.side}))
-        collect_replies();
-    ++in_flight_;
+        Command{id, request.price, request.qty, request.type, request.side})) {
+        inbound_.publish();
+        if (!take_replies()) cpu_relax();
+    }
+    ++batches_.back().unanswered;
     if (inbound_.unpublished() >= kPublishEvery) inbound_.publish();
 }
 

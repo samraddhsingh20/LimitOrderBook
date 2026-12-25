@@ -73,6 +73,44 @@ void clients_cannot_cancel_each_others_orders() {
     CHECK(next(a).type == EventType::Cancelled);
 }
 
+// Equal numbers of buys and sells at one price, so every order trades in full, often with
+// another client's order from the same turn.
+void clients_that_burst_together_each_get_all_their_own_reports() {
+    ServerConfig config = test_config();
+    config.latency_samples = 1 << 20;
+    Server server(config);
+    server.start();
+    constexpr std::uint64_t kRounds = 100, kOrders = 40;
+    std::array<Client, 4> clients{Client(Tcp, server.port()), Client(Tcp, server.port()),
+                                  Client(Tcp, server.port()), Client(Udp, server.port())};
+    std::array<std::uint64_t, 4> accepted{};
+    std::array<std::vector<bool>, 4> filled;
+    for (auto& f : filled) f.resize(kRounds * kOrders + 1);
+
+    for (std::uint64_t round = 0; round < kRounds; ++round) {
+        for (std::size_t c = 0; c < clients.size(); ++c) {
+            std::vector<wire::Request> orders;
+            for (std::uint64_t i = 1; i <= kOrders; ++i)
+                orders.push_back(limit(round * kOrders + i, (i + c) % 2 ? Side::Buy : Side::Sell, 100, 1));
+            clients[c].send(orders);
+        }
+        for (std::size_t c = 0; c < clients.size(); ++c)
+            for (std::uint64_t i = 0; i < 2 * kOrders; ++i) {
+                const auto r = next(clients[c]);
+                if (r.type == EventType::Accepted) {
+                    CHECK(r.client_id == ++accepted[c]);
+                } else {
+                    CHECK(r.type == EventType::Fill && r.remaining == 0);
+                    CHECK(r.client_id <= accepted[c] && !filled[c][r.client_id]);
+                    filled[c][r.client_id] = true;
+                }
+            }
+    }
+    server.stop();
+    CHECK(server.stats().latency_ns.size() == clients.size() * kRounds * kOrders * 2);
+    for (const std::uint32_t ns : server.stats().latency_ns) CHECK(ns < 1'000'000'000);
+}
+
 void tcp_messages_may_arrive_split_or_joined() {
     Server server(test_config());
     server.start();
@@ -176,6 +214,7 @@ int main() {
     RUN(wire_layout_is_fixed);
     RUN(a_tcp_order_trades_with_a_udp_order_and_both_are_told);
     RUN(clients_cannot_cancel_each_others_orders);
+    RUN(clients_that_burst_together_each_get_all_their_own_reports);
     RUN(tcp_messages_may_arrive_split_or_joined);
     RUN(repeated_and_malformed_udp_messages_do_no_harm);
     RUN(a_burst_over_tcp_gives_the_same_events_as_a_direct_book);
