@@ -29,10 +29,20 @@ jobs:
           CXX: g++
         run: |
           sudo sysctl -w kernel.perf_event_paranoid=-1  # allow reading the cache counters
-          tools/measure.sh "results/measured.txt" "$RUNS"
+          tools/measure.sh results/measured.txt "$RUNS"
+      - name: Measure the network again, tuned
+        env:
+          RUNS: ${{ inputs.runs }}
+        run: |
+          tools/tune_loopback.sh
+          tools/measure.sh results/tuned.txt "$RUNS" network
       - name: Summary
         run: tools/summarise.py results/measured.txt
+      - name: Summary, tuned
+        run: tools/summarise.py results/tuned.txt
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.os }}
-          path: results/measured.txt
+          path: |
+            results/measured.txt
+            results/tuned.txt

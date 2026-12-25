@@ -24,6 +24,15 @@ constexpr std::size_t kMaxTcpConnections = 64;
 constexpr std::size_t kMaxUnsentBytes = 1 << 20;    // beyond this, a TCP client is too slow
 constexpr std::size_t kDatagramsPerTurn = 32;       // so that UDP cannot starve TCP
 
+// The most that one TCP client can have handled in a turn. All replies wait for the end of the
+// turn, so this bounds how long one client's burst holds up everybody. The cost: the end of a
+// long burst comes back later, because each turn needs three more system calls.
+constexpr std::size_t kCommandsPerTurn = 80;
+
+// Items passed between the threads at a time. Fewer cost more traffic between the cores. With
+// more, the other thread starts later.
+constexpr std::size_t kPublishEvery = 16;
+
 #if defined(MSG_NOSIGNAL)
 constexpr int kSendFlags = MSG_NOSIGNAL;  // a closed peer must not kill us with SIGPIPE
 #else
@@ -55,7 +64,8 @@ struct Server::Session {
     sockaddr_in peer{};   // UDP: where replies go
     std::uint32_t last_seq = 0;  // UDP only
 
-    std::array<std::uint8_t, 4096> in{};  // TCP: bytes received but not yet handled
+    // TCP: bytes received but not yet handled.
+    std::array<std::uint8_t, kCommandsPerTurn * wire::kMessageSize> in{};
     std::size_t in_size = 0;
 
     std::vector<std::uint8_t> out;  // bytes waiting for send()
@@ -121,28 +131,21 @@ void Server::stop() {
 
 void Server::engine_loop() {
     place_thread(config_.engine_cpu);
-    // Holds each event back until the next one, so that the final one can be marked.
-    Event held;
-    bool holding = false;
-    const auto push = [this](const Event& event) {
-        while (!outbound_.try_push(event)) cpu_relax();
-    };
-    const auto publish = [&](const Event& event) {
-        if (holding) push(held);
-        held = event;
-        holding = true;
-    };
-    const auto process = [&](const Command& cmd) {
-        book_.process(cmd, publish);  // always reports at least one event
-        held.last = true;
-        push(held);
-        holding = false;
+    const auto report = [this](const Event& event) {
+        while (!outbound_.try_stage(event)) {
+            outbound_.publish();  // full: the gateway must see these to make room
+            cpu_relax();
+        }
     };
 
     Command cmd;
     while (true) {
         if (inbound_.try_pop(cmd)) {
-            process(cmd);
+            book_.process(cmd, report);  // always reports at least one event
+            outbound_.last_staged().last = true;
+            if (outbound_.unpublished() >= kPublishEvery) outbound_.publish();
+        } else if (outbound_.unpublished() > 0) {
+            outbound_.publish();  // no more work for now, so don't keep the gateway waiting
         } else if (input_closed_.load(std::memory_order_acquire)) {
             break;  // the gateway collected every reply before it set this: nothing is left
         } else if (config_.yield_when_idle) {
@@ -185,6 +188,7 @@ void Server::gateway_loop() {
 
 // Returns when the engine has answered every command passed to it.
 void Server::collect_replies() {
+    inbound_.publish();
     Event event;
     while (in_flight_ > 0) {
         if (!outbound_.try_pop(event)) {
@@ -364,10 +368,11 @@ void Server::handle(const Session& session, const std::uint8_t* message) {
                        (request.client_id & wire::kMaxClientId);
     // The ring is rarely full: one turn reads at most 32 datagrams and one buffer per client.
     // If it is, the engine is behind, and collecting its replies makes room.
-    while (!inbound_.try_push(
+    while (!inbound_.try_stage(
         Command{id, request.price, request.qty, request.type, request.side}))
         collect_replies();
     ++in_flight_;
+    if (inbound_.unpublished() >= kPublishEvery) inbound_.publish();
 }
 
 void Server::accept_tcp() {
