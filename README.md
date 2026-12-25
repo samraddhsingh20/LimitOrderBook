@@ -76,7 +76,8 @@ and any time an order waits in the kernel before it is read.
 | TCP, 10 clients sending 50 each at once, every 5 ms | 4.2 to 8.8 | **10 to 21** | 18 | 87 |
 | The same, news that another client's order traded with yours | 25 to 35 | **55 to 77** | 58 | 129 |
 
-On every ARM server p99 is under 10 µs in each load but the last. There, one thread answers ten
+On every ARM server p99 is under 10 µs in each load but the one with ten
+clients. There, one thread answers ten
 clients, each with its own system calls. It reads the next client while the engine works on this
 one, so an order can wait for another client's answer to be sent. The last row waits on purpose: a
 fill caused by another client's order goes out with the client's own next answer, or at the end of
