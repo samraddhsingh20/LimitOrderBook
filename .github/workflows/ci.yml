@@ -15,4 +15,4 @@ jobs:
         n: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
-      - run: bash pv7/run.sh
+      - run: bash pv8/run.sh
