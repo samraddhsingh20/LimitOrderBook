@@ -1,0 +1,1332 @@
+### server 1: Linux 7.0.0-1020-azure, L2 cache: 4 MiB (4 instances)
+a TCP one at a time, execution                  281930      528      856     1248     2024    130008
+a TCP one at a time, round trip                 200000     8440     8784    10776    14704    146816
+a UDP one at a time, execution                  281930      536      848     1216     2296     61480
+a UDP one at a time, round trip                 200000     7392     7776     8728    11912    144288
+a TCP steady 50k/s, execution                   281930      584      880     1272     4808   1506546
+a TCP steady 50k/s, round trip                  200000     8514     8955     9668   339725   2796429
+a UDP steady 50k/s, execution                   281930      592      897     1312     2320     82512
+a UDP steady 50k/s, round trip                  200000     7657     8078    11309    46226   1436683
+a TCP steady 100k/s, execution                  281930      520      832     1176     1608     81903
+a TCP steady 100k/s, round trip                 200000     8580     8981    11389    25353    115470
+a UDP steady 100k/s, execution                  281930      528      840     1184     1992     63792
+a UDP steady 100k/s, round trip                 200000     7657     8039    10174    33793    345494
+a TCP 50 every 1ms, execution                   281930      616      920     1504     4208    223736
+a TCP 50 every 1ms, round trip                  200000   125070   214829   240351   394153    849327
+a UDP 50 every 1ms, execution                   281930      616      937     1416     4273   1854311
+a UDP 50 every 1ms, round trip                  200000    90542   155523   174209   184979   2072891
+a TCP 50 in one send, every 1ms, execution      281930     4408     5232     6352     8160     23824
+a TCP 50 in one send, every 1ms, round trip     200000    17678    19194    20916    25679     38545
+a TCP 500 in one send, every 5ms, execution     281930     6296     7320     8448     9600     62585
+a TCP 500 in one send, every 5ms, round trip    200000    58756    84703    93282   122580    149156
+a TCP 10 clients, 50 each, every 5ms, execution    282228    38592    57792    66624    73617     77401
+a TCP 10 clients, 50 each, every 5ms, round trip    200000   102164   131849   147598   158008    178377
+b TCP one at a time, execution                  281930      568      840     1200     2304     57832
+b TCP one at a time, round trip                 200000     8432     8800    10505    12377     96826
+b UDP one at a time, execution                  281930      616      920     1232     1624     61729
+b UDP one at a time, round trip                 200000     7600     7817     8464    11177     68977
+b TCP steady 50k/s, execution                   281930      568      832     1160     1480     51649
+b TCP steady 50k/s, round trip                  200000     8616     8996    11456    13097     94757
+b UDP steady 50k/s, execution                   281930      624      928     1272     1640     57281
+b UDP steady 50k/s, round trip                  200000     7795     8143     8611    86071    903883
+b TCP steady 100k/s, execution                  281930      568      848     1192     1512     55841
+b TCP steady 100k/s, round trip                 200000     8697     9068    14533    17350    160203
+b UDP steady 100k/s, execution                  281930      624      928     1376     4360     67961
+b UDP steady 100k/s, round trip                 200000     7750     8104    10835   251207   1463920
+b TCP 50 every 1ms, execution                   281930      600      920     1368     4240    117130
+b TCP 50 every 1ms, round trip                  200000   126181   217720   240987   252908    812332
+b UDP 50 every 1ms, execution                   281930      688     1024     1512     4344     54098
+b UDP 50 every 1ms, round trip                  200000    90683   159141   173388   180690    221493
+b TCP 50 in one send, every 1ms, execution      281930     4440     5297     6432    10728     23593
+b TCP 50 in one send, every 1ms, round trip     200000    17905    19372    21037    26064     58210
+b TCP 500 in one send, every 5ms, execution     281930     6496     7537     9169    11440     22408
+b TCP 500 in one send, every 5ms, round trip    200000    59570    85732    93593   107189    125642
+b TCP 10 clients, 50 each, every 5ms, execution    282228    11608    43560    59377    72058     85473
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    78391   118768   137636   164675    189195
+a TCP one at a time, execution                  281930      568      888     1208     1840     30113
+a TCP one at a time, round trip                 200000     8440     8760    10673    12328     68049
+a UDP one at a time, execution                  281930      576      888     1224     1672     35225
+a UDP one at a time, round trip                 200000     7480     7880     8648    11568     84585
+a TCP steady 50k/s, execution                   281930      576      888     1240     1520     45073
+a TCP steady 50k/s, round trip                  200000     8704     9101    12065    15711    297094
+a UDP steady 50k/s, execution                   281930      584      896     1232     1520     46753
+a UDP steady 50k/s, round trip                  200000     7713     8132     8607    10119     94234
+a TCP steady 100k/s, execution                  281930      576      888     1224     1560     26121
+a TCP steady 100k/s, round trip                 200000     8537     9000    12109    18084     70610
+a UDP steady 100k/s, execution                  281930      576      896     1217     1552     78409
+a UDP steady 100k/s, round trip                 200000     7806     8237    10697    14083    116226
+a TCP 50 every 1ms, execution                   281930      600      960     1336     3984    147979
+a TCP 50 every 1ms, round trip                  200000   121514   210899   238672   249763    385193
+a UDP 50 every 1ms, execution                   281930      624     1024     1584     4312     77818
+a UDP 50 every 1ms, round trip                  200000    95480   162813   178694   189859    246450
+a TCP 50 in one send, every 1ms, execution      281930     4513     5272     6096     7784     24097
+a TCP 50 in one send, every 1ms, round trip     200000    18183    19616    21276    27583     51337
+a TCP 500 in one send, every 5ms, execution     281930     6488     7265     8224    10440     23857
+a TCP 500 in one send, every 5ms, round trip    200000    60363    86476    92722   106684    130922
+a TCP 10 clients, 50 each, every 5ms, execution    282228    37089    57705    89650   919251    935211
+a TCP 10 clients, 50 each, every 5ms, round trip    200000   102355   135299   230518  2246627   2262195
+b TCP one at a time, execution                  281930      560      840     1176     2072     49137
+b TCP one at a time, round trip                 200000     8512     8848    10953    14273    265629
+b UDP one at a time, execution                  281930      624      896     1232     1952     47177
+b UDP one at a time, round trip                 200000     7705     8000     8848    11624     73969
+b TCP steady 50k/s, execution                   281930      568      864     1176     1472     37409
+b TCP steady 50k/s, round trip                  200000     8578     8962    11088    12763     87425
+b UDP steady 50k/s, execution                   281930      624      896     1208     1512     29697
+b UDP steady 50k/s, round trip                  200000     7753     8176    11453    12993    103609
+b TCP steady 100k/s, execution                  281930      560      848     1200     1608     72305
+b TCP steady 100k/s, round trip                 200000     8645     9002    11797    15929     83709
+b UDP steady 100k/s, execution                  281930      624      880     1200     1456     31505
+b UDP steady 100k/s, round trip                 200000     7806     8220    10716    14070    108150
+b TCP 50 every 1ms, execution                   281930      584      888     1248     4080     31593
+b TCP 50 every 1ms, round trip                  200000   124500   214547   237856   251684    379762
+b UDP 50 every 1ms, execution                   281930      656     1016     1377     1752     10801
+b UDP 50 every 1ms, round trip                  200000    97302   164059   178444   182622    210265
+b TCP 50 in one send, every 1ms, execution      281930     4184     4840     5537    17992     22672
+b TCP 50 in one send, every 1ms, round trip     200000    17880    19315    20908    26533     46561
+b TCP 500 in one send, every 5ms, execution     281930     6281     7153     8553    10193     10705
+b TCP 500 in one send, every 5ms, round trip    200000    59201    84691    92651   112794    141787
+b TCP 10 clients, 50 each, every 5ms, execution    282228    11336    43699    59165    71957     86798
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    78387   119367   138837   158949    187479
+a TCP one at a time, execution                  281930      592      824     1128     1480     43440
+a TCP one at a time, round trip                 200000     8400     8720    10536    12024   2393697
+a UDP one at a time, execution                  281930      600      832     1128     1480     30768
+a UDP one at a time, round trip                 200000     7472     7848     8400    10984     72377
+a TCP steady 50k/s, execution                   281930      592      840     1152     1424     60882
+a TCP steady 50k/s, round trip                  200000     8599     8946     9415    11097     71067
+a UDP steady 50k/s, execution                   281930      600      856     1184     1552    737503
+a UDP steady 50k/s, round trip                  200000     7771     8194    10525    12148    791475
+a TCP steady 100k/s, execution                  281930      592      832     1121     1544     57102
+a TCP steady 100k/s, round trip                 200000     8635     9003    11616    15985     83063
+a UDP steady 100k/s, execution                  281930      600      832     1112     1408     32658
+a UDP steady 100k/s, round trip                 200000     7738     8152    10640    14017     90175
+a TCP 50 every 1ms, execution                   281930      608      896     1217     1472      4024
+a TCP 50 every 1ms, round trip                  200000   125141   214895   238103   246426    267063
+a UDP 50 every 1ms, execution                   281930      624      944     1272     1792    362841
+a UDP 50 every 1ms, round trip                  200000    98616   166092   180137   184234    425447
+a TCP 50 in one send, every 1ms, execution      281930     4360     5088     6105     7329     21601
+a TCP 50 in one send, every 1ms, round trip     200000    17850    19271    20897    26066     45210
+a TCP 500 in one send, every 5ms, execution     281930     6408     7304     8776    11033     22736
+a TCP 500 in one send, every 5ms, round trip    200000    59743    85692    93763   107823    127917
+a TCP 10 clients, 50 each, every 5ms, execution    282228    37361    56794    65915    88795    114948
+a TCP 10 clients, 50 each, every 5ms, round trip    200000   100807   130706   146490   175580    202565
+b TCP one at a time, execution                  281930      552      824     1136     1616     34489
+b TCP one at a time, round trip                 200000     8425     8752    10448    12513     89547
+b UDP one at a time, execution                  281930      568      912     1488     3816     81484
+b UDP one at a time, round trip                 200000     7480     7928    10721    14041     90740
+b TCP steady 50k/s, execution                   281930      552      832     1144     1424     40033
+b TCP steady 50k/s, round trip                  200000     8775     9147    11123    14759     88218
+b UDP steady 50k/s, execution                   281930      568      848     1192     1488     51747
+b UDP steady 50k/s, round trip                  200000     7868     8258     8697    10084     66282
+b TCP steady 100k/s, execution                  281930      552      816     1096     1360     30473
+b TCP steady 100k/s, round trip                 200000     8740     9139    13527    16037     95023
+b UDP steady 100k/s, execution                  281930      560      824     1128     1401     26601
+b UDP steady 100k/s, round trip                 200000     7594     7976    10349    13851     87080
+b TCP 50 every 1ms, execution                   281930      584      912     1312     4353     30426
+b TCP 50 every 1ms, round trip                  200000   125282   215575   238954   252826    309371
+b UDP 50 every 1ms, execution                   281930      592      928     1248     1608      4017
+b UDP 50 every 1ms, round trip                  200000    98916   166268   180392   184824    202787
+b TCP 50 in one send, every 1ms, execution      281930     4168     4792     5432     6280     24185
+b TCP 50 in one send, every 1ms, round trip     200000    18249    19575    21108    24871     44010
+b TCP 500 in one send, every 5ms, execution     281930     6328     7161     8136     8920     23192
+b TCP 500 in one send, every 5ms, round trip    200000    59715    85687    92733   103900    134790
+b TCP 10 clients, 50 each, every 5ms, execution    282228    12160    44346    60266    73995     99419
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    79511   119997   138288   168134    195935
+a TCP one at a time, execution                  281930      608      896     1216     1888     20096
+a TCP one at a time, round trip                 200000     8488     8872    10472    12480     54882
+a UDP one at a time, execution                  281930      616      896     1176     1584     37241
+a UDP one at a time, round trip                 200000     7672     8064     8753    11280     52090
+a TCP steady 50k/s, execution                   281930      616      896     1184     1424     47058
+a TCP steady 50k/s, round trip                  200000     8597     8954     9406    10911     85292
+a UDP steady 50k/s, execution                   281930      624      904     1176     1432     21808
+a UDP steady 50k/s, round trip                  200000     7784     8178     8606     9983     97267
+a TCP steady 100k/s, execution                  281930      608      888     1144     1392     26288
+a TCP steady 100k/s, round trip                 200000     8700     9101    11703    15697     94972
+a UDP steady 100k/s, execution                  281930      608      904     1184     1472     65019
+a UDP steady 100k/s, round trip                 200000     7819     8231    10363    14076     89749
+a TCP 50 every 1ms, execution                   281930      624      936     1304     1712     47202
+a TCP 50 every 1ms, round trip                  200000   126944   215886   238453   246161    280166
+a UDP 50 every 1ms, execution                   281930      640      992     1336     1632      3368
+a UDP 50 every 1ms, round trip                  200000    95409   160375   174261   178226    190236
+a TCP 50 in one send, every 1ms, execution      281930     4664     5360     6240     7529     20105
+a TCP 50 in one send, every 1ms, round trip     200000    18376    19765    21375    24844     47809
+a TCP 500 in one send, every 5ms, execution     281930     6416     7208     8008     8689      9808
+a TCP 500 in one send, every 5ms, round trip    200000    59681    85185    91564   100571    111437
+a TCP 10 clients, 50 each, every 5ms, execution    282228    40202    59626    69299    78691     83747
+a TCP 10 clients, 50 each, every 5ms, round trip    200000   104424   139271   156462   171983    197760
+b TCP one at a time, execution                  281930      608      888     1200     1680   2155870
+b TCP one at a time, round trip                 200000     8425     8728    10688    12200   2165302
+b UDP one at a time, execution                  281930      632      888     1184     1808     29577
+b UDP one at a time, round trip                 200000     7497     7873     8593    11529     76475
+b TCP steady 50k/s, execution                   281930      600      872     1176     1480     60826
+b TCP steady 50k/s, round trip                  200000     8745     9137    11953    15508     94387
+b UDP steady 50k/s, execution                   281930      648      904     1208     1528     47682
+b UDP steady 50k/s, round trip                  200000     7698     8126    11240    13044    284366
+b TCP steady 100k/s, execution                  281930      600      872     1176     1432     46442
+b TCP steady 100k/s, round trip                 200000     8660     9090    11634    16416     81632
+b UDP steady 100k/s, execution                  281930      648      904     1216     1496     93252
+b UDP steady 100k/s, round trip                 200000     7762     8167     9969    13626    103732
+b TCP 50 every 1ms, execution                   281930      616      904     1288     4344     17393
+b TCP 50 every 1ms, round trip                  200000   120306   214098   237018   249974    285434
+b UDP 50 every 1ms, execution                   281930      656      960     1296     1608      9656
+b UDP 50 every 1ms, round trip                  200000    94233   158278   171688   175701    219223
+b TCP 50 in one send, every 1ms, execution      281930     4472     5176     6288     8104     22753
+b TCP 50 in one send, every 1ms, round trip     200000    18445    19970    21868    38770   1135507
+b TCP 500 in one send, every 5ms, execution     281930     6024     6728     7488     8177     24953
+b TCP 500 in one send, every 5ms, round trip    200000    57643    82356    87959   103067    131892
+b TCP 10 clients, 50 each, every 5ms, execution    282228    11912    44161    59930    72778    107252
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    79294   119862   138901   147129    209175
+a TCP one at a time, execution                  281930      568      840     1176     2296   3030412
+a TCP one at a time, round trip                 200000     8336     8656    10408    12264   3039700
+a UDP one at a time, execution                  281930      568      840     1128     1600     10848
+a UDP one at a time, round trip                 200000     7384     7761     8393    10936     64171
+a TCP steady 50k/s, execution                   281930      568      848     1200     3000    728626
+a TCP steady 50k/s, round trip                  200000     8462     8865     9487   275187   1396816
+a UDP steady 50k/s, execution                   281930      576      848     1160     1680     45098
+a UDP steady 50k/s, round trip                  200000     7660     8067    11542    25047    828884
+a TCP steady 100k/s, execution                  281930      560      816     1096     1336     11729
+a TCP steady 100k/s, round trip                 200000     8549     8922    11685    15810    223660
+a UDP steady 100k/s, execution                  281930      576      848     1152     1528      8256
+a UDP steady 100k/s, round trip                 200000     7662     8050    10328    14129    363416
+a TCP 50 every 1ms, execution                   281930      592      896     1216     1520     23145
+a TCP 50 every 1ms, round trip                  200000   125328   214567   237464   246105    276015
+a UDP 50 every 1ms, execution                   281930      601      928     1264     1640      3448
+a UDP 50 every 1ms, round trip                  200000    96600   162043   175681   179946    193863
+a TCP 50 in one send, every 1ms, execution      281930     4425     5200     6384     7873     23497
+a TCP 50 in one send, every 1ms, round trip     200000    17874    19433    21257    25142     47089
+a TCP 500 in one send, every 5ms, execution     281930     6288     7097     7832     9569     21497
+a TCP 500 in one send, every 5ms, round trip    200000    59457    84867    90514   107231    126981
+a TCP 10 clients, 50 each, every 5ms, execution    282228    38465    57802    66322    70906     73154
+a TCP 10 clients, 50 each, every 5ms, round trip    200000   102185   132196   147224   161901    205799
+b TCP one at a time, execution                  281930      552      832     1137     1784     51465
+b TCP one at a time, round trip                 200000     8384     8712    11056    12993     97235
+b UDP one at a time, execution                  281930      560      808     1112     1488     15032
+b UDP one at a time, round trip                 200000     7529     7928     9273    11336     77042
+b TCP steady 50k/s, execution                   281930      544      816     1128     1400     30769
+b TCP steady 50k/s, round trip                  200000     8398     8841    11534    14284     91606
+b UDP steady 50k/s, execution                   281930      568      832     1136     1376     10081
+b UDP steady 50k/s, round trip                  200000     7749     8122     8536    10523     91024
+b TCP steady 100k/s, execution                  281930      544      808     1104     1368     65137
+b TCP steady 100k/s, round trip                 200000     8509     8908    10861    16028     94074
+b UDP steady 100k/s, execution                  281930      568      816     1104     1504      9952
+b UDP steady 100k/s, round trip                 200000     7680     8066    10299    13995     94295
+b TCP 50 every 1ms, execution                   281930      560      864     1192     1608     12064
+b TCP 50 every 1ms, round trip                  200000   134412   230421   255943   266827    546365
+b UDP 50 every 1ms, execution                   281930      584      920     1224     1528      3552
+b UDP 50 every 1ms, round trip                  200000   100712   169839   184310   188100    206175
+b TCP 50 in one send, every 1ms, execution      281930     4352     5072     6120     7497     21953
+b TCP 50 in one send, every 1ms, round trip     200000    18422    19891    21446    26705     58979
+b TCP 500 in one send, every 5ms, execution     281930     5752     6513     7416     8528      9313
+b TCP 500 in one send, every 5ms, round trip    200000    57404    82224    89138    95805    104947
+b TCP 10 clients, 50 each, every 5ms, execution    282228    11729    42994    59482    73994    103291
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    78748   119024   138520   164941    183958
+
+### server 2: Linux 6.8.0-1077-azure, L2 cache: 4 MiB (4 instances)
+a TCP one at a time, execution                  281930      544      848     1144     1560    218857
+a TCP one at a time, round trip                 200000     7600     7863     9991    21366    285621
+a UDP one at a time, execution                  281930      544      832     1128     1504     90594
+a UDP one at a time, round trip                 200000     6423     6655     7191    10423    141943
+a TCP steady 50k/s, execution                   281930      544      864     1200     1695    852993
+a TCP steady 50k/s, round trip                  200000     7804     8096     8527    44829    868619
+a UDP steady 50k/s, execution                   281930      552      856     1200     3175    171317
+a UDP steady 50k/s, round trip                  200000     6636     7000     9569    13257    223330
+a TCP steady 100k/s, execution                  281930      544      856     1184     2936     91482
+a TCP steady 100k/s, round trip                 200000     7740     8009     9509   130243   1043476
+a UDP steady 100k/s, execution                  281930      544      840     1112     1344     55996
+a UDP steady 100k/s, round trip                 200000     6636     6924     9614    13824    136946
+a TCP 50 every 1ms, execution                   281930      576      920     1216     1448     15407
+a TCP 50 every 1ms, round trip                  200000   112099   193238   215544   226235    271321
+a UDP 50 every 1ms, execution                   281930      600      968     1296     1648     41726
+a UDP 50 every 1ms, round trip                  200000    79401   133739   145610   149016    175427
+a TCP 50 in one send, every 1ms, execution      281930     4455     5200     6015     7991     21735
+a TCP 50 in one send, every 1ms, round trip     200000    15858    17178    18656    20989     35013
+a TCP 500 in one send, every 5ms, execution     281930     6079     6864     7656     8807     10295
+a TCP 500 in one send, every 5ms, round trip    200000    56254    80403    86631   194541    216212
+a TCP 10 clients, 50 each, every 5ms, execution    282228    35781    53541    61084    65172     68772
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    93542   121009   134839   142631    159750
+b TCP one at a time, execution                  281930      544      848     1143     1544    801452
+b TCP one at a time, round trip                 200000     7544     7784     9192    11519    808884
+b UDP one at a time, execution                  281930      544      880     1128     1440     55396
+b UDP one at a time, round trip                 200000     6504     6743     7263    10008     75075
+b TCP steady 50k/s, execution                   281930      544      856     1248     4295    113825
+b TCP steady 50k/s, round trip                  200000     7666     7972    10844    13029    960121
+b UDP steady 50k/s, execution                   281930      576      887     1200     1535     90282
+b UDP steady 50k/s, round trip                  200000     6792     7100     7522     9063    411457
+b TCP steady 100k/s, execution                  281930      544      848     1176     4175     89315
+b TCP steady 100k/s, round trip                 200000     7647     7948    10627    15080     99433
+b UDP steady 100k/s, execution                  281930      592      896     1192     4223    599585
+b UDP steady 100k/s, round trip                 200000     6812     7115     7999   206116    953347
+b TCP 50 every 1ms, execution                   281930      584      936     1288     1744    259471
+b TCP 50 every 1ms, round trip                  200000   111676   192184   214221   224395    295258
+b UDP 50 every 1ms, execution                   281930      640     1007     1416     3775     18966
+b UDP 50 every 1ms, round trip                  200000    73524   130156   140799   148672    178943
+b TCP 50 in one send, every 1ms, execution      281930     4431     5152     5968     6727     23583
+b TCP 50 in one send, every 1ms, round trip     200000    16040    17269    18774    22343     35794
+b TCP 500 in one send, every 5ms, execution     281930     6056     6944     7975     8632      8984
+b TCP 500 in one send, every 5ms, round trip    200000    55930    80214    87631    98999    113486
+b TCP 10 clients, 50 each, every 5ms, execution    282228    11079    44757    59732    70588     83491
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    73751   111818   130352   145055    172413
+a TCP one at a time, execution                  281930      472      848     1120     1448     64932
+a TCP one at a time, round trip                 200000     7495     7768     8735    11015     85299
+a UDP one at a time, execution                  281930      472      840     1120     1544     42997
+a UDP one at a time, round trip                 200000     6560     6815     7367    10064     64932
+a TCP steady 50k/s, execution                   281930      536      856     1152     1432     98177
+a TCP steady 50k/s, round trip                  200000     7680     7989     8439    10022    361017
+a UDP steady 50k/s, execution                   281930      560      928     1512     3128     85370
+a UDP steady 50k/s, round trip                  200000     6862     7561    10704    14312     96062
+a TCP steady 100k/s, execution                  281930      528      872     1296     2592     61676
+a TCP steady 100k/s, round trip                 200000     7652     8196    11320    18006     74038
+a UDP steady 100k/s, execution                  281930      472      848     1136     1367     41829
+a UDP steady 100k/s, round trip                 200000     6621     6925     8262     9132     48988
+a TCP 50 every 1ms, execution                   281930      584      936     1280     1736     60588
+a TCP 50 every 1ms, round trip                  200000   112657   193610   216183   225563    262669
+a UDP 50 every 1ms, execution                   281930      615      975     1304     1672     39877
+a UDP 50 every 1ms, round trip                  200000    82196   137627   149570   152533    182381
+a TCP 50 in one send, every 1ms, execution      281930     4480     5216     6095     7784     20774
+a TCP 50 in one send, every 1ms, round trip     200000    15901    17268    18791    23574     40550
+a TCP 500 in one send, every 5ms, execution     281930     6096     6879     7776     8503     12848
+a TCP 500 in one send, every 5ms, round trip    200000    56296    80342    85605   104905    122177
+a TCP 10 clients, 50 each, every 5ms, execution    282228    37614    55973    63924    71123     75931
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    95457   122353   137169   147932    164734
+b TCP one at a time, execution                  281930      464      872     1128     1424     44462
+b TCP one at a time, round trip                 200000     7512     7759     8744    11168    403245
+b UDP one at a time, execution                  281930      496      896     1151     1520     44373
+b UDP one at a time, round trip                 200000     6528     6807     7399    10080     76275
+b TCP steady 50k/s, execution                   281930      472      896     1255     3648    247424
+b TCP steady 50k/s, round trip                  200000     7673     8002    10962    16167    802883
+b UDP steady 50k/s, execution                   281930      488      904     1200     1512     53004
+b UDP steady 50k/s, round trip                  200000     6719     7031     7438     8915     86711
+b TCP steady 100k/s, execution                  281930      464      880     1152     2840     67412
+b TCP steady 100k/s, round trip                 200000     7619     7909     9822    14247     79474
+b UDP steady 100k/s, execution                  281930      496      904     1152     1432     53805
+b UDP steady 100k/s, round trip                 200000     6744     7055     9017     9919     70717
+b TCP 50 every 1ms, execution                   281930      592      943     1304     1792     42949
+b TCP 50 every 1ms, round trip                  200000   114825   196096   219022   228831    254845
+b UDP 50 every 1ms, execution                   281930      632     1000     1352     1984     41574
+b UDP 50 every 1ms, round trip                  200000    79455   132636   143998   147488    178765
+b TCP 50 in one send, every 1ms, execution      281930     4496     5232     6056     6927     22326
+b TCP 50 in one send, every 1ms, round trip     200000    15731    17021    18338    21524     35071
+b TCP 500 in one send, every 5ms, execution     281930     6712     7928     9072    10351     10640
+b TCP 500 in one send, every 5ms, round trip    200000    58573    84687    94553   114595    127654
+b TCP 10 clients, 50 each, every 5ms, execution    282228    11807    45293    59876    71572     97761
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    73892   111433   130087   136186    176253
+a TCP one at a time, execution                  281930      464      856     1120     1527     43038
+a TCP one at a time, round trip                 200000     7408     7663     8776    10928     70683
+a UDP one at a time, execution                  281930      472      856     1112     1936     31838
+a UDP one at a time, round trip                 200000     6504     6735     7343     9791     45101
+a TCP steady 50k/s, execution                   281930      544      880     1208     1664     56836
+a TCP steady 50k/s, round trip                  200000     7706     8041    11027    12446     69960
+a UDP steady 50k/s, execution                   281930      544      872     1240     1808     43389
+a UDP steady 50k/s, round trip                  200000     6721     7187     9731    10983     61642
+a TCP steady 100k/s, execution                  281930      480      888     2360    31166   1646350
+a TCP steady 100k/s, round trip                 200000     7611     8013   116159  1627959   2515172
+a UDP steady 100k/s, execution                  281930      480      872     1192     1816     54380
+a UDP steady 100k/s, round trip                 200000     6693     7039     8330    10060     79457
+a TCP 50 every 1ms, execution                   281930      584      944     1359     2080     58909
+a TCP 50 every 1ms, round trip                  200000   114579   195634   218608   228264    284244
+a UDP 50 every 1ms, execution                   281930      608      960     1312     1816     13119
+a UDP 50 every 1ms, round trip                  200000    81911   137110   149147   152704    174751
+a TCP 50 in one send, every 1ms, execution      281930     4488     5256     6080     7400     21134
+a TCP 50 in one send, every 1ms, round trip     200000    16070    17458    19014    22532    301295
+a TCP 500 in one send, every 5ms, execution     281930     6408     7352     8599     9888     22927
+a TCP 500 in one send, every 5ms, round trip    200000    56829    81591    90057   130144    148591
+a TCP 10 clients, 50 each, every 5ms, execution    282228    37317    56108    66748   421629    438764
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    95593   123411   143473   492233    508551
+b TCP one at a time, execution                  281930      520      856     1240     2072     59540
+b TCP one at a time, round trip                 200000     7503     7839     9607    11072     66532
+b UDP one at a time, execution                  281930      544      856     1168     1920     45845
+b UDP one at a time, round trip                 200000     6496     6847     8335    10704     58949
+b TCP steady 50k/s, execution                   281930      528      856     1224     1680     36694
+b TCP steady 50k/s, round trip                  200000     7655     8032     9027    10426     72484
+b UDP steady 50k/s, execution                   281930      552      856     1208     1567     82011
+b UDP steady 50k/s, round trip                  200000     6721     7098    10487    12603    104862
+b TCP steady 100k/s, execution                  281930      512      832     1200     2983     60708
+b TCP steady 100k/s, round trip                 200000     7686     8025    10311    14779     70535
+b UDP steady 100k/s, execution                  281930      544      864     1464     3807     44485
+b UDP steady 100k/s, round trip                 200000     6685     7032     9439    13118     76673
+b TCP 50 every 1ms, execution                   281930      568      927     1296     1824    529398
+b TCP 50 every 1ms, round trip                  200000   117341   198944   220951   231155    569318
+b UDP 50 every 1ms, execution                   281930      616      976     1344     1776     44429
+b UDP 50 every 1ms, round trip                  200000    82312   137507   149435   153188    423721
+b TCP 50 in one send, every 1ms, execution      281930     4376     5080     5912     7079     22943
+b TCP 50 in one send, every 1ms, round trip     200000    16790    18182    19779    23096     46245
+b TCP 500 in one send, every 5ms, execution     281930     6064     7088     8352     9527     10503
+b TCP 500 in one send, every 5ms, round trip    200000    56295    80342    89890   115788    134650
+b TCP 10 clients, 50 each, every 5ms, execution    282228    11144    44765    59572    70572     85578
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    74919   113429   131787   152174    179877
+a TCP one at a time, execution                  281930      584      888     1224     1751     69236
+a TCP one at a time, round trip                 200000     7624     7888     9240    11407     79850
+a UDP one at a time, execution                  281930      584      880     1224     1680     52836
+a UDP one at a time, round trip                 200000     6592     6863     7471    10511     67715
+a TCP steady 50k/s, execution                   281930      584      896     1256     1552     41110
+a TCP steady 50k/s, round trip                  200000     7820     8208    10955    12300     82840
+a UDP steady 50k/s, execution                   281930      592      896     1232     1544     44005
+a UDP steady 50k/s, round trip                  200000     6803     7115     8571     9572     57916
+a TCP steady 100k/s, execution                  281930      584      888     1216     1528     39710
+a TCP steady 100k/s, round trip                 200000     7780     8085    10517    14767     60278
+a UDP steady 100k/s, execution                  281930      584      888     1216     1512    124872
+a UDP steady 100k/s, round trip                 200000     6715     7006     7580     9724    153139
+a TCP 50 every 1ms, execution                   281930      624      992     1336     1784     27951
+a TCP 50 every 1ms, round trip                  200000   111828   191141   212458   220936    256148
+a UDP 50 every 1ms, execution                   281930      648     1024     1416     3367     22919
+a UDP 50 every 1ms, round trip                  200000    81513   135470   146802   150453    339118
+a TCP 50 in one send, every 1ms, execution      281930     4655     5504     6391     7712     23103
+a TCP 50 in one send, every 1ms, round trip     200000    16921    18338    19892    23980     36181
+a TCP 500 in one send, every 5ms, execution     281930     6416     7327     8360    13487     22014
+a TCP 500 in one send, every 5ms, round trip    200000    57651    82547    91463   124353    142648
+a TCP 10 clients, 50 each, every 5ms, execution    282228    37806    56188    65364    70844     76859
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    99104   127001   141995   152729    190755
+b TCP one at a time, execution                  281930      480      888     1160     1520     52140
+b TCP one at a time, round trip                 200000     7575     7847     9239    11463   3056682
+b UDP one at a time, execution                  281930      504      912     1200     1512     47325
+b UDP one at a time, round trip                 200000     6551     6816     7440    10127     70163
+b TCP steady 50k/s, execution                   281930      496      912     1248     1616     66572
+b TCP steady 50k/s, round trip                  200000     7708     8062     9541    11896    166510
+b UDP steady 50k/s, execution                   281930      504      912     1240     1592     51565
+b UDP steady 50k/s, round trip                  200000     6711     7074    10508    11662     73894
+b TCP steady 100k/s, execution                  281930      496      904     1232     1543     42237
+b TCP steady 100k/s, round trip                 200000     7736     8079    10545    15014     73001
+b UDP steady 100k/s, execution                  281930      504      912     1296     3791     41749
+b UDP steady 100k/s, round trip                 200000     6736     7045     9291    10332     94943
+b TCP 50 every 1ms, execution                   281930      608      952     1320     1656     25935
+b TCP 50 every 1ms, round trip                  200000   110887   191597   213178   223236    246799
+b UDP 50 every 1ms, execution                   281930      648     1032     1512     4048     50541
+b UDP 50 every 1ms, round trip                  200000    74712   132851   144282   150815    180029
+b TCP 50 in one send, every 1ms, execution      281930     4599     5344     6192    13392     19942
+b TCP 50 in one send, every 1ms, round trip     200000    16323    17659    19277    24684     42445
+b TCP 500 in one send, every 5ms, execution     281930     6280     7223     8168     9680     18342
+b TCP 500 in one send, every 5ms, round trip    200000    57612    82404    90774   147682    165505
+b TCP 10 clients, 50 each, every 5ms, execution    282228    11680    45613    60652    72067     85867
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    74812   112717   131109   144654    171813
+a TCP one at a time, execution                  281930      464      864     1128     1480     67652
+a TCP one at a time, round trip                 200000     7488     7736     8911    10767     74859
+a UDP one at a time, execution                  281930      464      864     1112     1447     47981
+a UDP one at a time, round trip                 200000     6423     6680     7191    10279     72860
+a TCP steady 50k/s, execution                   281930      464      872     1168     1456     43117
+a TCP steady 50k/s, round trip                  200000     7703     8001     8469     9922     82527
+a UDP steady 50k/s, execution                   281930      472      880     1184     1536     43981
+a UDP steady 50k/s, round trip                  200000     6659     7056     9924    10689     67888
+a TCP steady 100k/s, execution                  281930      464      872     1232     3360     47509
+a TCP steady 100k/s, round trip                 200000     7645     7953     9751    14853     68526
+a UDP steady 100k/s, execution                  281930      472      864     1128     2976     56932
+a UDP steady 100k/s, round trip                 200000     6636     6938     7421    65566   1043076
+a TCP 50 every 1ms, execution                   281930      584      952     1376     3904     31310
+a TCP 50 every 1ms, round trip                  200000   107407   191293   212251   221607    317779
+a UDP 50 every 1ms, execution                   281930      616      976     1344     1840     63428
+a UDP 50 every 1ms, round trip                  200000    80752   135415   147411   152363    195613
+a TCP 50 in one send, every 1ms, execution      281930     4424     5199     6215     7807     23582
+a TCP 50 in one send, every 1ms, round trip     200000    15940    17318    18893    25701     37491
+a TCP 500 in one send, every 5ms, execution     281930     6280     7384     8959    10503     20566
+a TCP 500 in one send, every 5ms, round trip    200000    56261    80783    91094   119713    137304
+a TCP 10 clients, 50 each, every 5ms, execution    282228    36390    54485    62188    66763     67787
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    94809   121999   135161   146268    165541
+b TCP one at a time, execution                  281930      464      888     1184     1584     48069
+b TCP one at a time, round trip                 200000     7503     7775     8943    11168     59988
+b UDP one at a time, execution                  281930      528      936     1207     1640     42630
+b UDP one at a time, round trip                 200000     6600     6888     7463    10016     73027
+b TCP steady 50k/s, execution                   281930      472      888     1200     1463     62299
+b TCP steady 50k/s, round trip                  200000     7766     8073     8626    10378     71607
+b UDP steady 50k/s, execution                   281930      536      944     1256     1496     52332
+b UDP steady 50k/s, round trip                  200000     6721     7069     7850     9163     70750
+b TCP steady 100k/s, execution                  281930      464      896     1336     4240     58572
+b TCP steady 100k/s, round trip                 200000     7631     7960    10457    14898     82191
+b UDP steady 100k/s, execution                  281930      536      952     1264     1688     56060
+b UDP steady 100k/s, round trip                 200000     6730     7059     9656    13991     84018
+b TCP 50 every 1ms, execution                   281930      600      960     1344     1791     32414
+b TCP 50 every 1ms, round trip                  200000   115065   195117   216395   225338    299262
+b UDP 50 every 1ms, execution                   281930      664     1032     1408     1896     81515
+b UDP 50 every 1ms, round trip                  200000    81050   135228   147138   151111    220160
+b TCP 50 in one send, every 1ms, execution      281930     4600     5359     6223     9152     20671
+b TCP 50 in one send, every 1ms, round trip     200000    16947    18281    19748    22560     46533
+b TCP 500 in one send, every 5ms, execution     281930     6616     7999    10311    14263     22446
+b TCP 500 in one send, every 5ms, round trip    200000    61685    89362    99007   133931    153713
+b TCP 10 clients, 50 each, every 5ms, execution    282228    12424    45789    60340    72563     86371
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    75842   113903   132588   149302    176436
+
+### server 3: Linux 7.0.0-1020-azure, L2 cache: 12 MiB (4 instances)
+a TCP one at a time, execution                  281930      628      916     1152     2163     43393
+a TCP one at a time, round trip                 200000     7275     7607     9272    13231    124044
+a UDP one at a time, execution                  281930      624      888     1100     1671     40033
+a UDP one at a time, round trip                 200000     6268     6572     7624     9979    291726
+a TCP steady 50k/s, execution                   281930      688     1020     1336     2143     41301
+a TCP steady 50k/s, round trip                  200000     7621     8590    11368    17743    132677
+a UDP steady 50k/s, execution                   281930      672      992     1220     1436     26839
+a UDP steady 50k/s, round trip                  200000     6664     7007     7569    15897    125987
+a TCP steady 100k/s, execution                  281930      628      912     1124     1384     27702
+a TCP steady 100k/s, round trip                 200000     7465     7812     9683    17559    156147
+a UDP steady 100k/s, execution                  281930      636      916     1124     1332     14507
+a UDP steady 100k/s, round trip                 200000     6368     6701     8405    15553     60261
+a TCP 50 every 1ms, execution                   281930      704     1036     1388     7151     13799
+a TCP 50 every 1ms, round trip                  200000    93856   163302   182002   220999    255754
+a UDP 50 every 1ms, execution                   281930      699     1012     1292     1512      7612
+a UDP 50 every 1ms, round trip                  200000    70359   121358   132770   136760    158350
+a TCP 50 in one send, every 1ms, execution      281930     3616     4235     4927     8711     10835
+a TCP 50 in one send, every 1ms, round trip     200000    13275    14360    15887    20858     28518
+a TCP 500 in one send, every 5ms, execution     281930     4788     5676     6560     8396      9415
+a TCP 500 in one send, every 5ms, round trip    200000    46306    66354    71481    80903     93942
+a TCP 10 clients, 50 each, every 5ms, execution    282228    27738    43253    49413    53020     55368
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    76304   101147   113408   125192    146631
+b TCP one at a time, execution                  281930      548      836     1040     1784     28642
+b TCP one at a time, round trip                 200000     7188     7495     8852    11051     55389
+b UDP one at a time, execution                  281930      532      816     1016     1424     21862
+b UDP one at a time, round trip                 200000     6096     6407     7179     8875     31878
+b TCP steady 50k/s, execution                   281930      612      948     1196     1500    354499
+b TCP steady 50k/s, round trip                  200000     7541     7892     8758    17943    581078
+b UDP steady 50k/s, execution                   281930      596      916     1164     1412     23887
+b UDP steady 50k/s, round trip                  200000     6526     6865     7539    14362     42986
+b TCP steady 100k/s, execution                  281930      548      840     1076     1280     12831
+b TCP steady 100k/s, round trip                 200000     7379     7731     9803    16699     27732
+b UDP steady 100k/s, execution                  281930      552      832     1056     1348     37621
+b UDP steady 100k/s, round trip                 200000     6295     6626     8152    16236    270110
+b TCP 50 every 1ms, execution                   281930      632      956     1232     1600     19371
+b TCP 50 every 1ms, round trip                  200000    94019   163857   181660   191330    233631
+b UDP 50 every 1ms, execution                   281930      636      980     1256     1596     11931
+b UDP 50 every 1ms, round trip                  200000    72073   125055   136617   143059    167891
+b TCP 50 in one send, every 1ms, execution      281930     3804     4404     4936     5912      9023
+b TCP 50 in one send, every 1ms, round trip     200000    13299    14329    15559    19050     25259
+b TCP 500 in one send, every 5ms, execution     281930     4703     5576     6424     8015      8796
+b TCP 500 in one send, every 5ms, round trip    200000    45882    65787    70983    83133     94383
+b TCP 10 clients, 50 each, every 5ms, execution    282228     7843    36465    50801    61816     73532
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    61928    98421   114141   129796    150423
+a TCP one at a time, execution                  281930      584      884     1111     2028     47909
+a TCP one at a time, round trip                 200000     7168     7511     9028    11628     55789
+a UDP one at a time, execution                  281930      580      844     1076     1815     14563
+a UDP one at a time, round trip                 200000     6139     6440     7128     9415   1301270
+a TCP steady 50k/s, execution                   281930      612      952     1216     1440     30426
+a TCP steady 50k/s, round trip                  200000     7515     7899     9534    16003     64700
+a UDP steady 50k/s, execution                   281930      596      920     1176     1388     26670
+a UDP steady 50k/s, round trip                  200000     6525     6878     7349    14262     33289
+a TCP steady 100k/s, execution                  281930      584      892     1120     1332     22015
+a TCP steady 100k/s, round trip                 200000     7238     7609     8629    17016     40655
+a UDP steady 100k/s, execution                  281930      592      900     1232     2539     13327
+a UDP steady 100k/s, round trip                 200000     6340     6680     7978    14278     29762
+a TCP 50 every 1ms, execution                   281930      684     1004     1272     1536     17810
+a TCP 50 every 1ms, round trip                  200000    91922   160049   177375   186314    303818
+a UDP 50 every 1ms, execution                   281930      696     1024     1304     1908     24675
+a UDP 50 every 1ms, round trip                  200000    71136   123006   134910   142863    153434
+a TCP 50 in one send, every 1ms, execution      281930     3668     4340     5148     9879     15935
+a TCP 50 in one send, every 1ms, round trip     200000    13410    14538    16152    22969     29252
+a TCP 500 in one send, every 5ms, execution     281930     4535     5212     6167     7167      8055
+a TCP 500 in one send, every 5ms, round trip    200000    44906    64327    68611    77464     89754
+a TCP 10 clients, 50 each, every 5ms, execution    282228    27234    42610    49269    53809     66500
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    75941   100878   114618   136665    164455
+b TCP one at a time, execution                  281930      563      836     1072     1491     38190
+b TCP one at a time, round trip                 200000     7227     7540     8931    10776     45054
+b UDP one at a time, execution                  281930      560      812     1044     1432     51757
+b UDP one at a time, round trip                 200000     6236     6544     7343     9132     60245
+b TCP steady 50k/s, execution                   281930      624      940     1236     5916     71912
+b TCP steady 50k/s, round trip                  200000     7542     7976    10071    17258     80421
+b UDP steady 50k/s, execution                   281930      600      904     1152     1396     14683
+b UDP steady 50k/s, round trip                  200000     6607     6930     7475    14442     37902
+b TCP steady 100k/s, execution                  281930      560      856     1079     1288     13355
+b TCP steady 100k/s, round trip                 200000     7286     7631     8546    16590     55035
+b UDP steady 100k/s, execution                  281930      568      856     1068     1324     15939
+b UDP steady 100k/s, round trip                 200000     6355     6701     8090    14485     28972
+b TCP 50 every 1ms, execution                   281930      644      972     1300     2619     13215
+b TCP 50 every 1ms, round trip                  200000    94380   162555   179761   185831    210913
+b UDP 50 every 1ms, execution                   281930      644      964     1236     1544      3472
+b UDP 50 every 1ms, round trip                  200000    70671   122412   133756   137827    169669
+b TCP 50 in one send, every 1ms, execution      281930     3655     4288     4828     6287      7092
+b TCP 50 in one send, every 1ms, round trip     200000    13263    14352    15626    18611     23683
+b TCP 500 in one send, every 5ms, execution     281930     4732     5639     6407     7111     11188
+b TCP 500 in one send, every 5ms, round trip    200000    45830    65977    70984    78864     93102
+b TCP 10 clients, 50 each, every 5ms, execution    282228     8104    35514    50621    61080     76559
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    61812    98558   113653   119111    146715
+a TCP one at a time, execution                  281930      636      876     1099     1468     15959
+a TCP one at a time, round trip                 200000     7247     7564     9183    12031    907257
+a UDP one at a time, execution                  281930      636      856     1072     1419     20207
+a UDP one at a time, round trip                 200000     6304     6604     7620     9807     30970
+a TCP steady 50k/s, execution                   281930      660      972     1212     1400     29814
+a TCP steady 50k/s, round trip                  200000     7583     7930     8727    16465     55726
+a UDP steady 50k/s, execution                   281930      660      968     1224     1480     12763
+a UDP steady 50k/s, round trip                  200000     6596     6947     7757    14725     36101
+a TCP steady 100k/s, execution                  281930      640      912     1120     1315     12103
+a TCP steady 100k/s, round trip                 200000     7405     7757     8844    16406     26588
+a UDP steady 100k/s, execution                  281930      632      876     1100     1300     11839
+a UDP steady 100k/s, round trip                 200000     6420     6751     7958    14525     28419
+a TCP 50 every 1ms, execution                   281930      696     1020     1292     1520     10999
+a TCP 50 every 1ms, round trip                  200000    91373   159030   176023   182026    284503
+a UDP 50 every 1ms, execution                   281930      728     1056     1340     1768    267408
+a UDP 50 every 1ms, round trip                  200000    69745   120693   131979   138089    407691
+a TCP 50 in one send, every 1ms, execution      281930     3596     4204     4868     6204      7656
+a TCP 50 in one send, every 1ms, round trip     200000    13184    14249    15538    18915     23827
+a TCP 500 in one send, every 5ms, execution     281930     4412     4988     5648     7016      9807
+a TCP 500 in one send, every 5ms, round trip    200000    44073    63270    67474    87471     94654
+a TCP 10 clients, 50 each, every 5ms, execution    282228    26090    41145    47337    50445     60380
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    74044    98961   112006   126784    150347
+b TCP one at a time, execution                  281930      580      840     1072     2043     30982
+b TCP one at a time, round trip                 200000     7068     7379     8704    12331    492043
+b UDP one at a time, execution                  281930      568      804     1028     1964     19119
+b UDP one at a time, round trip                 200000     6020     6323     7060     9020     30406
+b TCP steady 50k/s, execution                   281930      612      952     1207     1504     29314
+b TCP steady 50k/s, round trip                  200000     7513     7912     9706    16329     37179
+b UDP steady 50k/s, execution                   281930      604      944     1196     1452     15335
+b UDP steady 50k/s, round trip                  200000     6473     6841     8309    14046     76820
+b TCP steady 100k/s, execution                  281930      588      859     1120     1424     19483
+b TCP steady 100k/s, round trip                 200000     7259     7615     8893    16522     40657
+b UDP steady 100k/s, execution                  281930      576      828     1064     1292     13299
+b UDP steady 100k/s, round trip                 200000     6299     6646     8119    14288     30654
+b TCP 50 every 1ms, execution                   281930      660      984     1288     2580      7879
+b TCP 50 every 1ms, round trip                  200000    92638   164426   181820   187859    213797
+b UDP 50 every 1ms, execution                   281930      668     1004     1304     2452     12259
+b UDP 50 every 1ms, round trip                  200000    74256   127790   139521   145687    174966
+b TCP 50 in one send, every 1ms, execution      281930     3584     4195     4780     8628     10876
+b TCP 50 in one send, every 1ms, round trip     200000    13110    14138    15250    21586     26700
+b TCP 500 in one send, every 5ms, execution     281930     4632     5396     6268     7279     20803
+b TCP 500 in one send, every 5ms, round trip    200000    45307    65076    70141    85639    107349
+b TCP 10 clients, 50 each, every 5ms, execution    282228     7852    35581    49926    61016     73508
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    60690    99497   114901   122721    145596
+a TCP one at a time, execution                  281930      596      884     1112     1840   3013599
+a TCP one at a time, round trip                 200000     7052     7383     8759    11523   3043910
+a UDP one at a time, execution                  281930      620      892     1128     2024     16315
+a UDP one at a time, round trip                 200000     6059     6392     7604     8835     30286
+a TCP steady 50k/s, execution                   281930      616      964     1208     1428     15763
+a TCP steady 50k/s, round trip                  200000     7552     7909     8500    15792     40993
+a UDP steady 50k/s, execution                   281930      636      972     1204     1436     11020
+a UDP steady 50k/s, round trip                  200000     6433     6771     7228    13824     36267
+a TCP steady 100k/s, execution                  281930      600      904     1184     1968     11636
+a TCP steady 100k/s, round trip                 200000     7259     7794    15764    18893     34065
+a UDP steady 100k/s, execution                  281930      624      915     1172     1883    328537
+a UDP steady 100k/s, round trip                 200000     6310     6656     8120    17702    547523
+a TCP 50 every 1ms, execution                   281930      700     1000     1280     1552     21443
+a TCP 50 every 1ms, round trip                  200000    92812   162179   179749   189086    238153
+a UDP 50 every 1ms, execution                   281930      740     1064     1344     1584      8923
+a UDP 50 every 1ms, round trip                  200000    72331   125294   136825   140510    156660
+a TCP 50 in one send, every 1ms, execution      281930     3828     4559     5387    10107     12676
+a TCP 50 in one send, every 1ms, round trip     200000    13605    14725    16088    22497    290218
+a TCP 500 in one send, every 5ms, execution     281930     4579     5327     6188     8264      9371
+a TCP 500 in one send, every 5ms, round trip    200000    45080    64792    69373    79680     92822
+a TCP 10 clients, 50 each, every 5ms, execution    282228    26874    42210    48597    51841     54837
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    75152    99939   112273   124016    147787
+b TCP one at a time, execution                  281930      568      848     1084     2084     36809
+b TCP one at a time, round trip                 200000     7168     7484     8752    10923    103866
+b UDP one at a time, execution                  281930      560      796     1032     1960     14803
+b UDP one at a time, round trip                 200000     6163     6464     7071     9163     25963
+b TCP steady 50k/s, execution                   281930      620      920     1172     1400     17159
+b TCP steady 50k/s, round trip                  200000     7341     7682     8233    16583     99503
+b UDP steady 50k/s, execution                   281930      628      923     1176     1404     11299
+b UDP steady 50k/s, round trip                  200000     6501     6869     8572    14092     26587
+b TCP steady 100k/s, execution                  281930      564      832     1052     1256     16159
+b TCP steady 100k/s, round trip                 200000     7155     7504     9017    16236     33557
+b UDP steady 100k/s, execution                  281930      564      804     1028     1220     46289
+b UDP steady 100k/s, round trip                 200000     6234     6559     6966    14544     53421
+b TCP 50 every 1ms, execution                   281930      588      900     1168     1428     10755
+b TCP 50 every 1ms, round trip                  200000    92788   161376   178469   184963    197807
+b UDP 50 every 1ms, execution                   281930      652      984     1259     1616      2932
+b UDP 50 every 1ms, round trip                  200000    70756   122109   133234   136685    140822
+b TCP 50 in one send, every 1ms, execution      281930     3544     4188     4792     5539      7604
+b TCP 50 in one send, every 1ms, round trip     200000    13226    14289    15320    16610     24030
+b TCP 500 in one send, every 5ms, execution     281930     4484     5128     6008     6444      7608
+b TCP 500 in one send, every 5ms, round trip    200000    44609    64349    69062    73895     89730
+b TCP 10 clients, 50 each, every 5ms, execution    282228     7588    35086    49485    59337     73200
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    60812    97477   112585   118973    140308
+a TCP one at a time, execution                  281930      616      920     1480     2464     44350
+a TCP one at a time, round trip                 200000     7283     7712    12187    15260     51025
+a UDP one at a time, execution                  281930      604      824     1072     1340     23135
+a UDP one at a time, round trip                 200000     6484     6775     7371     9099     32746
+a TCP steady 50k/s, execution                   281930      680      960     1423     2256     70048
+a TCP steady 50k/s, round trip                  200000     7541     8006    11474    16743     80513
+a UDP steady 50k/s, execution                   281930      640      924     1184     1456    340636
+a UDP steady 50k/s, round trip                  200000     6474     6809     8720    16478    517179
+a TCP steady 100k/s, execution                  281930      608      856     1092     1276     26891
+a TCP steady 100k/s, round trip                 200000     7308     7646     9617    17063     83578
+a UDP steady 100k/s, execution                  281930      600      836     1100     2272     17243
+a UDP steady 100k/s, round trip                 200000     6365     6676     8079    14248     29673
+a TCP 50 every 1ms, execution                   281930      636      940     1204     1420     25410
+a TCP 50 every 1ms, round trip                  200000    91397   159217   176066   181068    205909
+a UDP 50 every 1ms, execution                   281930      648      952     1220     1464     11272
+a UDP 50 every 1ms, round trip                  200000    73820   127889   140194   148638    163965
+a TCP 50 in one send, every 1ms, execution      281930     3468     4056     4640     5308     10756
+a TCP 50 in one send, every 1ms, round trip     200000    13116    14121    15057    15998     27126
+a TCP 500 in one send, every 5ms, execution     281930     4579     5127     5819     6215      8592
+a TCP 500 in one send, every 5ms, round trip    200000    44904    64462    68514    72820     89591
+a TCP 10 clients, 50 each, every 5ms, execution    282228    26767    41853    49257    53337     55181
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    74532   101320   113437   130569    146852
+b TCP one at a time, execution                  281930      564      816     1036     1276     31862
+b TCP one at a time, round trip                 200000     7112     7428     8251    10623     38346
+b UDP one at a time, execution                  281930      556      784     1016     1232     14191
+b UDP one at a time, round trip                 200000     6072     6352     6795     8768     26986
+b TCP steady 50k/s, execution                   281930      580      879     1112     1320     14608
+b TCP steady 50k/s, round trip                  200000     7556     7881     8319    16112     39122
+b UDP steady 50k/s, execution                   281930      576      868     1104     1288     10452
+b UDP steady 50k/s, round trip                  200000     6627     6942     7307    14753     33628
+b TCP steady 100k/s, execution                  281930      572      828     1040     1216     12016
+b TCP steady 100k/s, round trip                 200000     7304     7643     9709    16060     25293
+b UDP steady 100k/s, execution                  281930      560      840     1047     1368     27635
+b UDP steady 100k/s, round trip                 200000     6389     6707     8094    14806     41840
+b TCP 50 every 1ms, execution                   281930      656      988     1316     2728     97602
+b TCP 50 every 1ms, round trip                  200000    90937   161622   178581   183773    210727
+b UDP 50 every 1ms, execution                   281930      676     1008     1308     1816     11716
+b UDP 50 every 1ms, round trip                  200000    68923   118709   130964   147054    190763
+b TCP 50 in one send, every 1ms, execution      281930     3647     4284     4940     7187      8936
+b TCP 50 in one send, every 1ms, round trip     200000    13416    14519    15652    17613     23767
+b TCP 500 in one send, every 5ms, execution     281930     4648     5391     6180     7308      8123
+b TCP 500 in one send, every 5ms, round trip    200000    45491    65522    70193    75299     90870
+b TCP 10 clients, 50 each, every 5ms, execution    282228     7992    35854    50017    59804     72552
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    61720    98006   113464   123013    145767
+
+### server 4: Linux 6.8.0-1077-azure, L2 cache: 4 MiB (4 instances)
+a TCP one at a time, execution                  281930      504      832     1160     2648    768802
+a TCP one at a time, round trip                 200000     7855     8095    10135    19599    782072
+a UDP one at a time, execution                  281930      512      832     1136     1623    257216
+a UDP one at a time, round trip                 200000     6432     6671     7199     9767   2948470
+a TCP steady 50k/s, execution                   281930      512      856     1184     1560     81411
+a TCP steady 50k/s, round trip                  200000     7666     7955     8424    11999    268021
+a UDP steady 50k/s, execution                   281930      512      856     1152     1504     51493
+a UDP steady 50k/s, round trip                  200000     6510     6833    10094    14110    265890
+a TCP steady 100k/s, execution                  281930      503      800     1087     1376     10407
+a TCP steady 100k/s, round trip                 200000     7665     7923     9920    14806    317985
+a UDP steady 100k/s, execution                  281930      504      824     1192     3880    147159
+a UDP steady 100k/s, round trip                 200000     6491     6791     8974    12963    315097
+a TCP 50 every 1ms, execution                   281930      544      888     1200     2000      6616
+a TCP 50 every 1ms, round trip                  200000   109161   190776   211709   219906    399940
+a UDP 50 every 1ms, execution                   281930      592      928     1288     1712     46261
+a UDP 50 every 1ms, round trip                  200000    75022   127441   138913   143535    164153
+a TCP 50 in one send, every 1ms, execution      281930     4056     4632     5239     6584     21710
+a TCP 50 in one send, every 1ms, round trip     200000    14554    15728    17321    27909    720451
+a TCP 500 in one send, every 5ms, execution     281930     5703     6488     7200     9079     10911
+a TCP 500 in one send, every 5ms, round trip    200000    55856    79537    85716   136826    154625
+a TCP 10 clients, 50 each, every 5ms, execution    282228    34390    52476    59932    64836     68460
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    93228   120930   135590   145879    171910
+b TCP one at a time, execution                  281930      560      840     1112     1456     55253
+b TCP one at a time, round trip                 200000     7712     7952     9112    10983     96706
+b UDP one at a time, execution                  281930      560      824     1080     1360     48429
+b UDP one at a time, round trip                 200000     6408     6639     7151    10015     54373
+b TCP steady 50k/s, execution                   281930      560      848     1160     1432     63076
+b TCP steady 50k/s, round trip                  200000     7890     8172     8572    10035    105615
+b UDP steady 50k/s, execution                   281930      568      832     1112     1352      6272
+b UDP steady 50k/s, round trip                  200000     6609     6901     7278     8532    108091
+b TCP steady 100k/s, execution                  281930      560      824     1072     1312     61532
+b TCP steady 100k/s, round trip                 200000     7938     8214    10175    14638    232683
+b UDP steady 100k/s, execution                  281930      552      816     1056     1248     24495
+b UDP steady 100k/s, round trip                 200000     6638     6928     8585     9693    115843
+b TCP 50 every 1ms, execution                   281930      592      904     1232     1527     17351
+b TCP 50 every 1ms, round trip                  200000   110624   192544   212991   221596    275366
+b UDP 50 every 1ms, execution                   281930      608      960     1304     3376    474723
+b UDP 50 every 1ms, round trip                  200000    76973   129681   140536   148010    782957
+b TCP 50 in one send, every 1ms, execution      281930     4184     4815     5616     6720     18855
+b TCP 50 in one send, every 1ms, round trip     200000    14774    15945    17192    23028     54758
+b TCP 500 in one send, every 5ms, execution     281930     5976     7352     9487    13343     21423
+b TCP 500 in one send, every 5ms, round trip    200000    55539    82327    91513   110636    125251
+b TCP 10 clients, 50 each, every 5ms, execution    282228    10791    45357    61677    72868     89962
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    75962   116260   134243   145543    173926
+a TCP one at a time, execution                  281930      512      832     1104     1504     28558
+a TCP one at a time, round trip                 200000     7592     7808     8791    10248     56333
+a UDP one at a time, execution                  281930      512      824     1088     1520     51421
+a UDP one at a time, round trip                 200000     6383     6615     7111     9759     69819
+a TCP steady 50k/s, execution                   281930      512      840     1128     1352      5512
+a TCP steady 50k/s, round trip                  200000     7815     8104     8484     9413     56838
+a UDP steady 50k/s, execution                   281930      528      872     1543    15751   2981091
+a UDP steady 50k/s, round trip                  200000     6530     6869    14923  2249639   4324378
+a TCP steady 100k/s, execution                  281930      512      848     1152     1560    414919
+a TCP steady 100k/s, round trip                 200000     7785     8077    10216    14446    441366
+a UDP steady 100k/s, execution                  281930      512      840     1120     1415     66308
+a UDP steady 100k/s, round trip                 200000     6475     6795     9129    10549    237442
+a TCP 50 every 1ms, execution                   281930      536      888     1240     2999     16327
+a TCP 50 every 1ms, round trip                  200000   111455   195776   220927   229903    256088
+a UDP 50 every 1ms, execution                   281930      560      904     1208     1504      3791
+a UDP 50 every 1ms, round trip                  200000    76022   129307   141110   146542    159764
+a TCP 50 in one send, every 1ms, execution      281930     4087     4664     5280     6144     20167
+a TCP 50 in one send, every 1ms, round trip     200000    14440    15605    16818    22660     32133
+a TCP 500 in one send, every 5ms, execution     281930     5880     6744     7800     9064      9735
+a TCP 500 in one send, every 5ms, round trip    200000    55065    78628    85617   111053    129564
+a TCP 10 clients, 50 each, every 5ms, execution    282228    35694    53933    61676    65876     73628
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    92889   120469   135942   146098    174150
+b TCP one at a time, execution                  281930      464      840     1128     1519      7399
+b TCP one at a time, round trip                 200000     7647     7912     8943    10511     55733
+b UDP one at a time, execution                  281930      472      840     1095     1440      6223
+b UDP one at a time, round trip                 200000     6248     6536     7040     9039     51997
+b TCP steady 50k/s, execution                   281930      472      848     1128     1376     76155
+b TCP steady 50k/s, round trip                  200000     7751     8045     8469     9530     84104
+b UDP steady 50k/s, execution                   281930      480      848     1144     1384     61708
+b UDP steady 50k/s, round trip                  200000     6503     6819     7233     8073     68850
+b TCP steady 100k/s, execution                  281930      464      832     1088     1304     10231
+b TCP steady 100k/s, round trip                 200000     7918     8197     9752    10651     70491
+b UDP steady 100k/s, execution                  281930      472      840     1088     1336     51173
+b UDP steady 100k/s, round trip                 200000     6424     6739     8594     9844     86842
+b TCP 50 every 1ms, execution                   281930      576      904     1208     1512      6975
+b TCP 50 every 1ms, round trip                  200000   110975   193654   214979   226650    282898
+b UDP 50 every 1ms, execution                   281930      600      944     1296     1664     20039
+b UDP 50 every 1ms, round trip                  200000    73106   126033   136636   141131    204012
+b TCP 50 in one send, every 1ms, execution      281930     4096     4768     5688     7520     17239
+b TCP 50 in one send, every 1ms, round trip     200000    14585    15764    17163    24183     40038
+b TCP 500 in one send, every 5ms, execution     281930     5576     6224     6744     7560      7784
+b TCP 500 in one send, every 5ms, round trip    200000    53740    77031    81660    89578    129365
+b TCP 10 clients, 50 each, every 5ms, execution    282228    10103    41765    57365    69556     84139
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    71790   111351   128964   137299    172038
+a TCP one at a time, execution                  281930      456      848     1096     1432     36110
+a TCP one at a time, round trip                 200000     7616     7871     8967    10623     55524
+a UDP one at a time, execution                  281930      464      824     1088     1400      6712
+a UDP one at a time, round trip                 200000     6319     6575     7087     9400     48173
+a TCP steady 50k/s, execution                   281930      464      856     1120     1392    142216
+a TCP steady 50k/s, round trip                  200000     7666     7958     8412    10085    153317
+a UDP steady 50k/s, execution                   281930      464      864     1111     1319     18895
+a UDP steady 50k/s, round trip                  200000     6446     6749     7162     8211     55296
+a TCP steady 100k/s, execution                  281930      464      864     1120     1488     52493
+a TCP steady 100k/s, round trip                 200000     7697     7991     9610    11112     78301
+a UDP steady 100k/s, execution                  281930      472      864     1127     1368     27366
+a UDP steady 100k/s, round trip                 200000     6535     6835     8731     9702     66696
+a TCP 50 every 1ms, execution                   281930      560      912     1216     1488      2728
+a TCP 50 every 1ms, round trip                  200000   111079   193735   216457   229059    254383
+a UDP 50 every 1ms, execution                   281930      584      928     1240     2864     11040
+a UDP 50 every 1ms, round trip                  200000    76988   130637   141493   145162    175102
+a TCP 50 in one send, every 1ms, execution      281930     4063     4616     5168     5832     21774
+a TCP 50 in one send, every 1ms, round trip     200000    14456    15592    16801    23100     33661
+a TCP 500 in one send, every 5ms, execution     281930     5784     6527     7216     7959      9848
+a TCP 500 in one send, every 5ms, round trip    200000    54746    77889    83655   115170    137857
+a TCP 10 clients, 50 each, every 5ms, execution    282228    33078    51101    58556    62092     65148
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    91259   119874   133082   151247    177950
+b TCP one at a time, execution                  281930      448      840     1144     1624      9872
+b TCP one at a time, round trip                 200000     7568     7807     8800    10455     61693
+b UDP one at a time, execution                  281930      456      840     1136     1496    602139
+b UDP one at a time, round trip                 200000     6280     6568     7096     9479    608779
+b TCP steady 50k/s, execution                   281930      448      840     1160     1584    145591
+b TCP steady 50k/s, round trip                  200000     7766     8057     8495     9565    156969
+b UDP steady 50k/s, execution                   281930      464      848     1160     1480     42453
+b UDP steady 50k/s, round trip                  200000     6588     6911     7343     8227     58028
+b TCP steady 100k/s, execution                  281930      440      840     1176     3360     12808
+b TCP steady 100k/s, round trip                 200000     7868     8148     9818    11051     68104
+b UDP steady 100k/s, execution                  281930      456      840     1112     1344     63660
+b UDP steady 100k/s, round trip                 200000     6459     6767     8087     9482     83954
+b TCP 50 every 1ms, execution                   281930      560      920     1312     3168     15575
+b TCP 50 every 1ms, round trip                  200000   112660   195019   215936   224846    255095
+b UDP 50 every 1ms, execution                   281930      584      944     1264     1552      5951
+b UDP 50 every 1ms, round trip                  200000    77483   130651   143384   147113    159743
+b TCP 50 in one send, every 1ms, execution      281930     4391     5088     5983    15583     21294
+b TCP 50 in one send, every 1ms, round trip     200000    16923    18341    21554    28165     43517
+b TCP 500 in one send, every 5ms, execution     281930     6144     6887     7599     8423      8551
+b TCP 500 in one send, every 5ms, round trip    200000    56473    80474    85250   131178    150912
+b TCP 10 clients, 50 each, every 5ms, execution    282228    11192    43478    59812    73588     86978
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    73523   115997   134103   150742    173909
+a TCP one at a time, execution                  281930      488      824     1103     1472     40150
+a TCP one at a time, round trip                 200000     7672     7959     8872    10551     53772
+a UDP one at a time, execution                  281930      496      816     1072     1416      9287
+a UDP one at a time, round trip                 200000     6303     6592     7079     9463     47446
+a TCP steady 50k/s, execution                   281930      496      848     1168     1416     37758
+a TCP steady 50k/s, round trip                  200000     7789     8089     8495     9605     64822
+a UDP steady 50k/s, execution                   281930      496      832     1120     1368     74668
+a UDP steady 50k/s, round trip                  200000     6613     6933     7409     9350     82965
+a TCP steady 100k/s, execution                  281930      488      824     1104     1352    136112
+a TCP steady 100k/s, round trip                 200000     7876     8172    10046    14031    195460
+a UDP steady 100k/s, execution                  281930      496      824     1096     1384     53429
+a UDP steady 100k/s, round trip                 200000     6490     6809     8617     9515     61283
+a TCP 50 every 1ms, execution                   281930      576      880     1208     3071     11824
+a TCP 50 every 1ms, round trip                  200000   111946   195105   216121   224929    468838
+a UDP 50 every 1ms, execution                   281930      584      896     1184     1527     16007
+a UDP 50 every 1ms, round trip                  200000    76103   129465   141468   146317    182824
+a TCP 50 in one send, every 1ms, execution      281930     3792     4400     5056     6656     17111
+a TCP 50 in one send, every 1ms, round trip     200000    14545    15830    17116    21820     40014
+a TCP 500 in one send, every 5ms, execution     281930     5095     5656     6152     6687     17431
+a TCP 500 in one send, every 5ms, round trip    200000    51967    74061    78251    93899    132551
+a TCP 10 clients, 50 each, every 5ms, execution    282228    31255    49109    56572    60181     65364
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    88313   116199   129143   138828    173366
+b TCP one at a time, execution                  281930      495      776     1024     1248     58284
+b TCP one at a time, round trip                 200000     7583     7807     8792    10720     65828
+b UDP one at a time, execution                  281930      504      776     1016     1304      6791
+b UDP one at a time, round trip                 200000     6551     6783     7256     9903     54741
+b TCP steady 50k/s, execution                   281930      496      832     1080     1312     55325
+b TCP steady 50k/s, round trip                  200000     7867     8164     9840    10673     65780
+b UDP steady 50k/s, execution                   281930      520      856     1152     1392     16103
+b UDP steady 50k/s, round trip                  200000     6783     7100     9523    10462     78727
+b TCP steady 100k/s, execution                  281930      504      840     1560     3304     15200
+b TCP steady 100k/s, round trip                 200000     7793     8072    10132    10978     70703
+b UDP steady 100k/s, execution                  281930      519      840     1152     3480     17270
+b UDP steady 100k/s, round trip                 200000     6660     6951     8836    10055     61792
+b TCP 50 every 1ms, execution                   281930      568      896     1232     1472     12039
+b TCP 50 every 1ms, round trip                  200000   111205   193886   214844   224361    275383
+b UDP 50 every 1ms, execution                   281930      608      936     1304     1768    134344
+b UDP 50 every 1ms, round trip                  200000    76884   130282   143095   147592    202015
+b TCP 50 in one send, every 1ms, execution      281930     4191     4767     5376     5759     21718
+b TCP 50 in one send, every 1ms, round trip     200000    14724    15841    16965    22386     53941
+b TCP 500 in one send, every 5ms, execution     281930     6080     6887     7759     8687      9447
+b TCP 500 in one send, every 5ms, round trip    200000    55736    79787    85825   116098    135217
+b TCP 10 clients, 50 each, every 5ms, execution    282228    11127    44013    59308    71708     86731
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    73623   112728   130984   138864    175533
+a TCP one at a time, execution                  281930      551      832     1128     1432     30126
+a TCP one at a time, round trip                 200000     7784     8063     9120    10760     55956
+a UDP one at a time, execution                  281930      552      824     1072     1432     23574
+a UDP one at a time, round trip                 200000     6544     6791     7296     9928     56524
+a TCP steady 50k/s, execution                   281930      552      848     1152     1432      6016
+a TCP steady 50k/s, round trip                  200000     7869     8166     8690     9642     50958
+a UDP steady 50k/s, execution                   281930      560      840     1152     1360      9655
+a UDP steady 50k/s, round trip                  200000     6621     6917     8528     9380     51232
+a TCP steady 100k/s, execution                  281930      552      856     1288     3288     41149
+a TCP steady 100k/s, round trip                 200000     7837     8123     9867    11476     66142
+a UDP steady 100k/s, execution                  281930      552      832     1104     1320      5448
+a UDP steady 100k/s, round trip                 200000     6594     6876     8571     9691     58484
+a TCP 50 every 1ms, execution                   281930      591      928     1216     1536     35317
+a TCP 50 every 1ms, round trip                  200000   108151   188123   208180   216234    273667
+a UDP 50 every 1ms, execution                   281930      616      952     1248     1559      4768
+a UDP 50 every 1ms, round trip                  200000    78241   132596   145246   149340    220619
+a TCP 50 in one send, every 1ms, execution      281930     4352     5008     5824     6936     19463
+a TCP 50 in one send, every 1ms, round trip     200000    15047    16254    17572    26259     56870
+a TCP 500 in one send, every 5ms, execution     281930     6072     6784     7384     8000     10343
+a TCP 500 in one send, every 5ms, round trip    200000    56013    80140    85153   111642    128099
+a TCP 10 clients, 50 each, every 5ms, execution    282228    35686    54349    62997    69556     72308
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    93639   122678   136637   152775    179957
+b TCP one at a time, execution                  281930      432      823     1088     1528     38462
+b TCP one at a time, round trip                 200000     7696     7952     9031    11503    153478
+b UDP one at a time, execution                  281930      456      840     1096     1472     15927
+b UDP one at a time, round trip                 200000     6511     6760     7304    10064     55677
+b TCP steady 50k/s, execution                   281930      440      824     1096     1319     15703
+b TCP steady 50k/s, round trip                  200000     7910     8210     8618     9770     54027
+b UDP steady 50k/s, execution                   281930      456      832     1095     1320     35926
+b UDP steady 50k/s, round trip                  200000     6720     7084    10012    10641     55543
+b TCP steady 100k/s, execution                  281930      432      808     1024     1280     63460
+b TCP steady 100k/s, round trip                 200000     7757     8038     9834    11455     87364
+b UDP steady 100k/s, execution                  281930      448      824     1032     1200     41565
+b UDP steady 100k/s, round trip                 200000     6633     6924     7457     9162     99096
+b TCP 50 every 1ms, execution                   281930      552      864     1176     1472      3631
+b TCP 50 every 1ms, round trip                  200000   113304   195445   217935   228088    273331
+b UDP 50 every 1ms, execution                   281930      584      936     1256     1560     59460
+b UDP 50 every 1ms, round trip                  200000    80449   134268   146482   152014    166375
+b TCP 50 in one send, every 1ms, execution      281930     4136     4752     5344     6743     17623
+b TCP 50 in one send, every 1ms, round trip     200000    15685    16867    18057    23573     39753
+b TCP 500 in one send, every 5ms, execution     281930     5928     6736     8015     9640     11416
+b TCP 500 in one send, every 5ms, round trip    200000    56211    80191    87514   137205    151412
+b TCP 10 clients, 50 each, every 5ms, execution    282228    10047    42773    58237    70212     81507
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    73606   112635   130667   144466    166582
+
+### server 5: Linux 6.8.0-1077-azure, L2 cache: 12 MiB (4 instances)
+a TCP one at a time, execution                  281930      512      872     1120     1416     41638
+a TCP one at a time, round trip                 200000     7064     7340     8239    10440    829044
+a UDP one at a time, execution                  281930      528      872     1120     2168     57608
+a UDP one at a time, round trip                 200000     5688     5979     6860     8591    151386
+a TCP steady 50k/s, execution                   281930      524      964     1204     1416    166801
+a TCP steady 50k/s, round trip                  200000     7426     7759     8230    12726    292559
+a UDP steady 50k/s, execution                   281930      604      992     1252     1428     61652
+a UDP steady 50k/s, round trip                  200000     5972     6294     6757     7656    113669
+a TCP steady 100k/s, execution                  281930      512      920     1136     1344     26682
+a TCP steady 100k/s, round trip                 200000     7268     7582     9291    10920    361955
+a UDP steady 100k/s, execution                  281930      600      968     1560     6191     13403
+a UDP steady 100k/s, round trip                 200000     5837     6220     8249    12908    143521
+a TCP 50 every 1ms, execution                   281930      676     1044     1320     1616     12967
+a TCP 50 every 1ms, round trip                  200000    91976   159473   177057   183750    242613
+a UDP 50 every 1ms, execution                   281930      788     1172     2324     3327    225877
+a UDP 50 every 1ms, round trip                  200000    61922   104723   113793   117438    297530
+a TCP 50 in one send, every 1ms, execution      281930     4136     4780     5408     8423     10296
+a TCP 50 in one send, every 1ms, round trip     200000    13454    14523    15604    19265    985949
+a TCP 500 in one send, every 5ms, execution     281930     5239     6244     8195     9491     12807
+a TCP 500 in one send, every 5ms, round trip    200000    48534    69580    78396   138056    154331
+a TCP 10 clients, 50 each, every 5ms, execution    282228    29670    45693    51968    55521     57464
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    77806   102456   115922   127245    146023
+b TCP one at a time, execution                  281930      516      884     1108     1408     14575
+b TCP one at a time, round trip                 200000     7180     7464     8447     9903     63200
+b UDP one at a time, execution                  281930      532      872     1096     1764    582169
+b UDP one at a time, round trip                 200000     5608     5899     6480     8068    587873
+b TCP steady 50k/s, execution                   281930      596      968     1228     1428     33170
+b TCP steady 50k/s, round trip                  200000     7461     7820     9361    11492     47000
+b UDP steady 50k/s, execution                   281930      604      968     1356     2948    739543
+b UDP steady 50k/s, round trip                  200000     6121     6464     8145    10281    754233
+b TCP steady 100k/s, execution                  281930      540      888     1104     1324     18914
+b TCP steady 100k/s, round trip                 200000     7169     7477     9353    12185     46364
+b UDP steady 100k/s, execution                  281930      536      896     1135     2064    547645
+b UDP steady 100k/s, round trip                 200000     5877     6179     7955    40271    566664
+b TCP 50 every 1ms, execution                   281930      656     1016     1288     1620     10779
+b TCP 50 every 1ms, round trip                  200000    90757   157709   175358   182111    205763
+b UDP 50 every 1ms, execution                   281930      792     1172     1488     2012    153246
+b UDP 50 every 1ms, round trip                  200000    58675   100142   108863   111787    198574
+b TCP 50 in one send, every 1ms, execution      281930     4171     5112    10804    15339    396941
+b TCP 50 in one send, every 1ms, round trip     200000    13456    14927    24283    29890    406740
+b TCP 500 in one send, every 5ms, execution     281930     5183     6032     6808     7640     11831
+b TCP 500 in one send, every 5ms, round trip    200000    47951    68739    73772    97163    112858
+b TCP 10 clients, 50 each, every 5ms, execution    282228     9607    38709    53168    63252     75003
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    62045    98412   113643   127259    144762
+a TCP one at a time, execution                  281930      508      872     1088     1368     25103
+a TCP one at a time, round trip                 200000     7116     7432     8395     9580     59016
+a UDP one at a time, execution                  281930      508      860     1072     1404     57036
+a UDP one at a time, round trip                 200000     5696     5972     6707     8308     65876
+a TCP steady 50k/s, execution                   281930      616      996     1268     1616    563538
+a TCP steady 50k/s, round trip                  200000     7348     7698     8285    13183    575783
+a UDP steady 50k/s, execution                   281930      608      988     2108     2904     39301
+a UDP steady 50k/s, round trip                  200000     6042     6385     8008     9416     45025
+a TCP steady 100k/s, execution                  281930      536      892     1144     1316     19219
+a TCP steady 100k/s, round trip                 200000     7270     7585     9040    13785     43041
+a UDP steady 100k/s, execution                  281930      576      904     1436     6832     17775
+a UDP steady 100k/s, round trip                 200000     5841     6239     9134    14159     93317
+a TCP 50 every 1ms, execution                   281930      684     1020     1312     1636     23226
+a TCP 50 every 1ms, round trip                  200000    90814   157683   175227   181839    221309
+a UDP 50 every 1ms, execution                   281930      756     1120     1404     1688      8140
+a UDP 50 every 1ms, round trip                  200000    60075   103112   112434   115712    182019
+a TCP 50 in one send, every 1ms, execution      281930     4024     4608     5184     8356     12275
+a TCP 50 in one send, every 1ms, round trip     200000    13410    14445    15467    18543     22742
+a TCP 500 in one send, every 5ms, execution     281930     5128     6092     6947     7615      9391
+a TCP 500 in one send, every 5ms, round trip    200000    48202    68741    73520   107273    132615
+a TCP 10 clients, 50 each, every 5ms, execution    282228    30130    46085    52640    61772     72852
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    78040   103258   115485   129632    142627
+b TCP one at a time, execution                  281930      516      872     1104     1372     16259
+b TCP one at a time, round trip                 200000     7044     7331     8232     9623     62848
+b UDP one at a time, execution                  281930      492      844     1044     1308      3800
+b UDP one at a time, round trip                 200000     5656     5936     6452     8059     42625
+b TCP steady 50k/s, execution                   281930      608      988     1248     1496     19214
+b TCP steady 50k/s, round trip                  200000     7495     7851     8349    10939     45303
+b UDP steady 50k/s, execution                   281930      604      960     1216     1456     30174
+b UDP steady 50k/s, round trip                  200000     6008     6324     6738     7506     44851
+b TCP steady 100k/s, execution                  281930      516      876     1088     1280     17850
+b TCP steady 100k/s, round trip                 200000     7208     7508     8813     9779    190176
+b UDP steady 100k/s, execution                  281930      508      867     1092     1296     22287
+b UDP steady 100k/s, round trip                 200000     5817     6111     6494     7213     36806
+b TCP 50 every 1ms, execution                   281930      648     1004     1288     1571    103165
+b TCP 50 every 1ms, round trip                  200000    91406   158409   175691   181719    218302
+b UDP 50 every 1ms, execution                   281930      780     1140     1444     1752     11408
+b UDP 50 every 1ms, round trip                  200000    59821   102309   111461   114955    137432
+b TCP 50 in one send, every 1ms, execution      281930     3868     4524     5159     6816     18163
+b TCP 50 in one send, every 1ms, round trip     200000    13153    14169    15207    21208    216960
+b TCP 500 in one send, every 5ms, execution     281930     4948     5740     6532     7608     15111
+b TCP 500 in one send, every 5ms, round trip    200000    47295    67509    72185   101294    116789
+b TCP 10 clients, 50 each, every 5ms, execution    282228     9267    38777    53253    63111     74691
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    62130    98311   114169   119932    142730
+a TCP one at a time, execution                  281930      512      876     1091     1580   1486237
+a TCP one at a time, round trip                 200000     7099     7388     8183     9908   1495316
+a UDP one at a time, execution                  281930      512      868     1068     1308     20450
+a UDP one at a time, round trip                 200000     5632     5927     6408     8156     37409
+a TCP steady 50k/s, execution                   281930      524      924     1156     1352     24958
+a TCP steady 50k/s, round trip                  200000     7318     7641     8069     8933     45119
+a UDP steady 50k/s, execution                   281930      611      976     1228     1456     22694
+a UDP steady 50k/s, round trip                  200000     6035     6374     6798     7694    259330
+a TCP steady 100k/s, execution                  281930      508      876     1064     1228     13167
+a TCP steady 100k/s, round trip                 200000     7087     7378     8707     9582     58747
+a UDP steady 100k/s, execution                  281930      520      876     1076     1275     11811
+a UDP steady 100k/s, round trip                 200000     5806     6106     7392     7996     41960
+a TCP 50 every 1ms, execution                   281930      628      999     1368     4336     10939
+a TCP 50 every 1ms, round trip                  200000    91147   158190   177451   220171    260537
+a UDP 50 every 1ms, execution                   281930      756     1095     1376     1588      7192
+a UDP 50 every 1ms, round trip                  200000    58845   100368   108993   111500    136940
+a TCP 50 in one send, every 1ms, execution      281930     3772     4396     4991     7739     10363
+a TCP 50 in one send, every 1ms, round trip     200000    12982    13984    14937    20042     27764
+a TCP 500 in one send, every 5ms, execution     281930     5008     5647     6304     8463     23250
+a TCP 500 in one send, every 5ms, round trip    200000    47495    67891    72316   105672    121667
+a TCP 10 clients, 50 each, every 5ms, execution    282228    29058    45045    51049    53864     56356
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    76945   101682   114136   122875    144702
+b TCP one at a time, execution                  281930      524      892     1087     1476     24331
+b TCP one at a time, round trip                 200000     7019     7308     8128     9712    566957
+b UDP one at a time, execution                  281930      512      884     1064     1292     22126
+b UDP one at a time, round trip                 200000     5763     6035     6540     8215     57864
+b TCP steady 50k/s, execution                   281930      636      980     1264     1688     39361
+b TCP steady 50k/s, round trip                  200000     7346     7698     9341    12543    186357
+b UDP steady 50k/s, execution                   281930      632      980     1343     4420     10571
+b UDP steady 50k/s, round trip                  200000     6113     6477     8513    11398     48817
+b TCP steady 100k/s, execution                  281930      528      908     1112     1328     17595
+b TCP steady 100k/s, round trip                 200000     7224     7548     8499    10876     49710
+b UDP steady 100k/s, execution                  281930      524      912     1148     1752     12039
+b UDP steady 100k/s, round trip                 200000     5912     6304     8203     9480     54829
+b TCP 50 every 1ms, execution                   281930      660     1028     1416     3268     90010
+b TCP 50 every 1ms, round trip                  200000    92126   160324   191110   240346    294361
+b UDP 50 every 1ms, execution                   281930      792     1124     1608     2976      9091
+b UDP 50 every 1ms, round trip                  200000    59527   104760   113986   117284    144509
+b TCP 50 in one send, every 1ms, execution      281930     3860     4488     5116     8704     11028
+b TCP 50 in one send, every 1ms, round trip     200000    13114    14141    15292    22020     26902
+b TCP 500 in one send, every 5ms, execution     281930     4912     5567     6312    11448     14551
+b TCP 500 in one send, every 5ms, round trip    200000    46927    67130    72078   113797    129800
+b TCP 10 clients, 50 each, every 5ms, execution    282228     9248    39254    55144    65135     77251
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    62631   101430   119282   138203    149616
+a TCP one at a time, execution                  281930      564      844     1108     2036     28774
+a TCP one at a time, round trip                 200000     7227     7579    11143    13303     78411
+a UDP one at a time, execution                  281930      564      840     1076     1604      4216
+a UDP one at a time, round trip                 200000     5691     5996     7676     9059    228476
+a TCP steady 50k/s, execution                   281930      564      900     1124     1600      8955
+a TCP steady 50k/s, round trip                  200000     7501     7905    11773    14621     46027
+a UDP steady 50k/s, execution                   281930      588      924     2208     3899     16971
+a UDP steady 50k/s, round trip                  200000     6006     6317     7941     9298     44113
+a TCP steady 100k/s, execution                  281930      564      872     1208     5620     14211
+a TCP steady 100k/s, round trip                 200000     7257     7705    17450    21488     48620
+a UDP steady 100k/s, execution                  281930      572      920     2216     7767     22222
+a UDP steady 100k/s, round trip                 200000     5997     6787     9800    14670     44480
+a TCP 50 every 1ms, execution                   281930      648      964     1236     1516     15903
+a TCP 50 every 1ms, round trip                  200000    90579   157312   174842   181631    241162
+a UDP 50 every 1ms, execution                   281930      735     1072     1368     1644     12675
+a UDP 50 every 1ms, round trip                  200000    59892   103454   112552   115067    144113
+a TCP 50 in one send, every 1ms, execution      281930     3904     4516     5332     9519     17251
+a TCP 50 in one send, every 1ms, round trip     200000    13130    14149    15284    22814     32646
+a TCP 500 in one send, every 5ms, execution     281930     4855     5504     6231     6656      9496
+a TCP 500 in one send, every 5ms, round trip    200000    46919    66799    71060   102360    118115
+a TCP 10 clients, 50 each, every 5ms, execution    282228    30486    46873    53404    57296     59764
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    78619   104216   118138   137767    146950
+b TCP one at a time, execution                  281930      568      852     1096     2112     22986
+b TCP one at a time, round trip                 200000     7067     7427    10279    13319     45657
+b UDP one at a time, execution                  281930      584      856     1076     2072    199331
+b UDP one at a time, round trip                 200000     5816     6127     7491     8815    207010
+b TCP steady 50k/s, execution                   281930      596      939     1196     1427     24706
+b TCP steady 50k/s, round trip                  200000     7428     7756     8437    11587     39685
+b UDP steady 50k/s, execution                   281930      608      948     1188     1436     37370
+b UDP steady 50k/s, round trip                  200000     6215     6533     8314     9586    253436
+b TCP steady 100k/s, execution                  281930      584      880     1308     6303     19247
+b TCP steady 100k/s, round trip                 200000     7267     7724    15467    19233     60499
+b UDP steady 100k/s, execution                  281930      592      884     1100     1316     18066
+b UDP steady 100k/s, round trip                 200000     5932     6219     6594     7569     43852
+b TCP 50 every 1ms, execution                   281930      656      960     1220     1520     17819
+b TCP 50 every 1ms, round trip                  200000    89984   155590   172799   178898    226967
+b UDP 50 every 1ms, execution                   281930      724     1048     1524     6496     17683
+b UDP 50 every 1ms, round trip                  200000    60385   103928   113712   162499    212470
+b TCP 50 in one send, every 1ms, execution      281930     3571     4184     4784     8115     12847
+b TCP 50 in one send, every 1ms, round trip     200000    12731    13738    14773    18414     24666
+b TCP 500 in one send, every 5ms, execution     281930     4816     5564     8299    12915     13699
+b TCP 500 in one send, every 5ms, round trip    200000    46359    66457    85629   111168    124991
+b TCP 10 clients, 50 each, every 5ms, execution    282228     9144    37562    51889    61716     74231
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    61060    97391   111538   123907    142342
+a TCP one at a time, execution                  281930      488      864     1036     1272     25978
+a TCP one at a time, round trip                 200000     7107     7392     8147     9459     60236
+a UDP one at a time, execution                  281930      496      860     1052     1299     24322
+a UDP one at a time, round trip                 200000     5620     5892     6387     8167     40873
+a TCP steady 50k/s, execution                   281930      492      884     1095     1272     17074
+a TCP steady 50k/s, round trip                  200000     7471     7773     8174     8915     45430
+a UDP steady 50k/s, execution                   281930      584      956     2212     5328     54772
+a UDP steady 50k/s, round trip                  200000     6035     6405     8179    10893     60493
+a TCP steady 100k/s, execution                  281930      488      856     1032     1232      2268
+a TCP steady 100k/s, round trip                 200000     7215     7509     8767     9544     35102
+a UDP steady 100k/s, execution                  281930      508      868     1060     1228     19615
+a UDP steady 100k/s, round trip                 200000     5772     6066     6713     7554     37746
+a TCP 50 every 1ms, execution                   281930      615      940     1252     2600     18975
+a TCP 50 every 1ms, round trip                  200000    89851   159026   176409   182745    219887
+a UDP 50 every 1ms, execution                   281930      728     1032     1332     1760     11907
+a UDP 50 every 1ms, round trip                  200000    59034   100848   109766   112264    129311
+a TCP 50 in one send, every 1ms, execution      281930     3548     4128     4767     6740      8043
+a TCP 50 in one send, every 1ms, round trip     200000    12991    13978    14950    15867     23354
+a TCP 500 in one send, every 5ms, execution     281930     4816     5400     6112     7443      8983
+a TCP 500 in one send, every 5ms, round trip    200000    46179    67832    72136   104927    121022
+a TCP 10 clients, 50 each, every 5ms, execution    282228    28410    44033    49965    52700     56156
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    75967   100444   112445   119319    139670
+b TCP one at a time, execution                  281930      564      856     1080     1616     12771
+b TCP one at a time, round trip                 200000     7016     7279     8040     9480     64732
+b UDP one at a time, execution                  281930      556      836     1068     1288      4428
+b UDP one at a time, round trip                 200000     5703     5972     6440     8064     41222
+b TCP steady 50k/s, execution                   281930      584      940     1200     1468     47212
+b TCP steady 50k/s, round trip                  200000     7400     7735     9493    10840    249579
+b UDP steady 50k/s, execution                   281930      580      947     1192     1388     14971
+b UDP steady 50k/s, round trip                  200000     6096     6423     7555     8205     48845
+b TCP steady 100k/s, execution                  281930      564      856     1084     1244     17939
+b TCP steady 100k/s, round trip                 200000     7305     7613     9249    10272     45829
+b UDP steady 100k/s, execution                  281930      564      868     1096     1280     27383
+b UDP steady 100k/s, round trip                 200000     6012     6293     6710     8349     48872
+b TCP 50 every 1ms, execution                   281930      668      980     1276     2480     14975
+b TCP 50 every 1ms, round trip                  200000    94635   162044   179945   186475    278732
+b UDP 50 every 1ms, execution                   281930      792     1108     1400     1736     16283
+b UDP 50 every 1ms, round trip                  200000    58567   100183   109055   112331    152678
+b TCP 50 in one send, every 1ms, execution      281930     3632     4236     4928     8675     10851
+b TCP 50 in one send, every 1ms, round trip     200000    12680    13663    14665    20287     23443
+b TCP 500 in one send, every 5ms, execution     281930     4856     5443     6056     6600      8540
+b TCP 500 in one send, every 5ms, round trip    200000    46966    66957    70907    98841    115056
+b TCP 10 clients, 50 each, every 5ms, execution    282228     9040    38310    52068    62128     75819
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    60750    96215   111008   123771    146962
+
+### server 6: Linux 7.0.0-1020-azure, L2 cache: 12 MiB (4 instances)
+a TCP one at a time, execution                  281930      628      911     1136     1936    552662
+a TCP one at a time, round trip                 200000     7272     7612     8784    11412    625305
+a UDP one at a time, execution                  281930      635      898     1098     1364     52456
+a UDP one at a time, round trip                 200000     6248     6551     7028    10168    171499
+a TCP steady 50k/s, execution                   281930      656      940     1284     3704     51648
+a TCP steady 50k/s, round trip                  200000     7639     8084    11694    15183    185502
+a UDP steady 50k/s, execution                   281930      676      924     1176     1360    150032
+a UDP steady 50k/s, round trip                  200000     6667     7004     7370     8708    156672
+a TCP steady 100k/s, execution                  281930      628      904     1180     2595    124456
+a TCP steady 100k/s, round trip                 200000     7468     7810     9277    13942    137384
+a UDP steady 100k/s, execution                  281930      640      912     1196     2664    684678
+a UDP steady 100k/s, round trip                 200000     6481     6813     8150    16239    713397
+a TCP 50 every 1ms, execution                   281930      636      932     1200     1412     12244
+a TCP 50 every 1ms, round trip                  200000    94290   164722   182447   188774    268390
+a UDP 50 every 1ms, execution                   281930      676      960     1224     1464     12104
+a UDP 50 every 1ms, round trip                  200000    71806   124749   136329   139751    180391
+a TCP 50 in one send, every 1ms, execution      281930     3268     3775     4372     5968     11348
+a TCP 50 in one send, every 1ms, round trip     200000    12962    13948    14990    17512     26364
+a TCP 500 in one send, every 5ms, execution     281930     4480     4992     5704     8748     10559
+a TCP 500 in one send, every 5ms, round trip    200000    44431    64145    68671   102212    125300
+a TCP 10 clients, 50 each, every 5ms, execution    282228    27583    43795    60695    85450     92515
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    76167   103138   141037   183568    192595
+b TCP one at a time, execution                  281930      652      884     1092     1319     55206
+b TCP one at a time, round trip                 200000     7273     7565     8417    10588     64922
+b UDP one at a time, execution                  281930      643      864     1064     1392     50425
+b UDP one at a time, round trip                 200000     6076     6368     6952     8599     55864
+b TCP steady 50k/s, execution                   281930      652      892     1104     1308     82592
+b TCP steady 50k/s, round trip                  200000     7573     7935     9801    12616    366505
+b UDP steady 50k/s, execution                   281930      648      880     1088     1300     39478
+b UDP steady 50k/s, round trip                  200000     6497     6823     8640    20860   1015550
+b TCP steady 100k/s, execution                  281930      668      892     1108     1352     36602
+b TCP steady 100k/s, round trip                 200000     7537     7881     9768    15284     48196
+b UDP steady 100k/s, execution                  281930      652      867     1064     1212     26171
+b UDP steady 100k/s, round trip                 200000     6464     6760     8373     9446     69140
+b TCP 50 every 1ms, execution                   281930      648      924     1184     1440      7900
+b TCP 50 every 1ms, round trip                  200000    92682   161532   178847   184469    268456
+b UDP 50 every 1ms, execution                   281930      656      960     1224     1500      2344
+b UDP 50 every 1ms, round trip                  200000    69990   120469   131744   135407    169605
+b TCP 50 in one send, every 1ms, execution      281930     3452     3936     4532     6988     12891
+b TCP 50 in one send, every 1ms, round trip     200000    13275    14257    15187    16783     28554
+b TCP 500 in one send, every 5ms, execution     281930     4768     5295     5876     6436      7248
+b TCP 500 in one send, every 5ms, round trip    200000    45358    65507    69809    76956     91947
+b TCP 10 clients, 50 each, every 5ms, execution    282228     7911    36146    50273    60372     72728
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    61487    98561   113857   130608    151451
+a TCP one at a time, execution                  281930      608      927     1144     1508     41522
+a TCP one at a time, round trip                 200000     7147     7467     8423    10527     65148
+a UDP one at a time, execution                  281930      616      920     1124     1460    105290
+a UDP one at a time, round trip                 200000     6016     6356     6844     8496    110526
+a TCP steady 50k/s, execution                   281930      700      992     1236     1472     15659
+a TCP steady 50k/s, round trip                  200000     7585     7956     9663    10622     64914
+a UDP steady 50k/s, execution                   281930      688      968     1196     1400     29534
+a UDP steady 50k/s, round trip                  200000     6577     6929     7559     9209     59257
+a TCP steady 100k/s, execution                  281930      592      915     1124     1280     13251
+a TCP steady 100k/s, round trip                 200000     7205     7544     8055    11062     59682
+a UDP steady 100k/s, execution                  281930      624      916     1104     1268     18707
+a UDP steady 100k/s, round trip                 200000     6235     6577     8097     9176     54083
+a TCP 50 every 1ms, execution                   281930      684      980     1236     1647     19326
+a TCP 50 every 1ms, round trip                  200000    92525   161079   178268   188803    305844
+a UDP 50 every 1ms, execution                   281930      708     1032     1368     4428     38885
+a UDP 50 every 1ms, round trip                  200000    70213   121265   132790   138993    217536
+a TCP 50 in one send, every 1ms, execution      281930     3528     4083     4800    10092     12719
+a TCP 50 in one send, every 1ms, round trip     200000    13450    14493    15859    27047     36316
+a TCP 500 in one send, every 5ms, execution     281930     4708     5339     6079     6711     10419
+a TCP 500 in one send, every 5ms, round trip    200000    45430    65679    70100    76272     93859
+a TCP 10 clients, 50 each, every 5ms, execution    282228    27439    42694    49025    59500     63624
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    75588   100621   113224   148008    160350
+b TCP one at a time, execution                  281930      588      844     1060     1380      4104
+b TCP one at a time, round trip                 200000     7167     7495     8327     9807     66748
+b UDP one at a time, execution                  281930      580      820     1024     1360     34013
+b UDP one at a time, round trip                 200000     6047     6323     6828     8423    598330
+b TCP steady 50k/s, execution                   281930      612      896     1212     2703     28510
+b TCP steady 50k/s, round trip                  200000     7562     7944     9593    12243     61255
+b UDP steady 50k/s, execution                   281930      600      875     1100     1388     16903
+b UDP steady 50k/s, round trip                  200000     6565     6908     8710    10477     53191
+b TCP steady 100k/s, execution                  281930      596      852     1068     1228     12224
+b TCP steady 100k/s, round trip                 200000     7394     7742     9083    11251     64430
+b UDP steady 100k/s, execution                  281930      588      828     1036     1212     22678
+b UDP steady 100k/s, round trip                 200000     6352     6693     7211     9251     60135
+b TCP 50 every 1ms, execution                   281930      624      916     1176     1424     10955
+b TCP 50 every 1ms, round trip                  200000    94221   164452   182068   188131    280336
+b UDP 50 every 1ms, execution                   281930      620      908     1168     1456     12647
+b UDP 50 every 1ms, round trip                  200000    73131   126937   138583   142101    190421
+b TCP 50 in one send, every 1ms, execution      281930     3388     4016     4687     6008     11715
+b TCP 50 in one send, every 1ms, round trip     200000    13197    14207    15263    23748     31540
+b TCP 500 in one send, every 5ms, execution     281930     4500     5008     5548     6351      9703
+b TCP 500 in one send, every 5ms, round trip    200000    44525    64052    68385    82470     94585
+b TCP 10 clients, 50 each, every 5ms, execution    282228     7831    35458    49953    59509     74707
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    60746    98298   113094   130860    154011
+a TCP one at a time, execution                  281930      600      876     1096     1376     44441
+a TCP one at a time, round trip                 200000     7219     7556     8655    10267     72175
+a UDP one at a time, execution                  281930      608      884     1092     1392     12147
+a UDP one at a time, round trip                 200000     6163     6460     7016     8664     46513
+a TCP steady 50k/s, execution                   281930      612      900     1120     1296     21231
+a TCP steady 50k/s, round trip                  200000     7636     7985     8433    11252     64603
+a UDP steady 50k/s, execution                   281930      676      952     1208     1404     17103
+a UDP steady 50k/s, round trip                  200000     6666     6993     7413     8911     60805
+a TCP steady 100k/s, execution                  281930      596      884     1104     1300     15339
+a TCP steady 100k/s, round trip                 200000     7436     7788     9518    14989     50338
+a UDP steady 100k/s, execution                  281930      604      876     1075     1264      9508
+a UDP steady 100k/s, round trip                 200000     6384     6735     7855     8852     66448
+a TCP 50 every 1ms, execution                   281930      692      988     1256     1532      8583
+a TCP 50 every 1ms, round trip                  200000    93551   162893   180644   189766    281377
+a UDP 50 every 1ms, execution                   281930      688      967     1232     1472     21014
+a UDP 50 every 1ms, round trip                  200000    72080   124295   136628   142186    199552
+a TCP 50 in one send, every 1ms, execution      281930     3396     4252    11319    18071     21106
+a TCP 50 in one send, every 1ms, round trip     200000    13113    14503    26345    32266    523856
+a TCP 500 in one send, every 5ms, execution     281930     4499     4996     5447     6631      9008
+a TCP 500 in one send, every 5ms, round trip    200000    44376    63737    67788    82515    105699
+a TCP 10 clients, 50 each, every 5ms, execution    282228    26502    41769    48181    58060     66936
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    74561    99286   113465   165137    184848
+b TCP one at a time, execution                  281930      592      864     1084     1328     14283
+b TCP one at a time, round trip                 200000     7291     7604     8836    10272     69783
+b UDP one at a time, execution                  281930      588      868     1068     1528     15611
+b UDP one at a time, round trip                 200000     6100     6379     6996     8659     54292
+b TCP steady 50k/s, execution                   281930      600      908     1156     1364     11719
+b TCP steady 50k/s, round trip                  200000     7609     7951     8470    10729     71667
+b UDP steady 50k/s, execution                   281930      580      888     1104     1316     11591
+b UDP steady 50k/s, round trip                  200000     6413     6723     8525     9814     85984
+b TCP steady 100k/s, execution                  281930      580      860     1064     1248     18851
+b TCP steady 100k/s, round trip                 200000     7421     7769     8361    11667     58572
+b UDP steady 100k/s, execution                  281930      567      828     1032     1220     18771
+b UDP steady 100k/s, round trip                 200000     6247     6544     7816    13647     65976
+b TCP 50 every 1ms, execution                   281930      620      908     1172     1360      5643
+b TCP 50 every 1ms, round trip                  200000    92637   160971   178202   183543    271597
+b UDP 50 every 1ms, execution                   281930      644      912     1256     2592     21735
+b UDP 50 every 1ms, round trip                  200000    70135   123328   135211   140517    235656
+b TCP 50 in one send, every 1ms, execution      281930     3372     3884     4444     6312      9564
+b TCP 50 in one send, every 1ms, round trip     200000    12963    13929    14931    21808     41307
+b TCP 500 in one send, every 5ms, execution     281930     4752     5367     6260     8551      9775
+b TCP 500 in one send, every 5ms, round trip    200000    45598    65981    70865    82451     95178
+b TCP 10 clients, 50 each, every 5ms, execution    282228     7996    36077    50564    61516     76511
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    61950    98669   114563   165342    179960
+a TCP one at a time, execution                  281930      632      880     1096     1384     11503
+a TCP one at a time, round trip                 200000     7343     7680     8963    10483     66828
+a UDP one at a time, execution                  281930      644      872     1088     1548     21963
+a UDP one at a time, round trip                 200000     6160     6483     7240     8803     83859
+a TCP steady 50k/s, execution                   281930      652      948     1184     1420     21327
+a TCP steady 50k/s, round trip                  200000     7705     8042     8511    10834     46447
+a UDP steady 50k/s, execution                   281930      656      948     1204     5124     25394
+a UDP steady 50k/s, round trip                  200000     6581     6937     8189    11095     42839
+a TCP steady 100k/s, execution                  281930      640      884     1088     1276     30234
+a TCP steady 100k/s, round trip                 200000     7378     7710     9371    14584     47720
+a UDP steady 100k/s, execution                  281930      636      876     1072     1272      9476
+a UDP steady 100k/s, round trip                 200000     6246     6574     7822     8987     46413
+a TCP 50 every 1ms, execution                   281930      648      940     1180     1524     15179
+a TCP 50 every 1ms, round trip                  200000    92930   161653   178839   185191    954654
+a UDP 50 every 1ms, execution                   281930      708     1024     1355     3912     20951
+a UDP 50 every 1ms, round trip                  200000    70260   121530   133430   149220    208203
+a TCP 50 in one send, every 1ms, execution      281930     3404     4007     4596    11503     16127
+a TCP 50 in one send, every 1ms, round trip     200000    13155    14172    15166    22980     32240
+a TCP 500 in one send, every 5ms, execution     281930     4459     4988     5655     6348      6588
+a TCP 500 in one send, every 5ms, round trip    200000    44265    63868    67949    73836     91355
+a TCP 10 clients, 50 each, every 5ms, execution    282228    26631    41685    48185    51449     63292
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    74328    99181   111920   141069    151730
+b TCP one at a time, execution                  281930      620      876     1076     1524     12171
+b TCP one at a time, round trip                 200000     7035     7352     8291    10443     49181
+b UDP one at a time, execution                  281930      616      864     1076     1584     16323
+b UDP one at a time, round trip                 200000     5903     6219     6847     8439     61860
+b TCP steady 50k/s, execution                   281930      648      996     1240     1492     56361
+b TCP steady 50k/s, round trip                  200000     7556     7906     8439    11607     64651
+b UDP steady 50k/s, execution                   281930      636      972     1212     1396     16199
+b UDP steady 50k/s, round trip                  200000     6385     6733     7154     8197     43144
+b TCP steady 100k/s, execution                  281930      616      876     1088     1316     38702
+b TCP steady 100k/s, round trip                 200000     7295     7655     8520    14352     47796
+b UDP steady 100k/s, execution                  281930      628      904     1288     7092     21426
+b UDP steady 100k/s, round trip                 200000     6283     6687     7952    13700     44706
+b TCP 50 every 1ms, execution                   281930      736     1036     1376     5059     21727
+b TCP 50 every 1ms, round trip                  200000    92988   161762   179955   212184    253159
+b UDP 50 every 1ms, execution                   281930      732     1016     1324     1952     20995
+b UDP 50 every 1ms, round trip                  200000    69495   119608   131158   135976    169887
+b TCP 50 in one send, every 1ms, execution      281930     3776     4564     8440    16535     16939
+b TCP 50 in one send, every 1ms, round trip     200000    13397    14701    21550    27284     33264
+b TCP 500 in one send, every 5ms, execution     281930     4804     5547     6424     9124     15003
+b TCP 500 in one send, every 5ms, round trip    200000    46062    66614    71507    95500    127590
+b TCP 10 clients, 50 each, every 5ms, execution    282228     7960    36586    51549    64608     82451
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    61495    98548   113747   118575    139476
+a TCP one at a time, execution                  281930      596      888     1132     1580     20315
+a TCP one at a time, round trip                 200000     7275     7591     8992    12011     72336
+a UDP one at a time, execution                  281930      588      872     1068     1348     13519
+a UDP one at a time, round trip                 200000     6196     6516     7044     8519     38526
+a TCP steady 50k/s, execution                   281930      632      932     1196     1424     80471
+a TCP steady 50k/s, round trip                  200000     7701     8090     9638    11212     88847
+a UDP steady 50k/s, execution                   281930      680      956     1216     1476    209055
+a UDP steady 50k/s, round trip                  200000     6592     6939     7357    20305   1251327
+a TCP steady 100k/s, execution                  281930      608      892     1124     1360     20187
+a TCP steady 100k/s, round trip                 200000     7477     7843     9554   138999   1025658
+a UDP steady 100k/s, execution                  281930      612      888     1104     1296     15527
+a UDP steady 100k/s, round trip                 200000     6452     6808     8183     9085     48576
+a TCP 50 every 1ms, execution                   281930      700     1004     1280     1572     12339
+a TCP 50 every 1ms, round trip                  200000    93859   163212   180746   188129    278945
+a UDP 50 every 1ms, execution                   281930      708     1012     1288     1523     10211
+a UDP 50 every 1ms, round trip                  200000    69708   120418   131827   136627    165585
+a TCP 50 in one send, every 1ms, execution      281930     3411     4020     4752     7679     12543
+a TCP 50 in one send, every 1ms, round trip     200000    13249    14315    15591    19333     32022
+a TCP 500 in one send, every 5ms, execution     281930     4448     4951     5543     6431      6768
+a TCP 500 in one send, every 5ms, round trip    200000    44116    63640    67477    71632     88294
+a TCP 10 clients, 50 each, every 5ms, execution    282228    26474    41674    47697    50644     56120
+a TCP 10 clients, 50 each, every 5ms, round trip    200000    74508    99298   111667   121656    144255
+b TCP one at a time, execution                  281930      596      860     1088     1884   3010817
+b TCP one at a time, round trip                 200000     7211     7528     8555    10119   3018116
+b UDP one at a time, execution                  281930      588      836     1040     1324     19247
+b UDP one at a time, round trip                 200000     6239     6547     7107     8559     39406
+b TCP steady 50k/s, execution                   281930      608      904     1128     1324     36069
+b TCP steady 50k/s, round trip                  200000     7636     7995     9950    11318     47718
+b UDP steady 50k/s, execution                   281930      604      900     1120     1343     19403
+b UDP steady 50k/s, round trip                  200000     6644     6987     8543     9229     32154
+b TCP steady 100k/s, execution                  281930      596      856     1071     1260     14511
+b TCP steady 100k/s, round trip                 200000     7388     7728     9427    10557     57048
+b UDP steady 100k/s, execution                  281930      596      840     1052     1204     16191
+b UDP steady 100k/s, round trip                 200000     6477     6812     8115     9009     43926
+b TCP 50 every 1ms, execution                   281930      600      952     2452     8039     12235
+b TCP 50 every 1ms, round trip                  200000    94597   167709   204112   247603    299568
+b UDP 50 every 1ms, execution                   281930      600      916     1160     1471      9363
+b UDP 50 every 1ms, round trip                  200000    71636   123424   135158   139264    173322
+b TCP 50 in one send, every 1ms, execution      281930     3400     3964     4596     8044     11711
+b TCP 50 in one send, every 1ms, round trip     200000    13010    14018    15138    21064     28924
+b TCP 500 in one send, every 5ms, execution     281930     4535     5131     5848     7336     12531
+b TCP 500 in one send, every 5ms, round trip    200000    44728    64435    68561    76108     86075
+b TCP 10 clients, 50 each, every 5ms, execution    282228     7839    36762    50829    61740     75459
+b TCP 10 clients, 50 each, every 5ms, round trip    200000    62070    99371   115138   130952    146655
+

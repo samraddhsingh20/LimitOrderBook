@@ -1,0 +1,1360 @@
+### server 1: Linux 7.0.0-1020-azure, L2 cache: 4 MiB (4 instances)
+base TCP 10 clients, 50 each, every 5ms, execution    249030     7904    12815    18319    23479     24463
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32774    55476    71019    78355     94786
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    80738   123455   143270  2891484   2912059
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4224     5328     7623    11327     17295
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34613    65052    85547    97361    106489
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    87082   140034   162184   196892    232442
+L1 TCP 10 clients, 50 each, every 5ms, execution    249029     5232     8783    11624    14871    103938
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33199    31910    54836    70923    82219    125985
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    84348   128852   149774   211027    232402
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7327    11727    15256    20327     24247
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32982    55956    71812    81667     89059
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    81238   121979   143039   185901    220499
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     7111    11863    16319    19910     34750
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32654    55117    70988    82339     99946
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    80438   122058   142637   184140    211355
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8608    12959    17582    22543     26382
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32318    54684    69724    79115     88811
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79622   120857   142935   185508    215123
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6696     9375    12815    19727     48317
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31126    54229    71227    94570    124488
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    84550   127123   150383   197124    229130
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8600    12215    15711    23886     34214
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32646    55157    70076    78868     89683
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80191   121850   145588   182549    209299
+base TCP 10 clients, 50 each, every 5ms, execution    249030     7440    12103    17007    33054     48957
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    33638    57813    74796    97410    117689
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    81563   123469   147802   180931    200452
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4200     5103     6103     7663     10400
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32886    62156    82563    94195    105770
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    88495   137856   159905   197292    245490
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5248     9480    14080    22871     27455
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33150    57956    76148    87683     99323
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    86114   128938   151109   180501    243562
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7375    11639    14887    17743     19911
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32694    55165    69724    78939     87498
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    79615   121390   140216   181558    211148
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     7495    11656    15759    18959     24487
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32462    55084    69828    80371     88931
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    80215   121780   142988   190476    209820
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8704    13719    20630    31382     40013
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33334    57405    75116    83867    103938
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    83689   126211   149435   184469    214043
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6839     9464    12608    17079     79595
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31006    53829    70428    85091    129216
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    81493   124392   145447   200441    225402
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8047    12152    16463    23151     71756
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33182    56700    74387    94610    124640
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79327   126418   148693   194556    225034
+base TCP 10 clients, 50 each, every 5ms, execution    249030     7943    12319    16919    21278     25206
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    33238    55652    70396    79699     86922
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    81844   122814   142533   203571    235081
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4328     5471     7327    11919     24758
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34702    64556    85267    99441    111417
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    88475   141803   163963   212593    226585
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5383     8912    11455    16895     17662
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32566    56788    72171    81859     91522
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    81668   123385   143884   184452    213618
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7544    11768    14871    19495     39973
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32358    54853    69588    82299     99170
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    79697   121950   142476   218571    247113
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     7535    11959    16143    19767     22511
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32646    55068    69683    81443     92746
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    79415   120355   140296   176845    202924
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8471    12575    18711    25270     28526
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32550    55004    71116    80955     98051
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80006   121609   144569   184917    214155
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6672     9176    12295    16527     19655
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30791    53253    69516    82683     91138
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    81135   123781   144782   180709    220650
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7808    11343    13903    17303     19823
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31286    52477    67324    77075     85507
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78885   121271   142772   178870    209804
+base TCP 10 clients, 50 each, every 5ms, execution    249030     7808    12175    16279    21278     23623
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32606    54933    70012    78947     85947
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    78968   119980   140465   171334    203228
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4215     5184     6320     7336     11583
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32630    61812    81875    93730    100994
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    87406   136588   158653   195124    230106
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5312     8807    11479    17047     19775
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32134    55621    71507    80531     94370
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    80773   123606   143163   184325    213475
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7759    11727    14783    18423     21231
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32446    54764    69931    79755     87314
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    79052   120002   140199   176029    212267
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8047    12640    17087    19863     21047
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33182    55732    70340    79707     88523
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    79347   119829   140700   183389    212139
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8439    12127    16767    19655     23190
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31790    53301    68740    78403     85475
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80082   122356   143681   180333    213267
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6639     9103    11943    13519     16839
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30287    52397    67780    78059     90003
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79510   122305   143761   181213    211571
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8287    11928    15127    18391     19855
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31630    53269    68188    77211     85339
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78932   121587   142703   182085    210532
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8247    12807    17391    24582     29790
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    33646    56796    71707    80259     87627
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    82243   122390   144965   185229    214299
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4231     5176     6639    12504     16199
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32974    61964    81507    93610    103785
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    89800   139042   161028   195620    231690
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5816     9368    12255    15335     20454
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33142    57725    74331    84411     95426
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    83285   127090   149394   198804    236481
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7848    11759    14695    18183     21655
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32654    54660    69236    77499     87659
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    79704   120485   144153   180405    208388
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     7848    11976    15847    19607     20327
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32375    54381    69244    77604     88779
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    78738   119880   139177   175214    202964
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8112    12880    18935    25167     46365
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33222    57892    75235    85602    102882
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79188   126578   148497   181269    222299
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6847     9623    12447    16279     19799
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31046    54013    69628    79643     95722
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    82402   125304   147495   176341    211795
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8143    11767    15119    17703     19519
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32014    53773    69091    78107     90842
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80672   123061   144300   176237    209755
+base TCP 10 clients, 50 each, every 5ms, execution    249030     7087    11783    15855    19134     24823
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32190    54652    69644    78964     88859
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    79649   122229   142096   187261    215147
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4600     6008     8096    12840     34759
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    35407    67805    89996   102978    111914
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    93051   144339   167246   204763    249608
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5496     9087    12199    18351     20655
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32550    57236    73915    83619    106137
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    82105   126007   147133   180097    210451
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7416    11567    14535    20486     24807
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32790    55236    70220    78627     89714
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    82321   123079   142751   192108    220242
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8056    12471    16895    21023     21503
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33078    55756    70692    79331     88442
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    79430   120184   141810   178269    206539
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8263    12047    16039    21367     26727
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31526    53565    68940    78091     85627
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79249   121659   143078   182621    208483
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6759     9351    12327    16039     17631
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30734    53325    69203    79203     90586
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    81044   124644   145282   188405    219451
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7568    11119    14279    17375     19407
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31494    53573    69012    79195     87771
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79470   121221   142620   190005    223827
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8112    12823    18088    61645     77468
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32862    55045    70796    89356    114386
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    80259   122728   142689   191789    221380
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4464     5336     6360     7144      8511
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33814    64188    84676    95786    108810
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    89501   137927   160169   191414    226572
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5464     8991    11863    14463     24710
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32327    56004    72084    82899     94266
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    82439   126355   146898   194732    224338
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7479    11607    14535    17967     21175
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32455    55133    69420    77932     86699
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    78639   120207   140493   182966    210901
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     7447    12039    16847    21334     24574
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32894    55461    71108    80172     88235
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    80008   121049   141690   186030    211252
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8704    12615    17375    21535     23999
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32222    54293    70116    79667     87659
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    81166   122755   144532   189148    219195
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6952     9711    12247    17255     24175
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31326    54340    70731    80082     91922
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    81962   126352   147723   186301    218667
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7880    11528    14767    18527     21310
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31894    54325    69187    78482     85811
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80718   123254   145025   190883    218945
+
+### server 2: Linux 7.0.0-1020-azure, L2 cache: 4 MiB (4 instances)
+base TCP 10 clients, 50 each, every 5ms, execution    249030     7415    11968    16319    20799     29502
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32038    54333    69764    78563     88955
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    80942   123819   143302   178789    206971
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4256     5280     6423     7375     44150
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33174    62756    82875    95019    104554
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    90130   139649   162354   195844    229626
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5232     8856    11471    14031     19159
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32286    55981    71780    83643    136599
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    82757   125775   146523   199844    215307
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7600    11832    14935    20687     24174
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32615    54989    70212    80700     88987
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    80618   123789   143362   186069    214948
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     7928    12671    17991    22702     26199
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33054    55805    70947    81227    143256
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    80654   122111   143019   282942    302228
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7479    11135    15471    19711     35541
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31151    53069    68868    78524     90539
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    83792   126496   146616   212587    246321
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249033     6983     9992    14000    24879    238946
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33197    32422    56564    75076   111498    276560
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    84854   128283   151074   201940    384916
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8096    11608    14975    19423     21719
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31679    53317    69340    78139     87459
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    81293   123390   145037   187405    216243
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8215    13231    21799    28230     36158
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    33478    56021    73180    89291    111954
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    81205   124295   144174   182213    210195
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4160     4960     6176     9231     15495
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32846    61621    82171    94690    120505
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    88866   139531   160999   235874    270224
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5047     8711    11575    18383     26359
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31854    54796    70068    81987     95747
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    82305   125449   146408   533004    554490
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     6455    11159    14383    18807     22014
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31886    54125    69268    78164     88595
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    80886   122671   142896   182645    207468
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     7440    11663    15199    19343     24463
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32110    54140    68676    77267     88778
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    79415   121800   141200   183669    211715
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8312    11816    15063    17375     19487
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31870    53677    68716    78083     88523
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    81090   123212   144901   182733    211835
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6656     9064    11751    15663     18911
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30302    52493    68356    78795     92554
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    81139   124663   144846   185509    217091
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8248    11639    14399    16311     20567
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31646    53493    68244    77531     86379
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80220   121938   143054   178261    217987
+base TCP 10 clients, 50 each, every 5ms, execution    249030     7503    12111    17127    21495     23646
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32254    54693    70244    79484     88570
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    80224   121869   141440   177597    211107
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4200     5032     5872     6688      9255
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32710    61644    80899    94578    100026
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    88450   138454   160609   190141    226051
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5055     8671    11143    15520     16999
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31966    55236    71139    80275    100658
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    81954   124319   145982   185629    213532
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     6808    11384    14543    17831     27334
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32238    54228    70875    80243     87314
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    80568   123728   143854   176534    208740
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8016    12911    17871    21767     23559
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33278    55949    70859    77963     91306
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    82063   122521   143540   177262    206092
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8479    12520    17271    20918     22847
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32206    54117    69388    78468     87627
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80906   122992   145362   174574    208108
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6919     9527    12607    15064     18319
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31110    54022    69355    79404     91947
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    82463   126287   148255   185221    215139
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8504    12871    17927    24855     37694
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33478    58349    76460    90091    118890
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    85652   129036   152091   186703    217293
+base TCP 10 clients, 50 each, every 5ms, execution    249030     7528    12232    17047    21990     29182
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32822    55342    71252    80500    108810
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    81073   123449   143422   186351    215605
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4127     4936     5719     6943     11551
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32566    61124    80459    93498    108489
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    88931   138400   159440   220267    235426
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5032     8679    11615    14552     16655
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31726    54837    69740    80715     94074
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    81458   124398   145097   179053    209603
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7624    11784    14935    19583     21694
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32662    54709    69940    79291     88731
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    80243   123342   143623   184661    212755
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8256    13487    18455    22870     26039
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33742    56341    71564    81675     92163
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    81307   123517   143500   196932    231346
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8439    12615    17679    21927     26159
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32502    54820    70428    77811     88571
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    81108   122629   144674   182213    212955
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     7088     9887    13063    16527     19783
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32590    55645    72315    85779    105361
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    82763   126657   153179   192477    221795
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8640    12144    15511    20815     58004
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32470    54428    70324    86155    114337
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    81503   124539   146031   189116    213747
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8496    13991    19415    24927     26702
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    33878    56581    72588    83011     87459
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    85028   128109   148921   190804    222938
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4456     5439     6488     9591     12911
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33598    63612    83875    97378    110393
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    90061   140008   161285   212723    254600
+L1 TCP 10 clients, 50 each, every 5ms, execution    249014     5255     8799    11239    13015     24047
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33210    31846    54932    70148    80547     94466
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    83919   127620   147494   186317    225746
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7359    11952    16055    20238     24431
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33909    56652    73819    83427     93602
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    80485   126793   147776   185844    215795
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     7423    12112    16695    21822     28734
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32846    55381    71988    79915     90363
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    80909   124091   150029   181733    208203
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8495    12408    16407    19166     19951
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32590    54741    70780    80123     90075
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80505   122219   145401   181933    208307
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6807     9479    12200    15751     19191
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31223    54173    69875    79275     91979
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    82330   124886   146673   191828    221698
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8560    12047    15023    19286     20823
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31886    54084    69363    79625     89065
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80146   123222   144623   178746    208536
+base TCP 10 clients, 50 each, every 5ms, execution    249030     7624    11944    16479    20759     23390
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32198    53972    68660    78115     86763
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    79847   122234   142586   184386    210504
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4487     5432     6512     8512     10735
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33702    63588    84219    97562    115233
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    90680   141477   163179   195620    230634
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5239     8855    11479    15702     17815
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32134    55579    71034    81099     93912
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    82492   126460   146126   178573    206851
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8191    12063    15399    21814     24398
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33253    55748    71243    80675     87450
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    84584   126228   147615   194360    223045
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     7064    11616    15375    18767     21807
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32358    54612    70524    79779     87315
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    80857   123104   143647   177173    203563
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8239    12111    16103    18895     21846
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31830    53925    69556    76803     89459
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80901   123050   144186   185437    215307
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6848     9400    12359    20070     21015
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31262    54045    69876    81922     95786
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    82507   126854   150027   187044    216690
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8456    11959    15199    20775     23023
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32366    54597    69748    78627     90923
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80950   123382   145397   175438    206316
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8087    12791    17823    22878     28526
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32958    55172    71116    81387     89555
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    81178   123063   143428   182796    211826
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4424     5280     6200     7064      9855
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33342    63468    83939    95378    103218
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    90506   139557   161665   196316    234322
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     4855     8504    11208    16983     52148
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31503    54548    70852    85402    105090
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    80910   123806   144621   174158    202196
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7247    11591    15207    22094     24374
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32686    55293    70548    81403    100826
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    81027   123595   144529   187852    210435
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     7439    11951    16015    20582     22958
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33030    55620    70468    79899     89346
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    81806   122730   143099   182005    210787
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8695    12703    17487    24542     25959
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32902    55412    71331    80851     87635
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    82026   125235   146594   186548    214202
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6792     9479    12335    16087     17983
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30902    53589    69300    78747     90682
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    82028   125826   146294   183908    213698
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8591    12263    15631    21807     23598
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32110    54061    70140    79779     88194
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80802   123853   145693   190787    219074
+
+### server 3: Linux 6.8.0-1077-azure, L2 cache: 4 MiB (4 instances)
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5920    11113    17857   109091    565736
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32905    59409    80075   309184    657163
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    79397   125737   149452   683031    707408
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     3969     4832     7008    12193     72018
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31817    59025    78051    91738     99514
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    80964   130643   150773   191573    224788
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5633     8984    11216    16288     97267
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30897    53929    69018    80786    106883
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    80634   122001   144629   194321    217028
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     5528    10240    14137    17785     21993
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32209    56930    73378    83274    100291
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    78419   123078   142668   183173    209982
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     5616    10232    12928    22369     49841
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30545    52697    67882    78170     95698
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    76795   117191   136649   164133    189349
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7313    11009    14944    20672    155853
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31313    54842    70258    80075     93643
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79166   120355   141813   262754    305523
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6472     9200    11625    13832     17577
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30001    52514    68042    78379     90762
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77521   119628   139041   170381    201406
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7008    10376    13376    15328     17577
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30409    52649    67810    77018     92474
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78099   118545   138897   180373    204573
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5440     9872    13056    16024     19209
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    31017    53786    68602    79674     99738
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    77008   116391   136253   169460    196325
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4056     4816     5520     6856      8008
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30905    58777    77395    89028     98243
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    82093   127692   149014   175165    208054
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5176     8745    11024    12848     14272
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30889    54210    68891    78820     93876
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    77686   118347   139139  1056358   1107744
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     6128    11056    14496    47801     61130
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32481    56201    73890    94234    106939
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    76496   121180   139833   181335    203182
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     5561     9745    12568    14353     16272
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30993    53690    68850    77850     93707
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    78219   119251   138533   168773    199197
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     6681     9704    12425    15121     16409
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30417    53218    68450    78667     92114
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77743   118769   138740   171845    198414
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6384     8912    11105    13504     15176
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29297    51297    66442    76546     90418
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77019   119123   137773   172965    198566
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     6888     9928    12825    15272     22569
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30361    52889    67858    77106     93019
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78113   119403   139241   170933    199637
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5713    10216    13097    16457     22985
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    31489    54914    69618    78883     93379
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    78877   118597   138110   172661    198430
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4008     4784     5553     6473      8080
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30632    58465    77298    87907     97066
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    81873   127651   147970   175461    208222
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5296     9360    12472    16280     22576
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31905    57434    73226    83442    100995
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    77304   122231   142306   176045    203094
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     6336    10984    13609    15600     18408
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32113    55570    70138    80826     96139
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    78273   118417   141817   171957    198301
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     6176    11113    15320    21017     24689
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32505    57769    73570    81723     98387
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    78007   123090   143417   187597    216382
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7192    10328    13057    15657     17529
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30897    53657    68554    79562     92266
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78658   119974   139866   170517    201709
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6128     9040    11169    12392     12937
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29825    52505    67890    78122     92706
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77018   118280   138265   160261    191517
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7536    11264    13976    16624     18281
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31184    53962    68778    78546     90027
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77585   118343   138066   165925    194630
+base TCP 10 clients, 50 each, every 5ms, execution    249030     6248    11161    14320    17601     21560
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32009    55882    70130    78602     90786
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    77716   118422   137720   181013    206118
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4240     5152     6144     7208      8344
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31297    59641    78562    89467     99715
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    82714   129632   149326   167988    200053
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5136     8968    11816    21961     29393
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31185    55833    71082    81298     94818
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    76375   121543   140395   166516    194141
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     6072    10888    13952    16280     43273
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31624    54977    69569    78905     95810
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    77786   119059   137790   169675    195067
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     5744    10328    13384    18512     26296
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30672    52817    68082    77290     92675
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    76252   116620   135252   169045    195502
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7312    11112    15089    18840     48337
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32160    54953    71442    83514     97003
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77541   123196   141798   177837    205613
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6648     9433    12601    21936     44001
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31049    55897    72938    86587    123979
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77315   122048   143466   180069    205990
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     6961    10360    13817    16416     41074
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31777    56329    72082    83506     97731
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77714   122959   142889   173972    202549
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5496     9649    12633    14737     16737
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    31105    54098    68746    78619     92946
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    77305   117463   135944   171701    198342
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4048     4848     5768     7176     46938
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30840    58690    78010    90403    114931
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    82148   127997   148610   185613    208478
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5112     8832    10705    12569     13873
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30457    53034    67666    77850     91803
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    77243   118475   137502   171252    197357
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     5632    10112    13120    14760     17176
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30577    52986    67737    76498     93378
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    76704   116872   136806   177661    207750
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     5305     9312    11968    13961     15176
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30537    53306    68266    77930     95523
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    77163   118447   138600   180263    190356
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7080    10384    13808    16921     17449
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30953    54081    69026    79882     92651
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78127   118269   139116   163340    201197
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6248     8880    10889    13553     17145
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29769    52521    67770    77682     90875
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77691   118278   137306   167821    196246
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7121    10697    13896    16801     19936
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31353    53626    69866    83018     97467
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76957   122079   143406   171861    202318
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5608     9896    12744    15497     17025
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    31025    54209    68698    78682     91522
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    78202   118578   137804   178421    199622
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4345     5112     5856     7080      7952
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31488    60177    79186    91099    102107
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    84128   130742   149952   177808    209118
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5272     9209    12864    17760     25672
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31625    55434    72362    84699    108507
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    81158   122379   140945   176105    217422
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     5320     9544    12704    15616     19288
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30241    52282    66642    76794     89978
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    76225   117573   136372   170644    199277
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     5696    10361    13232    14864     16737
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30697    53362    67938    77514     91250
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    79831   119825   139255   185381    213686
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7473    11328    14488    22305     36097
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30657    53314    68250    76322     94475
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77356   117874   138292   176957    206134
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6288     9240    11368    13361     16936
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30081    52922    68586    78850     92426
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76849   119041   138505   171869    200886
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7200    10680    13177    14600     17728
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30609    52977    67474    76874     91314
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77528   117950   137092   167965    196518
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5768    10000    12896    15984     21600
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    31161    54226    69562    80602     93467
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    78621   119951   138353   164093    190582
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4184     5032     5936     7272      8600
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31384    59898    79218    90883    103539
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    82733   129386   149286   177972    212957
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5176     8912    10808    13649     18280
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30856    54106    68690    78186     94587
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    77179   117822   136312   174813    200997
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     5952    10448    13505    16192     36913
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31544    54937    69738    79506     92778
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    78247   118620   137351   163437    191782
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     6096    10929    13752    16353     17408
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31377    54410    69226    78594     90650
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    77091   117512   136773   171468    198413
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7200    10584    13473    16832     19233
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31057    54297    68938    79122     91634
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77802   119302   137292   170180    196941
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6552     9328    11552    13185     13929
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30208    53490    68610    78762     92675
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77585   119694   139288   167373    194253
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     6960    10113    13385    16201     18065
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30497    53258    68369    78834     92282
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78295   119873   139859   187870    212118
+
+### server 4: Linux 7.0.0-1020-azure, L2 cache: 4 MiB (4 instances)
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8344    14263    19678    25574     28422
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    34013    56389    72508    86363     96498
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    82157   120664   147367   184604    213890
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4520     5760     7351     9447     12647
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34814    65925    87291    99306    113249
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    95442   144903   167352   306614    346459
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5832     9136    12423    14799     18615
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32502    56885    72372    83116     89764
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    84600   126356   147061   191261    229115
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8056    12320    16863    21239     77132
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32918    55629    71172    81724    125097
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    89785   131021   154429   206669    215344
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8320    13879    19431    23087     28263
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33597    56447    71947    80731     95923
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    84532   123985   143338   163999    229220
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     9368    15471    24071    32919     41607
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    34543    58894    76653    85413    100764
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    89530   130728   154409   212073    248175
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6960     9888    13496    16352     16832
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31119    54516    70427    78332     92835
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    84602   126938   148071   181602    210409
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8639    12240    16479    19230     25991
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31806    53701    68468    78467     89179
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    83014   123867   145157   201276    230794
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8456    14807    21088    24831     28703
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    33871    56062    71334    79062     88621
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    86066   127358   145844   181578    207505
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4808     5992     7400    10592    511363
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34446    66021    87877   102629    544673
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    93029   142649   166912   624655    667924
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5864     9416    13967    19103     26543
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33270    58669    76331    86275    100003
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    86882   130356   153939   183486    215308
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8335    12527    16951    21174     24327
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33454    56677    71549    80557     88179
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    84040   123084   143560   182078    208804
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8287    14568    34366    45014     48742
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    35855    68573    98996   111291    122251
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    84054   132821   172591   217440    245486
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     9456    14719    20311    24871     26079
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33526    55685    71372    79733     86932
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    83080   124217   144796   174241    203576
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249033     7215    10319    15295    34021     35245
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33195    32078    57069    80084    96263    121885
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    90376   137338   168307   196046    223684
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8631    12999    17574    22286     27502
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    34277    57019    74265    86177    114222
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    82449   127174   150402   221021    250587
+base TCP 10 clients, 50 each, every 5ms, execution    249030     9256    16735    36294  1788614   1804596
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    38022    62884    88499  1821644   1838770
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    89833   139152   191230  2356082   2373465
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4864     6008     7296     8511     12495
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34438    65740    86564    97938    113682
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    94451   145616   167906   203580    241554
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5992     9456    13095    15919     20607
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33422    58652    74979    86459     92978
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    87376   128910   150635   201827    234897
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8200    12455    17191    22127     24150
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33414    56508    71675    82051     96258
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    83507   123897   143479   178652    206339
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8576    14535    20223    28566     69652
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33918    57092    74203    97281    120600
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    86018   127408   148302   188004    216434
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     9655    16079    23302    27718     29991
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33269    55732    71115    82154     88194
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    84072   125167   148746   193621    220012
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     7167    10191    13639    15879     19943
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31118    54436    71596    82178     96586
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    86758   132136   153249   183874    215784
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8624    12303    16167    19743     20967
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31990    53924    68892    77660     87507
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    81729   123932   144591   187101    216924
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8607    14736    20694    25175     28086
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    35405    59716    75643    83331     95162
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    88817   127753   151062   207779    245913
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4696     5976     8632    12895     37366
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    35654    67348    89706   104913    130640
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    92238   146247   166493   229290    261392
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     6136    10183    14680    19759     77235
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34854    60924    77587    87882    144231
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    91916   134664   156201   194348    230530
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8112    12648    17527    20215     52461
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33678    56972    72660    80700     89283
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    86434   129006   153367   183756    210682
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8951    17023    39885    48909     57309
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    37478    69723    98602   114545    119553
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    97642   151147   183616   202627    225938
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     9151    14295    20295    25302     28398
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33126    55524    71124    83083     87339
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    88444   131522   153394   193476    222419
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6799     9760    13191    17479     19095
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31078    54133    70115    78947     90139
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    85184   126040   149237   194284    230298
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     9184    13288    17639    20143     22726
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33070    56229    71283    81323     88787
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    83148   125202   146523   176205    208299
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8432    14655    20559    28094     31574
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    33470    55557    70740    79675     86034
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    83728   123834   144727   190701    218603
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4632     5728     6888     8975     62804
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34038    64892    85403    97851    154566
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    92635   141578   163885   201552    239414
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5816     9880    16183    21735     30206
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33910    60525    76476    88523    104129
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    92528   135164   155663   207355    241793
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8160    12392    17199    20190     22838
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33030    55324    70035    79411     94610
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    85312   124214   147116   821424    993805
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8736    15095    20623    25078     26734
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    35070    58613    74075    84106    102762
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    85014   125738   147043   192884    229306
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     9368    15055    20543    25806     30862
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33446    56292    71460    80395     95642
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    84277   123511   145081   173117    238561
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     7152    10279    13792    17383     22679
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31654    55308    73163    82932     96418
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    86859   131580   151859   202916    231058
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8952    12815    16647    21358     25198
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32710    55469    71116    79123     86947
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    83430   123452   145135   190308    218330
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8552    14815    20623    26558     29086
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    33782    56268    71635    79459     90731
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    83315   123512   143531   207892    230346
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4624     5776     7000     9072     49541
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    35086    67148    87890   100418    117961
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    95629   146154   169062   223515    258937
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5432     9112    13280    18542     19278
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33126    57557    73571    83259     95538
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    89162   132859   154839   194005    222115
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8175    12759    17639    20711     21815
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34294    58189    73300    83635     93938
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    86891   127508   150541   182421    208947
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8424    14463    19894    25118     28758
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33614    56013    71324    79035     87163
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    84633   125227   146195   196212    224954
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     9399    16207    39278    48109     50685
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    34822    66132    95307   108049    126520
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    88316   138981   176339   236570    265488
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6936    10087    13815    20247     29390
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31510    55373    71924    82211     92787
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    87580   131174   154198   196460    233794
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     9215    14175    20071    26726     30870
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    35046    61204    78923    90538    100522
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    90106   131396   158581   210515    240457
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8439    14351    20055    24662     28374
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    33830    56772    71460    79939     87939
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    85109   125052   146362   181973    210123
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4663     5736     6760     7976     13231
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33806    64668    84771    96802    105850
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    92208   141102   163611   214491    237402
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5800     9391    13424    23927     72355
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32878    57548    73739    89283    151127
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    86838   130829   151564   361844    386138
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8455    12727    16935    20943     23967
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33886    57068    71251    80531     87699
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    85794   125567   146027   186613    214443
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8399    14367    20151    24702     57372
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34110    56956    72732    80803     89187
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    86088   124946   147637   199194    225194
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     9319    15079    20862    26519     32231
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32758    55116    70403    81347     86867
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    83426   124164   144151   176933    202780
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     7192    10184    13703    16735     22647
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31670    55324    72019    81235     92874
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    86504   130239   152441   193765    223595
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     9000    13008    17830    24111     27294
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32846    55717    71179    80187     89931
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    84851   124819   147042   183965    214603
+
+### server 5: Linux 6.8.0-1077-azure, L2 cache: 4 MiB (4 instances)
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5615     9752    12823    17190     21327
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32118    55780    70747    80635     92866
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    78533   120502   142716   584487    625732
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4447     5392     6695     9808     12607
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32654    63052    82890    95714    108881
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    85477   133661   155283   206490    248832
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5495     9408    11607    14543     16135
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32318    56653    72483    84923    102538
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    79519   120879   139702   182602    202138
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     6496    11287    13959    15759     17023
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32902    57037    71867    82219    103561
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    79491   120168   139317   174508    201698
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     6471    11279    14527    16703     18519
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32510    56436    70780    79499     94618
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    78440   118631   138742   185876    210170
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7504    11223    14767    20183     56844
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32766    59276    75035    84187     97826
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    82057   125115   146266   181820    208618
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6848     9663    12439    17887     25286
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31342    55245    71028    81691     95794
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    81455   123764   145550   314537    343527
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     6703    10047    12671    14447     14919
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32038    56812    72051    81738     93569
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80133   121175   141845   170885    199635
+base TCP 10 clients, 50 each, every 5ms, execution    249030     6007    10599    13287    16111     23207
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32638    57492    71691    81338     95074
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    79045   118358   139607   167373    194747
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4392     5224     6264     7968     13719
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32350    62196    82106    94874    109073
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    84703   132435   152480   189923    223945
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5831     9695    11975    14831     20639
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32270    56181    72051    83154     96818
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    79007   122808   141484   186443    216082
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     5959    10264    13263    15311     15671
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32590    56916    72571    82267     93914
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    79519   120759   140864   186492    217018
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     5583     9863    12592    14783     15567
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31630    55245    69276    79963     96802
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    78980   120321   139945   183988    210818
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7152    10400    13375    15143     16655
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30702    53964    68956    78946     92562
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78288   120279   139927   178908    205938
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6512    10048    13031    15327     29382
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32366    57309    74331    84938    106393
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78539   125564   145219   176236    203842
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7192    10456    13039    15695     18351
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31590    54780    69875    79819     93010
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79344   119886   140441   187188    214066
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5999    10535    13647    15991     19367
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32294    56157    71980    82203     93922
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    79608   121590   142159   176804    208610
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4376     5112     5840     7248     14920
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32022    61604    80779    91546    100393
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    84854   132127   152622   177165    215794
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5328     9103    11191    12983     14455
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31686    55485    70115    79275     92738
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    78678   119306   138964   173141    201971
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     6111    10784    13959    16959     23238
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32301    56860    71755    80971     96057
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    79450   120530   140065   174084    201026
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     6039    10335    13432    15743     18079
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32109    56101    71267    81091     96818
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    79908   121207   140804   173916    201522
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7584    11568    14903    19022     23822
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31814    54980    70692    80650     96353
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78549   120807   140777   175916    205067
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     7000     9719    12184    14087     15783
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30838    54245    69091    80635     94306
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79192   121942   141588   177149    206659
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7480    11120    14736    21295     27614
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33430    57596    74843    86210    102954
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80181   125933   148388   174228    201890
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5871    10015    13055    24950     74275
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32309    56396    72779    89450    109200
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    79647   121595   141530   188003    207554
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4360     5079     5840     7024      9095
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32062    61156    80739    91362    102513
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    83651   130895   151153   181652    215833
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5463     9351    11631    13623     15327
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31934    56196    71691    81242     97802
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    79721   120815   140585   178668    205330
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     6008    10616    13551    15327     16742
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31990    55677    70595    79155     92826
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    78290   119220   138857   184451    211666
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     6064    10824    13847    16167     17215
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32101    55644    70044    78987     94050
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    79217   119453   139044   179972    206475
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7080    10407    13272    15047     23326
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31254    55020    70340    79987     93738
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79403   120528   141321   175701    206883
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6528     9576    12095    14503     17111
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31342    55668    71067    81691     94578
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79496   121215   140837   176388    206442
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7351    10831    14071    17303     20967
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31302    54844    70755    80283     93113
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79256   121069   141064   183379    210690
+base TCP 10 clients, 50 each, every 5ms, execution    249030     7080    11727    14895    18119     21127
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    33086    57509    72043    80786     93234
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    79473   119048   138347   173724    201034
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4696     5576     6416     7455      8376
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33350    64276    84066    95274    104665
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    87026   135816   155197   174972    209962
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5799     9623    11967    14551     32110
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32493    56868    72259    82650     96930
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    80323   121791   141696   173981    200827
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     6256    10511    13919    16175     21374
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32917    57164    72851    82306     95074
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    79680   121208   141242   182844    212050
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     6728    11679    15031    20031     28190
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32838    57172    72124    82243     96506
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    79000   119057   143054   178292    206378
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8047    11991    15207    18359     19710
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32254    55517    70060    78683     90739
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78607   120225   140537   176180    207802
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     7240     9911    12031    14135     17487
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31510    55500    71147    80907     97153
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80037   122468   143486   168510    201036
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7240    10583    13351    16295     17279
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31150    54365    70059    79259     93554
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78833   120463   141102   175301    201923
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5903    10063    13071    16575     36862
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32190    56548    71452    81186     94842
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    79306   120477   141808   176276    203442
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4351     5295     8111    15599     43349
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32550    62908    86250   119736    142598
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    84773   133481   157850   230884    254423
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5703     9471    11991    14823     17287
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32902    57668    73531    83963    103313
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    79906   121034   141181   171076    196923
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     5704     9799    12647    16471     22398
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31998    56029    71267    81283     94017
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    79184   119637   139307   175069    202451
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     6024    10175    13783    17095     21078
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32518    56892    72211    82851     95250
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    79891   121993   142211   190515    218745
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     6687     9807    12440    14471     14551
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31526    54917    70388    79522     94073
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78724   119653   141254   176108    216874
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6416     9703    12143    13936     15655
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31174    55629    71051    82058     96250
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80195   121805   142082   186371    216689
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7456    10967    14199    17207     19062
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31414    54612    70012    79842     92802
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78425   118850   138855   171269    202738
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5992    10687    13207    15455     16951
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    31894    55028    69779    79410     90690
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    77844   118891   138168   181156    207554
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4264     5080     6096     7471      9096
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31893    61348    80538    93122    108857
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    84668   131546   151773   191499    225785
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5224     9087    11159    13327     60500
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31606    55364    71195    83963    134199
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    78550   119654   139671   175708    207954
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     5760     9983    12863    14975     21126
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32142    56061    71099    80859     96306
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    78900   119824   139481   183924    214786
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     5952    10031    12600    15031     15583
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32678    57268    73363    83562     98066
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    79836   121222   140999   182772    210298
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7671    11775    16367    20583     27310
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32085    55580    72147    82874     90802
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    81904   124411   144621   178973    210730
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6671     9415    11559    13823     18175
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30774    54300    69763    79155     92810
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79199   120927   142131   181892    209442
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     6903    10056    12759    14895     16655
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31494    55180    70884    80338     95801
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79012   120561   140128   176237    203819
+
+### server 6: Linux 6.8.0-1077-azure, L2 cache: 4 MiB (4 instances)
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8625    13872    20737    29521     49489
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    33617    56546    70778    79562     92227
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    78051   116473   140542   172357    199550
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4632     6064    12008    17945     36633
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32649    63586    90403   120379    141788
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    86760   135243   168173   203640    216846
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5944     9552    12536    16689     21881
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31785    56610    73738    86906    102827
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    81600   122886   146435   179165    198534
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     6632    11353    14689    18320     18688
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30817    52961    67114    76202     91547
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    77775   117186   135422   191390    218359
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     6408    11320    15617    18912     21985
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31024    53833    68162    77251     89131
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    78955   117843   136150   175109    213223
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7256    10824    13968    16968     21800
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29985    51626    67282    76595     97355
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76963   116665   135357   179166    204446
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6992    10048    28249    33217     37737
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32688    64906    89986   104323    123595
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80539   133785   160238   178727    220063
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7760    11408    14712    17600     18208
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30449    52122    66762    74954     89779
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78285   118228   137863   168021    196982
+base TCP 10 clients, 50 each, every 5ms, execution    249030     6752    11680    16041    21041     25977
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    31081    54290    68434    76603     89939
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    78293   116697   137147   171781    198134
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4368     5416     6569     7841     10896
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31194    60378    79250    89315     98451
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    84284   130247   149917   177533    211350
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5272     8840    11632    14673     16128
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30937    53474    69138    80962     99019
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    77185   116873   139532   167602    232816
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     6040    10896    13849    16072     17696
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30137    52258    66322    75195     87331
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    76929   116335   134197   169757    195654
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     6656    11480    15081    18257     24169
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31601    55002    70122    86714    174453
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    78473   116162   136766   223231    243968
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7545    11240    14240    17897     19513
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30425    52321    67186    75203     88267
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76333   115736   134536   166685    197110
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6497     9161    11624    14168     16880
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29705    52281    67434    77762     87106
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77623   117469   136355   169421    202462
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7688    11288    14760    16464     21832
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30641    52873    67266    75882     87690
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77161   114956   136119   172253    199758
+base TCP 10 clients, 50 each, every 5ms, execution    249030     6977    11833    15377    19273     23761
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    32241    55403    68930    77267     92684
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    77743   117145   136014   185150    206822
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4225     5137     6233     7224     11457
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30689    58562    77187    89124     99611
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    83238   128735   147877   180144    212409
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5088     8672    11329    14056     15016
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30433    53178    67786    77266     90595
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    77822   116377   134212   169197    194390
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7312    12032    16088    23553     31305
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32961    56274    72090    82746    105626
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    78626   121758   142337   175301    204470
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     6577    11344    14528    16824     18168
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31104    53602    68506    77098     93922
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    78796   117315   136329   180557    206518
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8728    12560    16512    19200     20849
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31369    53881    68986    76466     89202
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78360   117172   138234   164524    192981
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6825     9576    12304    15760     17113
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30113    52985    68577    78178     90539
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78435   117897   138927   170645    199741
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     7600    12264    27073    37193     37993
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31656    56193    76291    91931    109116
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    91321   137073   162312   189497    199726
+base TCP 10 clients, 50 each, every 5ms, execution    249030     7208    11824    15785    20993     22265
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    31353    53937    68394    77570     88843
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    77512   116125   134738   175517    201414
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4328     5216     6048     7073      9840
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31025    59433    78306    89890     99059
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    84069   130565   149618   178862    214823
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5473     9097    11825    14097     15184
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31392    55113    70498    79067     93922
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    79456   119344   140133  2768441   2815314
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7384    11776    15328    17928     18664
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31577    54354    68186    76642     96251
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    77939   115730   134291   162277    190341
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     7736    12568    16937    20057     22969
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32529    56170    70179    78898     88667
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    78208   116859   135836   173357    202990
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7712    11712    15897    20377     23769
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30353    52369    67434    75842     92299
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76286   116013   135116   169109    195382
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6657     9592    12080    14841     15928
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30521    53418    68826    77050     92187
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80822   120469   139145   170837    201254
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8256    11752    15176    17793     18841
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30993    53266    68218    76850     93235
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77469   116216   136237   165885    228639
+base TCP 10 clients, 50 each, every 5ms, execution    249030     7168    11912    15736    19905     22625
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    31569    54202    68194    77098     90059
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    77418   116026   135882   170101    198694
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4496     5585     7048    12784     98587
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31345    60505    79890    92626    110947
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    85595   132766   157999   410907    436772
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5648     9201    11945    14920     18368
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31168    55033    69978    80171     94675
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    80503   120380   139401   186949    217022
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7081    11817    15040    18497     19385
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32545    55969    69258    79003     90442
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    81363   119353   137542   177734    202830
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     7296    12441    17721    23369     27433
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32081    54874    68675    77066     86714
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    79530   118586   137408   181821    208110
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8368    12273    16872    19456     21169
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31217    54026    68658    76562     87443
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77948   116662   137799   184709    213646
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6768     9529    11585    14392     15456
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29889    52865    67354    76810     94771
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78019   118038   137989   174405    203646
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8488    12080    15777    18344     19825
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31385    53954    69058    79274     89947
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78418   117161   137056   175677    207126
+base TCP 10 clients, 50 each, every 5ms, execution    249030     6696    11425    14992    18609     20496
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    31385    54370    68322    77771     86882
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    78612   116247   133972   172446    200790
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4544     5536     6481     7256      9424
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31497    60642    80235    90803    101715
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    85335   131673   151659   182806    217631
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5784     9368    11857    14328     15280
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31377    55057    69466    79923     93115
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    79413   120512   139487   172333    204654
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     6968    11816    15089    17929     19160
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31617    54770    68714    76634     89467
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    77496   116333   135638   173461    206526
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     6512    11320    14576    17984     19376
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31481    54249    68914    77250     87827
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    77966   117399   136016   168165    198222
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     7889    11744    15353    19336     22041
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31129    53513    68874    76858     87426
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77590   116532   136148   167829    196541
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6809     9561    12201    13800     15448
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29705    52722    68074    78522     90330
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78416   119152   139253   176829    204798
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8072    11929    14921    16920     61626
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31561    54529    70075    78811    110588
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80846   118476   138292   175949    206942
+base TCP 10 clients, 50 each, every 5ms, execution    249030     6616    11472    14849    17001     17944
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    31553    55273    68794    78082     90090
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    78022   116012   135306   172301    198342
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4232     5168     6056     7040     10176
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30657    59002    78098    89427     96683
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    83500   129254   148353   181493    212670
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5385     9032    11945    14609     16416
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31225    55090    70458    79666     91859
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    79843   118387   138716   169277    196286
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     6352    11328    14537    17449     18665
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30833    53490    68002    77114     92315
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    78540   117655   135557   174789    202806
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     7097    11881    16392    20312     31297
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31361    53577    68594    76794     88434
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    77528   117072   136440   182533    200974
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     8073    11865    15944    18745     20993
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31633    53929    69203    80346     94627
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    79002   117483   141859   185030    215455
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     6880     9552    12009    14440     16144
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29497    51865    67906    77443     91067
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    78424   119424   139088   178309    206854
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8304    12152    15696    18248     21376
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    31417    54058    69210    76578     89619
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77639   117281   137487   173653    204814
+
+### server 7: Linux 6.8.0-1077-azure, L2 cache: 4 MiB (4 instances)
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5272     9072    11128    12928     14496
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    30545    53410    68938    78691     94363
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    76744   118097   136666   186806    200166
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     3968     4600     5208     6280      8000
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30521    57738    77026    87795     93242
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    81959   127866   146363   191486    224575
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5008     8880    10912    14024     20505
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30665    53641    68466    78906     89802
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    76031   116382   135058   162653    188989
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     4920     8832    11105    12992     20648
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30153    51857    67250    77890     93523
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    76199   117456   135565   159029    188182
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     5128     9025    11528    14112     31553
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31025    54362    69530    79595     96259
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    77263   118114   137563   177773    203790
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     5856     9056    11288    13712     14096
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29641    51986    66866    76618     90883
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76279   117377   135610   184118    209943
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     5688     8913    10961    12624     13473
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29857    52721    68530    77354     90635
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77193   116857   136251   180629    208222
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     6529     9456    12904    17761     29833
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30545    53881    69122    78730     93131
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    80629   122662   142936   187190    212822
+base TCP 10 clients, 50 each, every 5ms, execution    249030     4960     8801    10864    12241     12649
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    30137    52161    67186    77171     91099
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    76081   116141   134707   172277    197590
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     3873     4456     4984     5761      6472
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    29793    56226    74466    85131     95803
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    79521   126618   144744   165429    197582
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     4872     8728    10457    11704     12513
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    29881    51834    66754    76378     93267
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    75377   116138   134251   173926    198710
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     5408     9305    11640    15592     37385
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30617    53794    68714    79746     93747
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    76963   119134   137230   162941    192902
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     5216     9104    11697    15841    113339
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30513    53074    69042    81163    151948
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    76754   119894   140113   328504    384394
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     5745     8912    11144    18424     45650
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29545    51665    67114    78666     94562
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76083   117136   140159   175885    199454
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     5600     9096    10921    12184     13801
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29849    53034    68266    78546     92699
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77482   118241   137244   164957    197806
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     5800     9232    11192    12512     13401
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29521    52001    67370    77882     91779
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76225   119359   137326   162525    189110
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5424     9232    11240    12608     13784
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    30705    53842    69298    78243     96227
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    77078   117832   137013   160861    191270
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4088     4760     6456    11824     17768
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30785    57746    77203    87802     97331
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    83203   130938   150395   176269    208854
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5000     8912    10888    12480     12744
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30489    53458    68186    78267     93507
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    77081   117678   136029   150917    214631
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     4976     8905    10936    12745     13833
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30569    53114    68226    78258     90090
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    76232   117238   136501   160573    193110
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     5464     9385    11664    13000     14393
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30912    54322    70115    79315     94067
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    77626   118655   137931   174237    198582
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     5672     9232    11128    12576     14089
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29665    52562    67738    78163     90418
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    75985   118249   136426   166573    196966
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     5392     8625    10680    12272     13600
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29385    51641    66762    77315     91635
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76222   116509   135445   174893    205174
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     5768     9288    11208    12904     13673
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    30337    53698    69298    78618     93131
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    77518   117877   137765   170181    196438
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5064     8936    11112    12816     13913
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    30481    53042    67362    77227     90458
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    75825   116774   135818   165021    192262
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     3776     4376     4937     5720      7296
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    29552    55930    74539    85555     94075
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    79911   124652   143499   169773    200766
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5360     9248    11296    13552     14985
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30569    53202    68738    78939     90419
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    76657   119024   137611   175445    207606
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     5128     8976    11184    21008     45641
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30057    52474    67578    78811     95195
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    76281   116929   135384   164037    195678
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     4920     8744    10688    12376     13480
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    29961    52121    67346    77194     93123
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    75925   117055   135384   174677    203566
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     5800     8896    11169    12881     13225
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29441    51793    66826    76371     90771
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76290   116926   135795   161965    187693
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     5576     9112    11168    13905     53601
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29609    52593    67346    78858     92051
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76167   118918   137671   163789    193421
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     5584     9297    11344    12649     14136
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29897    53050    68170    77627     94275
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76333   118654   137618   164589    197062
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5456     9417    11496    12880     14496
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    30929    54066    69618    79355     96115
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    77493   118654   137661   171853    198206
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4072     4688     5248     6441     10529
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30777    58122    77587    88714     96371
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    81739   127511   147118   172125    210430
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     4976     8824    10704    12352     15064
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30393    52642    67986    77322     93090
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    76406   117864   136327   173445    203102
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     5008     8936    11001    12368     13184
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30417    52570    67770    77667     91802
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    76231   117391   135597   162405    188262
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     5032     8880    11040    12440     13160
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30097    51881    66899    77394     90995
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    74768   116861   140268   162965    191542
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     5624     9080    11273    13969     24448
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29857    52593    67090    77979     90987
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    75870   118391   137119   173389    199654
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     5576     8905    10889    12433     17072
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29569    52121    66770    76323     91075
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    75960   117144   136059   164101    190270
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     5640     8920    11105    12640     13209
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29785    52098    67186    76426     90531
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76681   116906   135936   177669    202230
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5096     9016    11120    12697     14553
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    30241    52650    67962    77242     93811
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    76451   118110   136268   182261    208134
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4008     4608     5248     6432     11256
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30785    58434    77091    88243     96435
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    81219   126830   146337   172725    205422
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     4968     8912    11113    12744     19857
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30905    53242    69474    79722     95507
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    75551   119477   137874   179589    205798
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     5072     8976    10864    12616     13416
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30721    53593    68530    78563     94955
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    77591   117329   136129   174573    200086
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     4960     8904    11352    13248     15400
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30169    52177    66826    76930     93499
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    75678   116122   135409   166125    191070
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     5688     9024    11081    12912     14912
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29297    51410    67114    76379     91115
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    75899   119127   138230   173182    200374
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     5592     8961    10953    12496     13289
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29313    51921    66834    76875     90594
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76089   117969   136677   185165    210870
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     5896     8976    11376    13441     27361
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29793    51962    66618    77218     89938
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76558   116749   136484   175749    207990
+base TCP 10 clients, 50 each, every 5ms, execution    249030     5152     9112    11297    13945     15048
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    30265    52353    66770    78010     92443
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    75955   117556   135617   171549    202446
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     3896     4488     5017     5936      6648
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    29889    56289    75139    85618     93019
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    80106   126722   145646   180549    212534
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     4824     8696    10784    12368     16120
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30617    53161    67730    77650     92746
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    76943   116247   134830   166221    192446
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     5201     9120    11256    13377     14776
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    31065    54194    69154    78595     94419
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    77810   118097   136987   173725    203494
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     4912     8792    11000    12632     12936
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    30289    52602    67602    77186     92434
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    75818   116636   135046   167597    191645
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     5664     8872    11009    12960     13960
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29937    52618    67234    77651     90891
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76362   116410   136654   162805    193006
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     5576     8736    10705    12257     14096
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29577    52249    66362    75610     91771
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    75918   116184   136246   171102    196726
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     5593     8856    10872    12848     16688
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    29777    52306    67154    77258     91059
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    76459   117224   136616   174006    199750
+
+### server 8: Linux 7.0.0-1020-azure, L2 cache: 4 MiB (4 instances)
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8639    14263    19774    26366     94633
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    35622    59971    75291    84986    105176
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    87642   129325   150715   196506    220992
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4784     5895     7175     7888     10831
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    35389    68212    88994   102081    112024
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    95276   146447   171197   209457    242231
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     6408    10695    16703    24734     59236
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    36061    63499    83762    99073    129551
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    94731   140409   166822   355307    392712
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8543    12751    16855    22743     27158
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34285    57916    73475    83530     90514
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    85280   128390   149937   210802    235728
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     9039    15439    20878    34365     46508
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    36054    59964    76250    88818    107840
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    87551   131233   150992   200770    229016
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     9359    13983    19399    24262     28701
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    34102    57052    74339    84266     99649
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    86846   129932   153090   171529    223312
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     7479    10839    15391    22750     23518
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33726    60251    78514    89298    103441
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    90624   136741   160226   199697    233823
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     8335    11887    16191    21678     22486
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32989    56108    70851    80563     89570
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    84468   127711   149097   196010    229080
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8688    14367    22990    32126     45589
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    35973    60708    81962    97562    122864
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    87395   132499   164089   237897    264767
+L0 TCP 10 clients, 50 each, every 5ms, execution    249028     4696     5863     8463    12375     26623
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33200    37445    70340    94249   295052   1178529
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    94908   152090   177962  1339063   1373709
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5384     9071    12768    17198     20630
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    32981    57436    73962    83442     98721
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    88028   131867   155287   187482    219744
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8159    12695    17359    24302     48501
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34397    58107    74187    87217    110608
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    87739   130810   154625   192565    249862
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8911    15047    20375    25463     32086
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    35246    59028    75098    85050     91801
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    85343   127578   147891   198834    227656
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     9424    14567    20206    23230     24694
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33757    56884    72843    81538     89297
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    84869   126369   149572   195202    227656
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     7391    10415    14271    17631     20031
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32702    56980    74227    85394     93994
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    87486   133494   153791   212016    248494
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     9479    14311    19975    28470     34437
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    34806    59428    76338    87889    104193
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    90855   134919   157739   193226    220408
+base TCP 10 clients, 50 each, every 5ms, execution    249030     7904    13039    19167    61579     73994
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    34221    57492    74467    94618    112936
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    85336   127986   148884   199178    228080
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4736     5672     6663     7944     12687
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    36198    69027    89249   100673    111296
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    96662   146932   169109   207937    246438
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5639     9320    13143    16695     19583
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33782    59179    75155    85394     94665
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    87152   130452   151750   191930    227495
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     7575    12103    15879    19910     23631
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    33702    57164    72026    80194     89562
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    84951   126080   147480   194146    236679
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8543    13799    19446    24054     28237
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34558    57948    73234    81610     88626
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    86087   127857   149111   188323    223296
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     9399    14239    19494    46477     57180
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33749    56436    72555    84298     89370
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    85642   129111   150472   200770    231559
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     7199    10351    14423    21518    137110
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32821    57676    75467    98897    238767
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    87297   131045   156268   277286    307964
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     9551    13791    18839    23071     25854
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    34821    59539    75363    84898     96065
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    89572   131855   154730   202690    234719
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8695    14319    20607    24854     27598
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    35757    59404    74867    84314     91193
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    93729   139121   160807   210544    239518
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4896     5848     6776     7496     12871
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34934    67259    88689   103016    108793
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    94907   146423   169703   203745    241566
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5743     9431    13775    17439     21574
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34062    59708    75978    86514    102873
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    87808   133412   155012   201146    226320
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8519    12671    16719    20695     23598
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34973    58243    73547    84361    108104
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    85437   127162   152210   228951    252446
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8903    15207    21598    26374     31550
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    35469    59427    76698    87202     93305
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    86916   129900   150718   196714    230855
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     9911    15927    21487    24894     29085
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33678    56484    72858    84729     93018
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    88089   132637   154680   194802    225656
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     7504    10520    14335    19911     41181
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32726    57100    74555    87418    105761
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    89605   135758   160399   205385    238079
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     9263    13023    17351    21439     26790
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33774    57052    73395    81930     90929
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    86602   131965   154112   185626    215112
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8927    14863    20399    26454     31670
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    35037    58435    74331    84778     90834
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    85601   127402   149721   193514    221648
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4760     5728     6847     7655     19247
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    35534    68363    90610   102473    112743
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    98028   148291   171607   187576    257029
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     6008     9656    13535    19135     22239
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34662    60771    77522    86929     97185
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    88655   132567   156766   182851    215136
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8407    12695    17526    23222    136206
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34694    59060    74842   172467    200257
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    87508   129023   150939   211936    282336
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8759    14303    19575    25222     26422
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34918    58892    73066    84978     96697
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    86555   129633   150752   202161    226799
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     9504    14607    20086    23830     31766
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    34821    58363    75362    85690    101873
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    86435   129862   157867   215160    245230
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     7464    10663    28942    34461     35893
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33862    62924    87945   101881    114840
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    94604   146315   174752   194609    230871
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     9096    12775    17407    22774     25262
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32966    55684    71019    80946     89337
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    86134   131247   152721   197441    229295
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8223    13391    18670    23526     24030
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    34366    58180    73779    83362     92297
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    86512   129411   151392   198242    227408
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4520     5552     7112    11879     13471
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34878    66147    87105    98633    107808
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    94292   145499   168939   226928    265917
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     5656     9671    28110    36573     45484
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34565    62419    88786   106464    125727
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    93654   142293   176576   224783    252717
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8343    12727    17071    21894     26062
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34381    57668    73291    81658     97768
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    89742   131683   153627   205761    232839
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8296    13079    18487    24982     26214
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34277    57604    74251    85721     91065
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    87523   131795   151717   192985    221871
+idle TCP 10 clients, 50 each, every 5ms, execution    249030     9511    14079    19919    23206     24726
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    34230    57860    73251    83562     90681
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    85926   128262   151379   184147    217304
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     7344    10384    14015    20855     21982
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    32598    57332    73755    84705     95041
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    88686   133617   156750   195009    225111
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     9255    12759    17127    25255     59788
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33326    56748    72403    83498     94569
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    87124   129670   155881   204897    243783
+base TCP 10 clients, 50 each, every 5ms, execution    249030     8656    14087    20743    25470     32286
+base TCP 10 clients, 50 each, every 5ms, others' fills     33198    35349    59172    74562    83290     89730
+base TCP 10 clients, 50 each, every 5ms, round trip    200000    86074   128217   148234   202370    230168
+L0 TCP 10 clients, 50 each, every 5ms, execution    249030     4871     5888     6959     7936     14127
+L0 TCP 10 clients, 50 each, every 5ms, others' fills     33198    35158    66251    88345   103024    109440
+L0 TCP 10 clients, 50 each, every 5ms, round trip    200000    97217   151692   173798   214769    252078
+L1 TCP 10 clients, 50 each, every 5ms, execution    249030     6176    10167    14711    20998     34038
+L1 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34661    60484    77251    88930    101489
+L1 TCP 10 clients, 50 each, every 5ms, round trip    200000    94639   142333   169081   257175    293836
+L2 TCP 10 clients, 50 each, every 5ms, execution    249030     8639    13047    17758    23662     26158
+L2 TCP 10 clients, 50 each, every 5ms, others' fills     33198    34829    58012    74019    83618    105376
+L2 TCP 10 clients, 50 each, every 5ms, round trip    200000    93550   137708   162282   208377    243607
+L3 TCP 10 clients, 50 each, every 5ms, execution    249030     8751    14062    19391    25558     53140
+L3 TCP 10 clients, 50 each, every 5ms, others' fills     33198    35629    60212    75723    86450    100136
+L3 TCP 10 clients, 50 each, every 5ms, round trip    200000    87935   130106   152624   205665    233999
+idle TCP 10 clients, 50 each, every 5ms, execution    249030    10103    14951    20574    25630     36877
+idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    34181    57676    74722    84569     96265
+idle TCP 10 clients, 50 each, every 5ms, round trip    200000    91004   136390   157498   207649    234423
+L1idle TCP 10 clients, 50 each, every 5ms, execution    249030     7471    10935    15535    25726     37301
+L1idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    34269    61924    80730    92833    110392
+L1idle TCP 10 clients, 50 each, every 5ms, round trip    200000    92404   137784   163402   200409    232511
+L2idle TCP 10 clients, 50 each, every 5ms, execution    249030     9223    12879    17679    23718     26518
+L2idle TCP 10 clients, 50 each, every 5ms, others' fills     33198    33989    57892    74370    83610     89705
+L2idle TCP 10 clients, 50 each, every 5ms, round trip    200000    87633   131850   153986   200497    228407
+

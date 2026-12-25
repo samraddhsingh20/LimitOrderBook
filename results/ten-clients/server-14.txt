@@ -1,0 +1,39 @@
+date      2026-12-25T01:18Z
+commit    3a7634db7992339ac3bd0626f55ca6c10288bb7b
+system    Linux 6.8.0-1077-azure aarch64
+cpu       , 4 cpus
+caches    L1d cache 256 KiB (4 instances)
+caches    L1i cache 256 KiB (4 instances)
+caches    L2 cache 4 MiB (4 instances)
+caches    L3 cache 128 MiB (1 instance)
+compiler  g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0, -O3 -march=native
+
+=== run 1: gateway_latency "10 clients"
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP 10 clients, 50 each, every 5ms, execution    249030     7639    12831    20887    31566    689302
+TCP 10 clients, 50 each, every 5ms, others' fills     33198    33182    57093    74820   695861    769600
+TCP 10 clients, 50 each, every 5ms, round trip    200000    78619   120571   144914   872968    911830
+
+=== run 2: gateway_latency "10 clients"
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP 10 clients, 50 each, every 5ms, execution    249030     6472    11312    14608    20695     25215
+TCP 10 clients, 50 each, every 5ms, others' fills     33198    31518    54853    69748    78452     92923
+TCP 10 clients, 50 each, every 5ms, round trip    200000    76904   117341   136170   163518    190092
+
+=== run 3: gateway_latency "10 clients"
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP 10 clients, 50 each, every 5ms, execution    249030     6376    11183    14007    16087     19135
+TCP 10 clients, 50 each, every 5ms, others' fills     33198    31766    55125    69724    79187     92931
+TCP 10 clients, 50 each, every 5ms, round trip    200000    77382   117957   135839   162015    187662
+
+=== run 4: gateway_latency "10 clients"
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP 10 clients, 50 each, every 5ms, execution    249030     6296    10911    14775    19022     24351
+TCP 10 clients, 50 each, every 5ms, others' fills     33198    31974    55717    70395    80051     93802
+TCP 10 clients, 50 each, every 5ms, round trip    200000    78644   118923   138705   167283    194702
+
+=== run 5: gateway_latency "10 clients"
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP 10 clients, 50 each, every 5ms, execution    249030     7199    11943    15415    20959     27622
+TCP 10 clients, 50 each, every 5ms, others' fills     33198    32566    56636    71043    79443     94018
+TCP 10 clients, 50 each, every 5ms, round trip    200000    78506   118764   138228   164556    191084

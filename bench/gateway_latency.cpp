@@ -1,7 +1,11 @@
-// The whole server through real loopback sockets. Two numbers per run:
+// The whole server through real loopback sockets. Two numbers per run, and a third with several
+// clients:
 //
 //   execution   inside the server: from recv() returning to just before send() is called.
-//               Includes decoding, both queue hops, matching and encoding.
+//               Includes decoding, both queue hops, matching and encoding. For the answers to a
+//               client's own orders.
+//   others' fills  the same, for telling a client that somebody else's order traded with its
+//               own. The server holds these back until it has other reasons to send.
 //   round trip  as the client sees it: adds two sends and two receives through the kernel.
 //
 // Loopback has no network card, so neither is a wire-to-wire figure.
@@ -73,12 +77,10 @@ void run(const Load& load) {
     std::vector<std::uint32_t> round_trip;
     round_trip.reserve(count);
     std::uint64_t last_progress = now_ns();
-    std::size_t received = 0;
     // Every command gets one non-fill response, in order, so counting pairs them up.
     const auto receive = [&](Connection& c, bool record) {
         wire::Response r{};
         while (c.client.receive(r, MSG_DONTWAIT)) {
-            ++received;
             if (!answers_a_command(r)) continue;
             last_progress = now_ns();
             if (record) round_trip.push_back(static_cast<std::uint32_t>(last_progress - c.due.front()));
@@ -96,7 +98,14 @@ void run(const Load& load) {
     // The last fills may still be on their way to other clients.
     for (const auto settled = now_ns() + 20'000'000; now_ns() < settled;)
         for (const auto& any : connections) receive(*any, false);
-    const std::size_t warm_up = received;
+
+    // The server's latency samples from filling the book, to leave out.
+    std::size_t warm_up_own = 0, warm_up_others = 0;
+    OrderBook book(config.max_orders);
+    for (const Command& command : w.fill)
+        book.process(command, [&](const Event& event) {
+            ++(event.id % load.clients == command.id % load.clients ? warm_up_own : warm_up_others);
+        });
 
     std::size_t sent = 0;
     const std::uint64_t start = now_ns();
@@ -123,11 +132,13 @@ void run(const Load& load) {
         }
     }
     server.stop();
-    std::vector<std::uint32_t> execution = server.stats().latency_ns;
-    // Leave out the responses from filling the book.
-    execution.erase(execution.begin(), execution.begin() + static_cast<std::ptrdiff_t>(
-                                                               std::min(warm_up, execution.size())));
-    print_percentiles((std::string(load.name) + ", execution").c_str(), std::move(execution));
+    const auto print = [&](const char* what, std::vector<std::uint32_t> samples, std::size_t skip) {
+        samples.erase(samples.begin(),
+                      samples.begin() + static_cast<std::ptrdiff_t>(std::min(skip, samples.size())));
+        if (!samples.empty()) print_percentiles((load.name + std::string(what)).c_str(), std::move(samples));
+    };
+    print(", execution", server.stats().latency_ns, warm_up_own);
+    print(", others' fills", server.stats().others_fill_ns, warm_up_others);
     print_percentiles((std::string(load.name) + ", round trip").c_str(), std::move(round_trip));
 }
 

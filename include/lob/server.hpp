@@ -32,9 +32,11 @@ struct ServerStats {
     std::uint64_t udp_stale = 0;       // duplicate or late datagrams' messages, dropped
     std::uint64_t udp_gaps = 0;        // sequence numbers that were skipped
     std::uint64_t slow_disconnects = 0;
-    // Per response: from the turn's first receive call returning to just before send() is
-    // called.
+    // Per response: from the order that caused it being received, to just before send() is
+    // called. First the answers to a client's own orders. Then the fills caused by another
+    // client's order, which wait on purpose: see Server.
     std::vector<std::uint32_t> latency_ns;
+    std::vector<std::uint32_t> others_fill_ns;
 };
 
 // Two threads, joined by two SPSC rings:
