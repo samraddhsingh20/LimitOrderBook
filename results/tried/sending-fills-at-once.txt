@@ -1,0 +1,588 @@
+### server 1: Linux 6.8.0-1077-azure, L2 cache: 4 MiB (4 instances)
+v0 TCP one at a time, execution                  281930      504      856     1192     2640   4235852
+v0 TCP one at a time, round trip                 200000     7640     7943     9432    12143   4247019
+v1 TCP one at a time, execution                  281930      472      864     1144     1624     66142
+v1 TCP one at a time, round trip                 200000     7768     8064     9440    11976    908728
+v2 TCP one at a time, execution                  281930      456      800     1120     1456     61447
+v2 TCP one at a time, round trip                 200000     7576     7824     8904    10720     92181
+v3 TCP one at a time, execution                  281930      520      808     1087     1464     61165
+v3 TCP one at a time, round trip                 200000     7567     7839     8823    10799    186895
+v0 TCP steady 100k/s, execution                  281930      520      824     1144     1576    511501
+v0 TCP steady 100k/s, round trip                 200000     7761     8073     9830    41379    540092
+v1 TCP steady 100k/s, execution                  281930      504      864     1232     1728     91428
+v1 TCP steady 100k/s, round trip                 200000     7849     8260    10753    15831    292367
+v2 TCP steady 100k/s, execution                  281930      552      864     1159     1504     60678
+v2 TCP steady 100k/s, round trip                 200000     7849     8187    10094    15098    189374
+v3 TCP steady 100k/s, execution                  281930      440      816     1104     1376     63709
+v3 TCP steady 100k/s, round trip                 200000     7865     8194     9937    16792    270028
+v0 TCP 500 in one send, every 5ms, execution     281930     5639     6647     7536     9335     10399
+v0 TCP 500 in one send, every 5ms, round trip    200000    54632    78991    87023   103539    115002
+v1 TCP 500 in one send, every 5ms, execution     281930     6296     7528     9119    10351     29231
+v1 TCP 500 in one send, every 5ms, round trip    200000    57721    83512    94401   105954    117307
+v2 TCP 500 in one send, every 5ms, execution     281930     5791     6807     7752     8599     11239
+v2 TCP 500 in one send, every 5ms, round trip    200000    55789    80271    87989    99480    113163
+v3 TCP 500 in one send, every 5ms, execution     281930     5856     6848     7744     8575      9176
+v3 TCP 500 in one send, every 5ms, round trip    200000    55593    80177    88440   103666    125105
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    35039    53518    61838    68158     71766
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000    94097   121993   136614   147103    161282
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     3960     7592    22247    30038     41831
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   116429   196532   240549   275738    284928
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228     9879    32582    51421    66716     89220
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   111132   185415   225604   257583    273947
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     7992    15024    70373    80461     87460
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    73386   111958   130246   145033    172048
+v0 TCP one at a time, execution                  281930      480      800     1112     1520     64245
+v0 TCP one at a time, round trip                 200000     7632     7896     8928    11104     75397
+v1 TCP one at a time, execution                  281930      488      832     1152     1592     60246
+v1 TCP one at a time, round trip                 200000     7640     7904     8952    11096    218958
+v2 TCP one at a time, execution                  281930      440      824     1088     1512     14688
+v2 TCP one at a time, round trip                 200000     7711     7983     8991    10872     64245
+v3 TCP one at a time, execution                  281930      488      800     1072     1368     12248
+v3 TCP one at a time, round trip                 200000     7512     7792     8728    10759     52790
+v0 TCP steady 100k/s, execution                  281930      527      831     1128     1392     53358
+v0 TCP steady 100k/s, round trip                 200000     7721     8015     9682    14448     76917
+v1 TCP steady 100k/s, execution                  281930      480      808     1104     1320      5536
+v1 TCP steady 100k/s, round trip                 200000     7804     8113     9644    12401     65537
+v2 TCP steady 100k/s, execution                  281930      464      872     1152     2568     31279
+v2 TCP steady 100k/s, round trip                 200000     7849     8159    10451    58532   1919078
+v3 TCP steady 100k/s, execution                  281930      536      816     1128     1408     45271
+v3 TCP steady 100k/s, round trip                 200000     7731     8032    10295    14610     66594
+v0 TCP 500 in one send, every 5ms, execution     281930     6040     7103     8632    10271     12240
+v0 TCP 500 in one send, every 5ms, round trip    200000    56536    81654    90903   101330    124234
+v1 TCP 500 in one send, every 5ms, execution     281930     6408     7279     8136     9472      9728
+v1 TCP 500 in one send, every 5ms, round trip    200000    58143    83522    90334    99947    110827
+v2 TCP 500 in one send, every 5ms, execution     281930     5944     6704     7456     8304     10423
+v2 TCP 500 in one send, every 5ms, round trip    200000    56124    80448    86251    96292    111547
+v3 TCP 500 in one send, every 5ms, execution     281930     6055     6760     7527    10120     11776
+v3 TCP 500 in one send, every 5ms, round trip    200000    56192    80746    86330    93680    115981
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    36263    54974    63198    68501     70957
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000    94972   122457   137122   150049    166753
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4456     8135    22927    31102     41750
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   119843   202243   244538   283017    302155
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    13152    38646    58205    75029    105028
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   111128   184645   224374   257716    269293
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     7448    13743    71677    81981     89644
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    74632   112644   131883   150634    163226
+v0 TCP one at a time, execution                  281930      480      792     1096     1368     33670
+v0 TCP one at a time, round trip                 200000     7583     7840     8912    10767    184184
+v1 TCP one at a time, execution                  281930      528      824     1120     1384     14919
+v1 TCP one at a time, round trip                 200000     7671     7928     8983    10688     51917
+v2 TCP one at a time, execution                  281930      520      824     1112     1464     38374
+v2 TCP one at a time, round trip                 200000     7560     7816     8799    10823     57734
+v3 TCP one at a time, execution                  281930      472      792     1056     1384     63038
+v3 TCP one at a time, round trip                 200000     7607     7872     8992    10983    345650
+v0 TCP steady 100k/s, execution                  281930      472      808     1072     1504    651773
+v0 TCP steady 100k/s, round trip                 200000     7646     7941    10130    15975    681772
+v1 TCP steady 100k/s, execution                  281930      488      840     3072    10183   7383589
+v1 TCP steady 100k/s, round trip                 200000     7856     8193    11029  5474156   7416582
+v2 TCP steady 100k/s, execution                  281930      520      824     1104     1328     45879
+v2 TCP steady 100k/s, round trip                 200000     7990     8292    10396    14651     64268
+v3 TCP steady 100k/s, execution                  281930      448      816     1128     1400     59615
+v3 TCP steady 100k/s, round trip                 200000     7735     8040    10294    15584    221838
+v0 TCP 500 in one send, every 5ms, execution     281930     6208     7072     8456     9671     10007
+v0 TCP 500 in one send, every 5ms, round trip    200000    57346    82574    90477   102012    110013
+v1 TCP 500 in one send, every 5ms, execution     281930     5735     6512     7287     8528     10055
+v1 TCP 500 in one send, every 5ms, round trip    200000    54844    78648    84669    91409    108204
+v2 TCP 500 in one send, every 5ms, execution     281930     6216     7151     8344     9336     10296
+v2 TCP 500 in one send, every 5ms, round trip    200000    57280    82430    90299   100305    107933
+v3 TCP 500 in one send, every 5ms, execution     281930     5816     6672     7624     8327      9559
+v3 TCP 500 in one send, every 5ms, round trip    200000    55622    80153    87075    93548    104636
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    34367    52894    61159    66230     70910
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000    92446   121202   135568   152851    165034
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4208     7880    22663    31135     49231
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   118622   200414   242616   280874    302128
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    13320    38615    57821    78917    110300
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   111418   189193   231799   273609    295717
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     8056    14695    71726    81934     94605
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    74664   114414   132168   141981    165698
+
+### server 2: Linux 7.0.0-1020-azure, L2 cache: 4 MiB (4 instances)
+v0 TCP one at a time, execution                  281930      576      920     1240     1760    403312
+v0 TCP one at a time, round trip                 200000     8680     9024    11327    13503   1225535
+v1 TCP one at a time, execution                  281930      600      912     1280     2672    229554
+v1 TCP one at a time, round trip                 200000     8711     9264    11687    25462   1124733
+v2 TCP one at a time, execution                  281930      591      856     1176     1512    205564
+v2 TCP one at a time, round trip                 200000     8727     9040    11055    14416    226939
+v3 TCP one at a time, execution                  281930      552      848     1144     1615     45093
+v3 TCP one at a time, round trip                 200000     8704     9023    11280    13191    754243
+v0 TCP steady 100k/s, execution                  281930      616      896     1160     1480    123985
+v0 TCP steady 100k/s, round trip                 200000     9044     9474    14917    24240    242864
+v1 TCP steady 100k/s, execution                  281930      608      864     1151     1384    219139
+v1 TCP steady 100k/s, round trip                 200000     8843     9243    14867    18013    245894
+v2 TCP steady 100k/s, execution                  281930      576      904     1248     1688    217483
+v2 TCP steady 100k/s, round trip                 200000     8756     9139    14841    21034    280757
+v3 TCP steady 100k/s, execution                  281930      592      840     1152     1496    110145
+v3 TCP steady 100k/s, round trip                 200000     8795     9188    14773    17223    327587
+v0 TCP 500 in one send, every 5ms, execution     281930     6216     7479    10032    12711     22591
+v0 TCP 500 in one send, every 5ms, round trip    200000    59826    89802   104091   121920    129680
+v1 TCP 500 in one send, every 5ms, execution     281930     6144     7296     8703    16583     19999
+v1 TCP 500 in one send, every 5ms, round trip    200000    60008    86534    99760   113765    125112
+v2 TCP 500 in one send, every 5ms, execution     281930     5816     6552     7408     7935      9687
+v2 TCP 500 in one send, every 5ms, round trip    200000    58447    83977    91426   105080    114321
+v3 TCP 500 in one send, every 5ms, execution     281930     6304     7232     8856    10455     13848
+v3 TCP 500 in one send, every 5ms, round trip    200000    60718    87295    96699   110466    132224
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    36294    55853    64924    68532     81283
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000   101411   133496   149042   181605    196114
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4096     7984    24399    33566     57332
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   129413   216798   262346   308345    358011
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    16527    45453    69915    96866    142512
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   122953   203967   251880   289830    311717
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     8248    16039    73068    84027     96546
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    80885   121602   141908   167470    191932
+v0 TCP one at a time, execution                  281930      592      832     1096     1535     50781
+v0 TCP one at a time, round trip                 200000     8687     8992    11159    13159    134767
+v1 TCP one at a time, execution                  281930      632      880     1168     1816     88851
+v1 TCP one at a time, round trip                 200000     8664     8999    10743    12511     96642
+v2 TCP one at a time, execution                  281930      560      832     1112     1448     12535
+v2 TCP one at a time, round trip                 200000     8711     9031    10952    12543     74667
+v3 TCP one at a time, execution                  281930      584      864     1168     1768     76236
+v3 TCP one at a time, round trip                 200000     8679     8975    10959    12767     84363
+v0 TCP steady 100k/s, execution                  281930      584      872     1152     1472     77019
+v0 TCP steady 100k/s, round trip                 200000     8914     9323    14759    15906     87984
+v1 TCP steady 100k/s, execution                  281930      624      903     1207     1520     64876
+v1 TCP steady 100k/s, round trip                 200000     8959     9360    14683   238121    709123
+v2 TCP steady 100k/s, execution                  281930      616      896     1216     3928     47989
+v2 TCP steady 100k/s, round trip                 200000     8962     9361    14886    16500     74473
+v3 TCP steady 100k/s, execution                  281930      600      864     1112     1376     14607
+v3 TCP steady 100k/s, round trip                 200000     8908     9291    14673    15702     76960
+v0 TCP 500 in one send, every 5ms, execution     281930     6120     6968     8336     9663     10631
+v0 TCP 500 in one send, every 5ms, round trip    200000    59835    86134    94747   103238    115881
+v1 TCP 500 in one send, every 5ms, execution     281930     6552     7271     8191    11400     11423
+v1 TCP 500 in one send, every 5ms, round trip    200000    61877    88980    95483   106356    122337
+v2 TCP 500 in one send, every 5ms, execution     281930     6360     7984    12263    25143     27678
+v2 TCP 500 in one send, every 5ms, round trip    200000    60898    88010   107638   124665    133192
+v3 TCP 500 in one send, every 5ms, execution     281930     5903     6632     8543    10327     13023
+v3 TCP 500 in one send, every 5ms, round trip    200000    58731    84258    92513   112916    123624
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    38046    58237    68484    74923     77659
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000   106333   138264   156003   167114    179390
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4504     8600    25535    35198     49101
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   130794   226830   274350   314358    339911
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    14679    42398    63252    80131    101857
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   122755   202972   246635   288640    316894
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     8487    16303    73436    84914    101730
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    81116   122810   141931   152719    190660
+v0 TCP one at a time, execution                  281930      648      904     1176     1472     87147
+v0 TCP one at a time, round trip                 200000     8736     9063    10936    13007     95146
+v1 TCP one at a time, execution                  281930      640      904     1176     1504     48261
+v1 TCP one at a time, round trip                 200000     8783     9088    10959    13047     70971
+v2 TCP one at a time, execution                  281930      616      904     1208     1872     66772
+v2 TCP one at a time, round trip                 200000     8720     9032    10960    12687     75251
+v3 TCP one at a time, execution                  281930      552      848     1151     1736     23167
+v3 TCP one at a time, round trip                 200000     8631     9031    11103    12919     66500
+v0 TCP steady 100k/s, execution                  281930      728      960     1352     3896     87203
+v0 TCP steady 100k/s, round trip                 200000     8906     9312    14745    16053     98292
+v1 TCP steady 100k/s, execution                  281930      592      856     1144     1392      8584
+v1 TCP steady 100k/s, round trip                 200000     8926     9314    14724    15935     76979
+v2 TCP steady 100k/s, execution                  281930      608      888     1336     4423     34118
+v2 TCP steady 100k/s, round trip                 200000     8841     9228    14642    16122     68974
+v3 TCP steady 100k/s, execution                  281930      576      872     1168     1408      8192
+v3 TCP steady 100k/s, round trip                 200000     8956     9357    14674    16787    174537
+v0 TCP 500 in one send, every 5ms, execution     281930     6392     7103     7759     8751     11527
+v0 TCP 500 in one send, every 5ms, round trip    200000    60763    87082    93351   104472    119289
+v1 TCP 500 in one send, every 5ms, execution     281930     6264     7080     8063     9383     19063
+v1 TCP 500 in one send, every 5ms, round trip    200000    60456    87044    95050   108823    133320
+v2 TCP 500 in one send, every 5ms, execution     281930     6495     7216     8047     8448     23935
+v2 TCP 500 in one send, every 5ms, round trip    200000    61541    88211    94798   106094    120177
+v3 TCP 500 in one send, every 5ms, execution     281930     6480     7231     8047     9088     10863
+v3 TCP 500 in one send, every 5ms, round trip    200000    60953    87709    94566   102005    117089
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    39093    59028    67924    72923     75412
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000   104279   135153   151007   167951    179685
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4287     8144    24582    33670     51053
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   129000   218272   264485   299999    322853
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    14783    42718    63700    82611    108522
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   123286   202922   249317   289999    312214
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     8503    18119    74612    86275    100570
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    80591   122372   142025   155879    190213
+
+### server 3: Linux 6.8.0-1077-azure, L2 cache: 4 MiB (4 instances)
+v0 TCP one at a time, execution                  281930      528      832     1112     1592   3027655
+v0 TCP one at a time, round trip                 200000     7743     8032     9199    11296   3035607
+v1 TCP one at a time, execution                  281930      536      864     1104     1368    191007
+v1 TCP one at a time, round trip                 200000     7735     8008     9288    12063    614693
+v2 TCP one at a time, execution                  281930      512      904     1136     1431    152926
+v2 TCP one at a time, round trip                 200000     7879     8136     9432    11992    592362
+v3 TCP one at a time, execution                  281930      544      832     1088     1408    251168
+v3 TCP one at a time, round trip                 200000     7855     8119     9256    11183    259047
+v0 TCP steady 100k/s, execution                  281930      488      880     1103     1320     72099
+v0 TCP steady 100k/s, round trip                 200000     7882     8191     9839    14800    236035
+v1 TCP steady 100k/s, execution                  281930      552      856     1096     1416    158102
+v1 TCP steady 100k/s, round trip                 200000     7972     8311    10163    15239    239375
+v2 TCP steady 100k/s, execution                  281930      576      880     1095     1272     33598
+v2 TCP steady 100k/s, round trip                 200000     7983     8265     9649    22230    452589
+v3 TCP steady 100k/s, execution                  281930      520      904     1128     1896    150335
+v3 TCP steady 100k/s, round trip                 200000     7953     8260     9531   128711    209614
+v0 TCP 500 in one send, every 5ms, execution     281930     5632     6280     6959     7744     10392
+v0 TCP 500 in one send, every 5ms, round trip    200000    55236    78987    84907    95586    105056
+v1 TCP 500 in one send, every 5ms, execution     281930     5759     6472     7463    12015     24375
+v1 TCP 500 in one send, every 5ms, round trip    200000    56698    81225    94665   105603    114290
+v2 TCP 500 in one send, every 5ms, execution     281930     5775     6568     7544    11359     36422
+v2 TCP 500 in one send, every 5ms, round trip    200000    56764    81773    89923   108129    131570
+v3 TCP 500 in one send, every 5ms, execution     281930     5520     6168     6975     7799     14959
+v3 TCP 500 in one send, every 5ms, round trip    200000    54707    78195    84132   125551    148629
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    34582    53404    61115    65492     68291
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000    93882   122246   136205   144156    160924
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4344     8239    23710    32390     90337
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   123774   209314   253808   293319    304718
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228     7736    30262    48845    65100     81458
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   114265   189958   234033   759259    807175
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     6592    12632    71451    82059     97497
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    74135   113993   131984   147813    167589
+v0 TCP one at a time, execution                  281930      552      856     1144     1416     74459
+v0 TCP one at a time, round trip                 200000     8023     8279     9480    10999     84435
+v1 TCP one at a time, execution                  281930      552      840     1088     1352     25935
+v1 TCP one at a time, round trip                 200000     8039     8272     9592    11751     74475
+v2 TCP one at a time, execution                  281930      536      872     1135     1384      9751
+v2 TCP one at a time, round trip                 200000     7760     8047     9192    11903     68828
+v3 TCP one at a time, execution                  281930      528      816     1088     1424      7239
+v3 TCP one at a time, round trip                 200000     7791     8072     9271    11319     66724
+v0 TCP steady 100k/s, execution                  281930      544      840     1104     1424     10647
+v0 TCP steady 100k/s, round trip                 200000     8127     8429     9500    14454     80891
+v1 TCP steady 100k/s, execution                  281930      512      832     1104     1351     64020
+v1 TCP steady 100k/s, round trip                 200000     8076     8402    10413    14557     82499
+v2 TCP steady 100k/s, execution                  281930      496      919     1136     1367     23999
+v2 TCP steady 100k/s, round trip                 200000     7914     8206     9152    12262     76264
+v3 TCP steady 100k/s, execution                  281930      552      872     1168     3375     66684
+v3 TCP steady 100k/s, round trip                 200000     7997     8305    10100    14680     86261
+v0 TCP 500 in one send, every 5ms, execution     281930     5872     6568     7599    10200     11823
+v0 TCP 500 in one send, every 5ms, round trip    200000    56680    81198    90296   164006    185588
+v1 TCP 500 in one send, every 5ms, execution     281930     5911     6608     7352     8608     10248
+v1 TCP 500 in one send, every 5ms, round trip    200000    56416    81009    86620    97130    113785
+v2 TCP 500 in one send, every 5ms, execution     281930     6080     7000     8799    13287     14879
+v2 TCP 500 in one send, every 5ms, round trip    200000    57046    82250    92482   103934    115116
+v3 TCP 500 in one send, every 5ms, execution     281930     6080     6736     7488     7888     10647
+v3 TCP 500 in one send, every 5ms, round trip    200000    57241    82066    87649    97122    111985
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    35990    54924    63157    70388     73268
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000    94385   122843   137923   155453    163487
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4167     7800    22471    30446     46757
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   118282   199838   241079   274656    288437
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228     9775    32687    50621    72164    110330
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   113582   189159   231600   270999    284333
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     7071    13807    73348    83531     97411
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    75260   114457   133665   141563    162606
+v0 TCP one at a time, execution                  281930      480      888     1120     1399     33222
+v0 TCP one at a time, round trip                 200000     7760     8008     9039    11064     73164
+v1 TCP one at a time, execution                  281930      528      848     1152     1488     22831
+v1 TCP one at a time, round trip                 200000     7807     8056     9119    10480     87571
+v2 TCP one at a time, execution                  281930      487      888     1176     1752     26574
+v2 TCP one at a time, round trip                 200000     7695     7983     9048    10655     59372
+v3 TCP one at a time, execution                  281930      504      832     1136     1472     35494
+v3 TCP one at a time, round trip                 200000     7671     7944     9063    10847     63956
+v0 TCP steady 100k/s, execution                  281930      528      848     1128     1472     34014
+v0 TCP steady 100k/s, round trip                 200000     7958     8332    13168    18835     65572
+v1 TCP steady 100k/s, execution                  281930      560      856     1104     1352     54637
+v1 TCP steady 100k/s, round trip                 200000     8107     8415    10121    13933     84829
+v2 TCP steady 100k/s, execution                  281930      528      880     1152     1408     30022
+v2 TCP steady 100k/s, round trip                 200000     7806     8103     9759    11241     69249
+v3 TCP steady 100k/s, execution                  281930      552      872     1120     1320     38134
+v3 TCP steady 100k/s, round trip                 200000     7902     8223    10167    11826     74264
+v0 TCP 500 in one send, every 5ms, execution     281930     5736     6392     7064     9704     23095
+v0 TCP 500 in one send, every 5ms, round trip    200000    55067    78989    84566    99330    110130
+v1 TCP 500 in one send, every 5ms, execution     281930     5792     6519     7184     8144      9936
+v1 TCP 500 in one send, every 5ms, round trip    200000    56074    80166    85990    94874    106946
+v2 TCP 500 in one send, every 5ms, execution     281930     5656     6256     6759     7407      9711
+v2 TCP 500 in one send, every 5ms, round trip    200000    55700    79501    84966    97846    113693
+v3 TCP 500 in one send, every 5ms, execution     281930     5648     6263     6952     7487      9535
+v3 TCP 500 in one send, every 5ms, round trip    200000    55404    79317    84867    91634    108849
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    35238    53749    61197    65140     69228
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000    94278   122498   136660   143305    159318
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4199     8136    22991    32190     88834
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   120034   203073   246679   278681    286647
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228     7255    29511    46093    57309     83539
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   112590   188777   231785   263435    277864
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     5472    11599    74443    85227     93362
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    76393   115715   134515   143056    164814
+
+### server 4: Linux 7.0.0-1020-azure, L2 cache: 4 MiB (4 instances)
+v0 TCP one at a time, execution                  281930      584      880     1217     3608    679223
+v0 TCP one at a time, round trip                 200000     8160     8497    11112    13696   1757140
+v1 TCP one at a time, execution                  281930      608      848     1168     3184     82739
+v1 TCP one at a time, round trip                 200000     8224     8536    11201    13529    665503
+v2 TCP one at a time, execution                  281930      584      848     1184     1848    300379
+v2 TCP one at a time, round trip                 200000     8144     8433    10985    14920    307971
+v3 TCP one at a time, execution                  281930      520      824     1168     3008    106939
+v3 TCP one at a time, round trip                 200000     8184     8457    10912    13649    187926
+v0 TCP steady 100k/s, execution                  281930      616      864     1200     1744     89723
+v0 TCP steady 100k/s, round trip                 200000     8446     8795    14669    43685    216006
+v1 TCP steady 100k/s, execution                  281930      576      848     1184     1720     54521
+v1 TCP steady 100k/s, round trip                 200000     8517     8910    14536    64240    388580
+v2 TCP steady 100k/s, execution                  281930      528      848     1208     2728    251313
+v2 TCP steady 100k/s, round trip                 200000     8418     8801    14588    48487    348063
+v3 TCP steady 100k/s, execution                  281930      560      848     1168     1640     57394
+v3 TCP steady 100k/s, round trip                 200000     8283     8661    11213    24569    355974
+v0 TCP 500 in one send, every 5ms, execution     281930     5968     7432     8936    10721     11536
+v0 TCP 500 in one send, every 5ms, round trip    200000    57968    84541    97026   111692    120964
+v1 TCP 500 in one send, every 5ms, execution     281930     5920     7128     8617     9800     15088
+v1 TCP 500 in one send, every 5ms, round trip    200000    58314    84171    95457   108043    139572
+v2 TCP 500 in one send, every 5ms, execution     281930     6288     7569     9632    11736     13168
+v2 TCP 500 in one send, every 5ms, round trip    200000    60252    87334   100547   133204    170045
+v3 TCP 500 in one send, every 5ms, execution     281930     6073     6944     7849     8344     11440
+v3 TCP 500 in one send, every 5ms, round trip    200000    58939    85108    93469   103796    116654
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    38849    58698    68227    72395     75171
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000   102107   131927   147119   159187    175358
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4216     8289    25057    35249     78771
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   132560   219759   268325   319931    389818
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    13761    41938    67562    89963    128269
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   118485   197601   240526   290359    330267
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     8312    17177    72371    83539     98148
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    78381   117547   137043   160982    185942
+v0 TCP one at a time, execution                  281930      608      872     1216     3025     50817
+v0 TCP one at a time, round trip                 200000     8152     8400    10824    12257     66826
+v1 TCP one at a time, execution                  281930      584      848     1136     3120     18841
+v1 TCP one at a time, round trip                 200000     8176     8456    10720    12129     72667
+v2 TCP one at a time, execution                  281930      568      832     1136     2968     53730
+v2 TCP one at a time, round trip                 200000     8104     8448    10664    12024     63730
+v3 TCP one at a time, execution                  281930      568      816     1152     3184     67090
+v3 TCP one at a time, round trip                 200000     8169     8456    10872    12368    266361
+v0 TCP steady 100k/s, execution                  281930      600      856     1160     1528     40994
+v0 TCP steady 100k/s, round trip                 200000     8403     8790    10935    16851     90503
+v1 TCP steady 100k/s, execution                  281930      632      872     1168     1584     89435
+v1 TCP steady 100k/s, round trip                 200000     8459     8829    14289    15658    105878
+v2 TCP steady 100k/s, execution                  281930      544      848     1176     1952     48522
+v2 TCP steady 100k/s, round trip                 200000     8387     8754    14654    18627    106476
+v3 TCP steady 100k/s, execution                  281930      576      832     1168     1648     82699
+v3 TCP steady 100k/s, round trip                 200000     8476     8836    14452    17328     93489
+v0 TCP 500 in one send, every 5ms, execution     281930     6224     7160     8145     8753     12736
+v0 TCP 500 in one send, every 5ms, round trip    200000    59388    85884    95302   103131    121716
+v1 TCP 500 in one send, every 5ms, execution     281930     6456     7353     8617     9512     12040
+v1 TCP 500 in one send, every 5ms, round trip    200000    59822    86780    94948   106279    120660
+v2 TCP 500 in one send, every 5ms, execution     281930     6160     7000     7920    10249     37337
+v2 TCP 500 in one send, every 5ms, round trip    200000    59697    85516    94511   108220    131315
+v3 TCP 500 in one send, every 5ms, execution     281930     6400     7496     8832     9937     14968
+v3 TCP 500 in one send, every 5ms, round trip    200000    59847    87010    98257   105819    122068
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    37689    57746    66962    72187     74907
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000   101400   132061   146801   160217    175750
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4408     8168    24337    33225     47146
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   127304   215041   263047   300376    329015
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    15065    43338    66563    86667    116604
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   118475   196085   237396   275054    307651
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     8344    18400    72099    84242     96876
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    79941   120389   140250   176414    201720
+v0 TCP one at a time, execution                  281930      584      840     1152     2168     83875
+v0 TCP one at a time, round trip                 200000     8256     8521    10904    12288    257385
+v1 TCP one at a time, execution                  281930      560      832     1144     2088     33306
+v1 TCP one at a time, round trip                 200000     8329     8672    11128    12976     60802
+v2 TCP one at a time, execution                  281930      528      824     1096     2680     79866
+v2 TCP one at a time, round trip                 200000     8065     8376    10657    12080     87395
+v3 TCP one at a time, execution                  281930      552      840     1160     3016     50330
+v3 TCP one at a time, round trip                 200000     8185     8480    10728    12024     63890
+v0 TCP steady 100k/s, execution                  281930      592      865     1136     1512     90827
+v0 TCP steady 100k/s, round trip                 200000     8244     8641    14423    20664    101486
+v1 TCP steady 100k/s, execution                  281930      568      840     1112     1408     20680
+v1 TCP steady 100k/s, round trip                 200000     8548     8922    12873    15974    118374
+v2 TCP steady 100k/s, execution                  281930      584      825     1120     1496     46978
+v2 TCP steady 100k/s, round trip                 200000     8379     8725    10726    16759     92559
+v3 TCP steady 100k/s, execution                  281930      576      824     1128     1552     41186
+v3 TCP steady 100k/s, round trip                 200000     8328     8740    14374    16324    104932
+v0 TCP 500 in one send, every 5ms, execution     281930     6265     7161     8848    10577     25969
+v0 TCP 500 in one send, every 5ms, round trip    200000    59333    85678    95748   110673    122282
+v1 TCP 500 in one send, every 5ms, execution     281930     5937     6785     7792     8640     10680
+v1 TCP 500 in one send, every 5ms, round trip    200000    58223    83452    91689   100880    115580
+v2 TCP 500 in one send, every 5ms, execution     281930     6352     7144     8152     9080     14096
+v2 TCP 500 in one send, every 5ms, round trip    200000    60097    86195    93195   117264    132713
+v3 TCP 500 in one send, every 5ms, execution     281930     5992     6808     7984    10512     13145
+v3 TCP 500 in one send, every 5ms, round trip    200000    58394    83904    92929   105335    131101
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    38105    59250    97843   153854   2809264
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000   102163   134675   468697  2969389   2990285
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4376     8168    24352    33681    232088
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   128055   215188   262738   361521    488350
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    14457    42450    65842    87443    118620
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   118439   195947   239568   278148    301762
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     7912    15568    71466    83362     94139
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    78423   119341   137979   148894    175710
+
+### server 5: Linux 7.0.0-1020-azure, L2 cache: 4 MiB (4 instances)
+v0 TCP one at a time, execution                  281930      624      896     1176     1592    241154
+v0 TCP one at a time, round trip                 200000     8272     8569    10376    12505    432426
+v1 TCP one at a time, execution                  281930      584      872     1152     3072    231090
+v1 TCP one at a time, round trip                 200000     8240     8520    10096    12145    392065
+v2 TCP one at a time, execution                  281930      544      848     1104     1528    218495
+v2 TCP one at a time, round trip                 200000     8152     8512    10080    12113    282721
+v3 TCP one at a time, execution                  281930      608      880     1112     1648    179294
+v3 TCP one at a time, round trip                 200000     8216     8545    10017    12553    205534
+v0 TCP steady 100k/s, execution                  281930      648      920     1152     1448     18520
+v0 TCP steady 100k/s, round trip                 200000     8578     8945    11476   318002    894370
+v1 TCP steady 100k/s, execution                  281930      600      856     1168     1960    222143
+v1 TCP steady 100k/s, round trip                 200000     8534     8907    14572    30415    262263
+v2 TCP steady 100k/s, execution                  281930      568      872     1128     1400    106035
+v2 TCP steady 100k/s, round trip                 200000     8438     8837    11904    27756    409548
+v3 TCP steady 100k/s, execution                  281930      624      864     1112     1336     61898
+v3 TCP steady 100k/s, round trip                 200000     8535     8876    11743    40865    553450
+v0 TCP 500 in one send, every 5ms, execution     281930     6152     7032     8008     9256     10592
+v0 TCP 500 in one send, every 5ms, round trip    200000    58861    85213    95449   107947    112796
+v1 TCP 500 in one send, every 5ms, execution     281930     6072     6969     7992     8888     14097
+v1 TCP 500 in one send, every 5ms, round trip    200000    58983    85050    94786   106627    120492
+v2 TCP 500 in one send, every 5ms, execution     281930     6024     6928     8769    10361   1624732
+v2 TCP 500 in one send, every 5ms, round trip    200000    58693    84696    95742  1700991   1734704
+v3 TCP 500 in one send, every 5ms, execution     281930     6016     6664     7352     8889     10017
+v3 TCP 500 in one send, every 5ms, round trip    200000    58740    84044    92601   587555    616740
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    33081    52017    61154    66570     70522
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000    95440   126052   140607   161277    168589
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4224     7944    23817    32689     48121
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   125851   212095   257720   294585    311578
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    14704    41722    59802    75603     96907
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   117343   194723   237715   273177    293953
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     7865    14896    70290    81730     90899
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    77854   117963   136928   147757    184406
+v0 TCP one at a time, execution                  281930      632      888     1136     1544    217559
+v0 TCP one at a time, round trip                 200000     8264     8569    10017    11640    225295
+v1 TCP one at a time, execution                  281930      568      848     1088     1904     12904
+v1 TCP one at a time, round trip                 200000     8376     8720    10289    13041     70274
+v2 TCP one at a time, execution                  281930      552      816     1072     1544     52930
+v2 TCP one at a time, round trip                 200000     8360     8673    10512    12552    382429
+v3 TCP one at a time, execution                  281930      608      880     1104     1440     12512
+v3 TCP one at a time, round trip                 200000     8432     8744    10137    12601     80922
+v0 TCP steady 100k/s, execution                  281930      656      888     1192     3761     48617
+v0 TCP steady 100k/s, round trip                 200000     8547     8948    11722    15803    137368
+v1 TCP steady 100k/s, execution                  281930      568      872     1160     1472     67554
+v1 TCP steady 100k/s, round trip                 200000     8667     9058    11455    15874     89446
+v2 TCP steady 100k/s, execution                  281930      609      880     1136     1360     51306
+v2 TCP steady 100k/s, round trip                 200000     8576     8993    11033    15412     60970
+v3 TCP steady 100k/s, execution                  281930      560      832     1072     1320     57378
+v3 TCP steady 100k/s, round trip                 200000     8500     8875    11306    15384     68162
+v0 TCP 500 in one send, every 5ms, execution     281930     6088     6784     7577     8344     10048
+v0 TCP 500 in one send, every 5ms, round trip    200000    59345    84771    91614   109539    136094
+v1 TCP 500 in one send, every 5ms, execution     281930     5824     6544     7480     7992     11640
+v1 TCP 500 in one send, every 5ms, round trip    200000    57576    82601    89083    97299    116228
+v2 TCP 500 in one send, every 5ms, execution     281930     5792     6504     7320     8024     11544
+v2 TCP 500 in one send, every 5ms, round trip    200000    57643    82523    89409    96711    121092
+v3 TCP 500 in one send, every 5ms, execution     281930     6049     6688     7432     8384     15448
+v3 TCP 500 in one send, every 5ms, round trip    200000    58619    83966    90397    98355    121604
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    34193    53402    61786    67930     73026
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000    97484   127247   142050   155341    178870
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4032     7705    23737    32553     48377
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   124656   210652   255177   291030    306385
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    13705    40697    61098    73058     92515
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   121161   199614   242186   282254    304450
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     7232    14497    73106    84290     94707
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    79525   119662   139772   151657    174805
+v0 TCP one at a time, execution                  281930      624      864     1088     1392     17017
+v0 TCP one at a time, round trip                 200000     8288     8632     9984    11681     39377
+v1 TCP one at a time, execution                  281930      640      904     1152     1792     22425
+v1 TCP one at a time, round trip                 200000     8400     8728    10184    11640     31193
+v2 TCP one at a time, execution                  281930      592      832     1072     1488     14192
+v2 TCP one at a time, round trip                 200000     8297     8576    10056    12320     78331
+v3 TCP one at a time, execution                  281930      600      873     1120     1424     31217
+v3 TCP one at a time, round trip                 200000     8192     8520     9936    11936     39017
+v0 TCP steady 100k/s, execution                  281930      640      896     1152     1408     43554
+v0 TCP steady 100k/s, round trip                 200000     8737     9115    11309    15422     57881
+v1 TCP steady 100k/s, execution                  281930      632      904     1136     1369     61290
+v1 TCP steady 100k/s, round trip                 200000     8581     8959    11189    15475     71542
+v2 TCP steady 100k/s, execution                  281930      576      832     1088     1320     26145
+v2 TCP steady 100k/s, round trip                 200000     8383     8758    10793    15105     58621
+v3 TCP steady 100k/s, execution                  281930      616      856     1128     1488     33857
+v3 TCP steady 100k/s, round trip                 200000     8656     9012    11179    15553     66142
+v0 TCP 500 in one send, every 5ms, execution     281930     6200     6864     7560     8161     10936
+v0 TCP 500 in one send, every 5ms, round trip    200000    59705    85458    91878    99772    120203
+v1 TCP 500 in one send, every 5ms, execution     281930     5896     6560     7193     7840     11160
+v1 TCP 500 in one send, every 5ms, round trip    200000    58737    84068    91538   104351    112716
+v2 TCP 500 in one send, every 5ms, execution     281930     6168     6888     7545     8921     12088
+v2 TCP 500 in one send, every 5ms, round trip    200000    59141    84909    91920   100267    118083
+v3 TCP 500 in one send, every 5ms, execution     281930     6065     6840     7721     8952     10457
+v3 TCP 500 in one send, every 5ms, round trip    200000    59203    85120    92674   100062    112460
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    35641    55241    65218    81027     99107
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000    98706   129651   144978   161386    175221
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4120     7832    23809    32289     45473
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   125099   211124   256537   294296    313466
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    14065    40458    60514    75603    101636
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   118175   195852   239390   279564    301193
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     7896    14768    73163    84538     97523
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    78779   118924   137876   154653    180958
+
+### server 6: Linux 6.8.0-1077-azure, L2 cache: 4 MiB (4 instances)
+v0 TCP one at a time, execution                  281930      544      872     1200     1624    725018
+v0 TCP one at a time, round trip                 200000     7944     8240     9816    13176   1296666
+v1 TCP one at a time, execution                  281930      504      912     1232     2440    114512
+v1 TCP one at a time, round trip                 200000     7976     8256     9840    13416    256464
+v2 TCP one at a time, execution                  281930      528      880     1240     1784    874881
+v2 TCP one at a time, round trip                 200000     8072     8336     9880    12920    882513
+v3 TCP one at a time, execution                  281930      528      912     1208     2840    109112
+v3 TCP one at a time, round trip                 200000     7952     8216     9808    13744    276360
+v0 TCP steady 100k/s, execution                  281930      520      880     1161     1472    419464
+v0 TCP steady 100k/s, round trip                 200000     8177     8540    11316    81415    594362
+v1 TCP steady 100k/s, execution                  281930      552      856     1200    11296    867890
+v1 TCP steady 100k/s, round trip                 200000     8180     8507    10598   243407    905956
+v2 TCP steady 100k/s, execution                  281930      592      880     1160     1432     48568
+v2 TCP steady 100k/s, round trip                 200000     8332     8638     9949    14879    254033
+v3 TCP steady 100k/s, execution                  281930      536      888     1208     3896    156537
+v3 TCP steady 100k/s, round trip                 200000     7985     8332    10446    16130    191650
+v0 TCP 500 in one send, every 5ms, execution     281930     5872     6769     7736     8834     16408
+v0 TCP 500 in one send, every 5ms, round trip    200000    56828    81581    91200   102424    110241
+v1 TCP 500 in one send, every 5ms, execution     281930     5824     6752     7824     8464     10328
+v1 TCP 500 in one send, every 5ms, round trip    200000    56689    81534    89548   100143    111152
+v2 TCP 500 in one send, every 5ms, execution     281930     5936     6992     8104     9616     16816
+v2 TCP 500 in one send, every 5ms, round trip    200000    57373    83129   108465   449855    486631
+v3 TCP 500 in one send, every 5ms, execution     281930     6026     6856     7554     8048     10488
+v3 TCP 500 in one send, every 5ms, round trip    200000    57036    81910    88667    98196    109528
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    37008    56448    66056    99265    111129
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000    97781   127623   144514   158129    172328
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4392     8176    23592    31888     55689
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   122777   207868   251333   286515    300761
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    10938    35369    54485    71705    101465
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   115365   193666   237050   269762    289978
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     8328    16136    74354    85202     95898
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    77850   117558   137387   146826    170813
+v0 TCP one at a time, execution                  281930      504      888     1176     1528     48609
+v0 TCP one at a time, round trip                 200000     8080     8329     9856    12408     83835
+v1 TCP one at a time, execution                  281930      552      848     1144     1472     53609
+v1 TCP one at a time, round trip                 200000     8144     8416     9832    11912     67354
+v2 TCP one at a time, execution                  281930      488      904     1168     1464     57482
+v2 TCP one at a time, round trip                 200000     8088     8336     9752    11848     65938
+v3 TCP one at a time, execution                  281930      568      896     1200     1600     48929
+v3 TCP one at a time, round trip                 200000     7920     8208    10416    12416    210951
+v0 TCP steady 100k/s, execution                  281930      528      856     1152     1480     50066
+v0 TCP steady 100k/s, round trip                 200000     7918     8221     9844    14476    229117
+v1 TCP steady 100k/s, execution                  281930      552      864     1192     1520     68259
+v1 TCP steady 100k/s, round trip                 200000     7961     8277    11088    15468     81017
+v2 TCP steady 100k/s, execution                  281930      504      936     1200     1456     42497
+v2 TCP steady 100k/s, round trip                 200000     8033     8361    10081    13288     91292
+v3 TCP steady 100k/s, execution                  281930      520      928     1248     2392   1106570
+v3 TCP steady 100k/s, round trip                 200000     8280     8608    11368    48422   1145788
+v0 TCP 500 in one send, every 5ms, execution     281930     6080     6848     7553     8280     10560
+v0 TCP 500 in one send, every 5ms, round trip    200000    57964    83225    90991   226913    256522
+v1 TCP 500 in one send, every 5ms, execution     281930     6208     7288     8560    10808     23953
+v1 TCP 500 in one send, every 5ms, round trip    200000    57964    83294    93723   104011    111526
+v2 TCP 500 in one send, every 5ms, execution     281930     6152     6936     7801    10344     10440
+v2 TCP 500 in one send, every 5ms, round trip    200000    58029    83300    89626   101945    110924
+v3 TCP 500 in one send, every 5ms, execution     281930     5904     6744     7536     8440     15281
+v3 TCP 500 in one send, every 5ms, round trip    200000    57178    82086    89220   101172    120955
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    37977    57626    66730    71218     76242
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000    98832   128151   142214   156343    178494
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4424     8193    23657    32313     55810
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   123237   208591   257405   421527    476713
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    12857    38097    57682    76394    103779
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   114904   192774   235451   269028    289500
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     7409    13712    73274    84211     93427
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    76248   116327   135287   145256    167678
+v0 TCP one at a time, execution                  281930      544      832     1112     1448     40610
+v0 TCP one at a time, round trip                 200000     7960     8216     9480    11088     48578
+v1 TCP one at a time, execution                  281930      520      856     1136     1600     38521
+v1 TCP one at a time, round trip                 200000     7952     8232     9528    11960    218822
+v2 TCP one at a time, execution                  281930      472      880     1144     1464     39353
+v2 TCP one at a time, round trip                 200000     8008     8256     9544    11281     47041
+v3 TCP one at a time, execution                  281930      512      840     1128     1600     40657
+v3 TCP one at a time, round trip                 200000     8016     8272     9536    11280     48113
+v0 TCP steady 100k/s, execution                  281930      528      936     1208     1496     36369
+v0 TCP steady 100k/s, round trip                 200000     8122     8450    10747    15132     57679
+v1 TCP steady 100k/s, execution                  281930      512      864     1193     1608     48082
+v1 TCP steady 100k/s, round trip                 200000     7979     8484    10552    15473    216119
+v2 TCP steady 100k/s, execution                  281930      552      897     1176     1448     42209
+v2 TCP steady 100k/s, round trip                 200000     8033     8331     9689    11696     65029
+v3 TCP steady 100k/s, execution                  281930      520      880     1176     1472     47538
+v3 TCP steady 100k/s, round trip                 200000     7983     8305    10512    14796     57190
+v0 TCP 500 in one send, every 5ms, execution     281930     5952     6816     7729     8656      9096
+v0 TCP 500 in one send, every 5ms, round trip    200000    56532    81210    88208    92745    105699
+v1 TCP 500 in one send, every 5ms, execution     281930     5976     6921     9761    16760     24785
+v1 TCP 500 in one send, every 5ms, round trip    200000    61133    86028    94436   109440    117927
+v2 TCP 500 in one send, every 5ms, execution     281930     6536     7376     8280     8992     18128
+v2 TCP 500 in one send, every 5ms, round trip    200000    59409    85584    92783   104992    115763
+v3 TCP 500 in one send, every 5ms, execution     281930     6216     7056     7928     9696     13760
+v3 TCP 500 in one send, every 5ms, round trip    200000    58089    83651    90147    97084    111364
+v0 TCP 10 clients, 50 each, every 5ms, execution    282228    37817    57625    67378    79363     98243
+v0 TCP 10 clients, 50 each, every 5ms, round trip    200000    98404   127831   142908   170265    189682
+v1 TCP 10 clients, 50 each, every 5ms, execution    282228     4352     8192    23425    31761     43402
+v1 TCP 10 clients, 50 each, every 5ms, round trip    200000   122454   206186   255077   292819    313258
+v2 TCP 10 clients, 50 each, every 5ms, execution    282228    12865    38971    57874    73757     90782
+v2 TCP 10 clients, 50 each, every 5ms, round trip    200000   114666   191596   236596   269844    286937
+v3 TCP 10 clients, 50 each, every 5ms, execution    282228     7688    15912    76126    87415    101912
+v3 TCP 10 clients, 50 each, every 5ms, round trip    200000    77851   117308   137264   159812    178781
+

@@ -73,12 +73,24 @@ and any time an order waits in the kernel before it is read.
 | TCP or UDP, 50 separate sends every 1 ms | 0.5 to 0.8 | 1.1 to 1.5 | 1.8 to 3.0 | 12.6 to 12.8 |
 | TCP, 50 orders in one send, every 1 ms | 3.3 to 4.8 | 4.4 to 6.6 | 10.7 | 24.6 |
 | TCP, 500 orders in one send, every 5 ms | 4.6 to 6.7 | 5.8 to 9.5 | 13.2 | 26.1 |
-| TCP, 10 clients sending 50 each at once, every 5 ms | 8.5 to 12.5 | **50 to 62** | 40 | 113 |
+| TCP, 10 clients sending 50 each at once, every 5 ms | 4.2 to 8.8 | **10 to 21** | 18 | 87 |
+| The same, news that another client's order traded with yours | 25 to 35 | **55 to 77** | 58 | 129 |
 
 On every ARM server p99 is under 10 µs in each load but the last. There, one thread answers ten
-clients, each with its own system calls, so the last client waits for the other nine. On the VM
-p99 is under 10 µs only in the first two rows. It is a noisy machine: with no order book at all, a
-bare echo over TCP takes 19 µs at p99.
+clients, each with its own system calls. It reads the next client while the engine works on this
+one, so an order can wait for another client's answer to be sent. The last row waits on purpose: a
+fill caused by another client's order goes out with the client's own next answer, or at the end of
+the turn, because a send for each costs everyone more. These two rows have their own runs, in
+[`results/ten-clients/`](results/ten-clients). [`results/tried/`](results/tried) has what was
+measured for this load and rejected, such as two gateway threads.
+
+These are medians of five runs. In single runs on the ARM servers, p99 went over 10 µs in 5 of 120
+runs with 500 orders in one send (the worst 20.5), in 1 of 120 with 50 in one send (10.8), and in
+none of the 960 runs of the first three rows. p99.9 is at most 4.2 µs in the first three rows, 5.3
+to 16.7 for 50 in one send, and 6.8 to 11.5 for 500.
+
+On the VM p99 is under 10 µs only in the first two rows. It is a noisy machine: with no order book at
+all, a bare echo over TCP takes 19 µs at p99.
 
 **The round trip** is what the client sees, with the kernel included. `build/loopback_echo` is the
 floor: the same client and message, but the server only sends back what it receives. "Tuned" is

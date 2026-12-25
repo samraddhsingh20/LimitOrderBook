@@ -1,0 +1,34 @@
+date      2026-12-25T01:18Z
+commit    3a7634db7992339ac3bd0626f55ca6c10288bb7b
+system    Linux 6.18.44-fc-v5705 x86_64
+cpu       Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cpus
+
+=== run 1: gateway_latency "10 clients"
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP 10 clients, 50 each, every 5ms, execution    249030    20638    40645    64750   132498    143680
+TCP 10 clients, 50 each, every 5ms, others' fills     33198    57749    91786   154883   199266    219547
+TCP 10 clients, 50 each, every 5ms, round trip    200000   116794   169305   284780  1424346   2060240
+
+=== run 2: gateway_latency "10 clients"
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP 10 clients, 50 each, every 5ms, execution    249030    22632    64352    92961   107343    217733
+TCP 10 clients, 50 each, every 5ms, others' fills     33198    68340   109331   129424   144589    246079
+TCP 10 clients, 50 each, every 5ms, round trip    200000   125804   179430   236375  1189160   1215678
+
+=== run 3: gateway_latency "10 clients"
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP 10 clients, 50 each, every 5ms, execution    249029    17475    46402    80972    93723     95887
+TCP 10 clients, 50 each, every 5ms, others' fills     33199    59703    97065   116250   128199    150705
+TCP 10 clients, 50 each, every 5ms, round trip    200000   127840   174836   213666   255712    288334
+
+=== run 4: gateway_latency "10 clients"
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP 10 clients, 50 each, every 5ms, execution    249065    15372    29567    96464   254111    305248
+TCP 10 clients, 50 each, every 5ms, others' fills     33179    57506   105416   280882   377072    644360
+TCP 10 clients, 50 each, every 5ms, round trip    200000   121643   227449   406365   815078    877638
+
+=== run 5: gateway_latency "10 clients"
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP 10 clients, 50 each, every 5ms, execution    249037    17955    54998    87341   202806    231280
+TCP 10 clients, 50 each, every 5ms, others' fills     33193    56433   100058   126673   235573    250477
+TCP 10 clients, 50 each, every 5ms, round trip    200000   115429   170693   278330  1469761   1493997

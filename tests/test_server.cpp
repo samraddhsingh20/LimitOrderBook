@@ -73,8 +73,8 @@ void clients_cannot_cancel_each_others_orders() {
     CHECK(next(a).type == EventType::Cancelled);
 }
 
-// Equal numbers of buys and sells at one price, so every order trades in full, often with
-// another client's order from the same turn.
+// Two clients only buy and two only sell, at one price. So every order trades in full with another
+// client's order, often one from the same turn.
 void clients_that_burst_together_each_get_all_their_own_reports() {
     ServerConfig config = test_config();
     config.latency_samples = 1 << 20;
@@ -91,7 +91,7 @@ void clients_that_burst_together_each_get_all_their_own_reports() {
         for (std::size_t c = 0; c < clients.size(); ++c) {
             std::vector<wire::Request> orders;
             for (std::uint64_t i = 1; i <= kOrders; ++i)
-                orders.push_back(limit(round * kOrders + i, (i + c) % 2 ? Side::Buy : Side::Sell, 100, 1));
+                orders.push_back(limit(round * kOrders + i, c % 2 ? Side::Buy : Side::Sell, 100, 1));
             clients[c].send(orders);
         }
         for (std::size_t c = 0; c < clients.size(); ++c)
@@ -107,7 +107,12 @@ void clients_that_burst_together_each_get_all_their_own_reports() {
             }
     }
     server.stop();
-    CHECK(server.stats().latency_ns.size() == clients.size() * kRounds * kOrders * 2);
+    // Each trade has two orders. The one that was resting hears of a fill that another client's
+    // order caused. Everything else answers a client's own order.
+    constexpr std::size_t kTrades = 2 * kRounds * kOrders;
+    CHECK(server.stats().others_fill_ns.size() == kTrades);
+    CHECK(server.stats().latency_ns.size() == 3 * kTrades);
+    for (const std::uint32_t ns : server.stats().others_fill_ns) CHECK(ns < 1'000'000'000);
     for (const std::uint32_t ns : server.stats().latency_ns) CHECK(ns < 1'000'000'000);
 }
 
