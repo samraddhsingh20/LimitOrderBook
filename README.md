@@ -118,13 +118,13 @@ orders are stored differs: one `malloc` for each order, or this arena.
 
 | Resting orders | L1 misses, middle server | Change in L1, all 24 servers | L2 misses, middle V3 | Change in L2, the 3 V3 servers |
 |---|---|---|---|---|
-| 1,000 | 1.42 to 0.70 | -50 to -53% | 0.00 | |
-| 10,000 | 2.72 to 1.43 | -47 to -48% | 0.03 to 0.01 | |
+| 1,000 | 1.42 to 0.70 | -50 to -53% | 0.02 to 0.01 | |
+| 10,000 | 2.72 to 1.43 | -47 to -48% | 0.04 to 0.01 | |
 | 30,000 | 3.13 to 1.62 | -47 to -49% | 1.52 to 0.14 | -90 to -92% |
 | 100,000 | 3.68 to 1.81 | -50 to -52% | 7.26 to 2.71 | -60 to -63% |
 | 300,000 | 4.26 to 2.12 | -50 to -51% | 9.73 to 4.99 | -47 to -49% |
 
-- Up to 10,000 orders everything fits in L2, so there are no L2 misses to save.
+- Up to 10,000 orders everything fits in L2, so there are almost no L2 misses to save.
 - The L2 column counts every line brought into L2, whatever the reason. Counting only the program's
   reads, the arena saves 90 to 92%, 63 to 64% and 54%. The rest are probably hardware prefetches,
   but the counters for prefetches and for writes read 0 on these servers, so this is not confirmed.
