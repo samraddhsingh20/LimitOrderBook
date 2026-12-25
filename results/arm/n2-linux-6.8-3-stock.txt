@@ -1,0 +1,405 @@
+date      2026-12-25T00:18Z
+commit    60606b68975771dec3a6012f387982e21e0cd261
+system    Linux 6.8.0-1077-azure aarch64
+cpu       , 4 cpus, hypervisor: 
+caches    L1d cache 256 KiB (4 instances)
+caches    L1i cache 256 KiB (4 instances)
+caches    L2 cache 4 MiB (4 instances)
+caches    L3 cache 128 MiB (1 instance)
+tcp       timestamps 1
+compiler  g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0, -O3 -march=native
+
+=== run 1: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     7047     7255     7727    11287    173125
+UDP echo, no order book                       200000     5280     5512     5807     9208   1239176
+
+=== run 1: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930      528      824     1048     1368   1443539
+TCP one at a time, round trip                 200000     7591     7847     8936    11408   1451097
+UDP one at a time, execution                  281930      544      856     1072     3288     58324
+UDP one at a time, round trip                 200000     6495     6728     7280    10655    183380
+TCP steady 50k/s, execution                   281930      528      832     1104     1376    171685
+TCP steady 50k/s, round trip                  200000     7833     8135     8558    10427    217088
+UDP steady 50k/s, execution                   281930      591      888     1192     1496     83843
+UDP steady 50k/s, round trip                  200000     6641     6960     9791    11527    209842
+TCP steady 100k/s, execution                  281930      528      832     1080     1399     64891
+TCP steady 100k/s, round trip                 200000     7819     8117    10490    25018    283784
+UDP steady 100k/s, execution                  281930      584      872     1096     2560    171340
+UDP steady 100k/s, round trip                 200000     6670     6968     9660    28364    238134
+TCP 50 every 1ms, execution                   281930      584      928     1272     2423   1549819
+TCP 50 every 1ms, round trip                  200000   114540   195972   218450   230829   1593885
+UDP 50 every 1ms, execution                   281930      632      983     1272     1583      3024
+UDP 50 every 1ms, round trip                  200000    80849   135183   146682   150166    165156
+TCP 50 in one send, every 1ms, execution      281930     3967     4520     5080     5639     20039
+TCP 50 in one send, every 1ms, round trip     200000    15189    16377    17538    19720     32558
+TCP 500 in one send, every 5ms, execution     281930     5519     6168     6831     7168     17398
+TCP 500 in one send, every 5ms, round trip    200000    54137    77125    82265   124737    142152
+TCP 10 clients, 50 each, every 5ms, execution    282228     9896    45245    61380    72139     88914
+TCP 10 clients, 50 each, every 5ms, round trip    200000    77184   117411   136091   147062    174509
+
+=== run 1: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+clock overhead                                100000       32       32       32       32      7384
+new order, rests                              548958       48       56       80      104     20886
+new order, trades                              52710      144      248      344      416     13183
+cancel                                        398332       48       80      112      136     16975
+
+throughput 36.7 million commands/s, 27.3 ns each  (check 145784318)
+
+=== run 1: ring_vs_mutex
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+ring round trip                               500000      408      424      520      640     22191
+mutex round trip                              500000     1727     1840     2336     3744   2826784
+queue_throughput ring 46.3 mutex 2.7
+
+=== run 1: cache_misses, time and hardware counters
+burst 1000 none ns_per_command 1.3 checksum 52a174f3fe99a977 L1D_refill 0.004 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 1000 stl-malloc ns_per_command 78.6 checksum b204619497edb7e1 L1D_refill 3.338 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 5.368 instructions 579.488
+burst 1000 stl-arena ns_per_command 56.6 checksum b204619497edb7e1 L1D_refill 2.530 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 5.170 instructions 326.898
+burst 1000 book-malloc ns_per_command 32.3 checksum b204619497edb7e1 L1D_refill 1.432 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.032 instructions 273.078
+burst 1000 book-plain-arena ns_per_command 24.2 checksum b204619497edb7e1 L1D_refill 0.788 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.960 instructions 187.170
+burst 1000 book ns_per_command 27.3 checksum b204619497edb7e1 L1D_refill 0.708 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.159 instructions 203.705
+burst 10000 none ns_per_command 1.3 checksum d22477c2e9aebebb L1D_refill 0.002 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 10000 stl-malloc ns_per_command 98.0 checksum 8256fe2f516ae91e L1D_refill 5.396 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.857 instructions 560.432
+burst 10000 stl-arena ns_per_command 71.6 checksum 8256fe2f516ae91e L1D_refill 4.775 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.744 instructions 319.103
+burst 10000 book-malloc ns_per_command 43.1 checksum 8256fe2f516ae91e L1D_refill 2.743 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.713 instructions 271.641
+burst 10000 book-plain-arena ns_per_command 26.6 checksum 8256fe2f516ae91e L1D_refill 2.055 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.656 instructions 185.758
+burst 10000 book ns_per_command 29.9 checksum 8256fe2f516ae91e L1D_refill 1.443 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.964 instructions 201.094
+burst 30000 none ns_per_command 1.3 checksum 9d346b0fe0e8b2d3 L1D_refill 0.004 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 30000 stl-malloc ns_per_command 132.9 checksum 5243188d5274e00b L1D_refill 5.640 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.764 instructions 549.201
+burst 30000 stl-arena ns_per_command 105.7 checksum 5243188d5274e00b L1D_refill 5.168 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.661 instructions 314.866
+burst 30000 book-malloc ns_per_command 65.8 checksum 5243188d5274e00b L1D_refill 3.152 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.775 instructions 295.523
+burst 30000 book-plain-arena ns_per_command 46.3 checksum 5243188d5274e00b L1D_refill 2.338 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.644 instructions 212.008
+burst 30000 book ns_per_command 50.6 checksum 5243188d5274e00b L1D_refill 1.649 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.013 instructions 226.996
+burst 100000 none ns_per_command 1.4 checksum 7b58acb7e2c5a8f6 L1D_refill 0.006 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 100000 stl-malloc ns_per_command 157.1 checksum 717b993776bf419f L1D_refill 5.822 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.687 instructions 538.252
+burst 100000 stl-arena ns_per_command 128.6 checksum 717b993776bf419f L1D_refill 5.192 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.591 instructions 309.017
+burst 100000 book-malloc ns_per_command 84.6 checksum 717b993776bf419f L1D_refill 3.708 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.512 instructions 340.455
+burst 100000 book-plain-arena ns_per_command 68.2 checksum 717b993776bf419f L1D_refill 2.628 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.286 instructions 259.690
+burst 100000 book ns_per_command 73.3 checksum 717b993776bf419f L1D_refill 1.876 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.655 instructions 274.471
+burst 300000 none ns_per_command 1.5 checksum 305ab0c3afc30249 L1D_refill 0.009 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 300000 stl-malloc ns_per_command 170.1 checksum 1354a3edd901d916 L1D_refill 5.876 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.440 instructions 524.484
+burst 300000 stl-arena ns_per_command 142.4 checksum 1354a3edd901d916 L1D_refill 5.447 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.325 instructions 301.552
+burst 300000 book-malloc ns_per_command 100.6 checksum 1354a3edd901d916 L1D_refill 4.263 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.833 instructions 400.577
+burst 300000 book-plain-arena ns_per_command 83.4 checksum 1354a3edd901d916 L1D_refill 2.895 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.537 instructions 322.750
+burst 300000 book ns_per_command 87.0 checksum 1354a3edd901d916 L1D_refill 2.141 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.958 instructions 339.220
+
+=== run 2: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     7111     7327     7792    11567   3031075
+UDP echo, no order book                       200000     5272     5520     5816     9032   1509958
+
+=== run 2: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930      504      840     1056     1432     74667
+TCP one at a time, round trip                 200000     7592     7864     8799    10807    130896
+UDP one at a time, execution                  281930      544      864     1080     1264     16703
+UDP one at a time, round trip                 200000     6584     6864     7383    10303    183844
+TCP steady 50k/s, execution                   281930      544      848     1104     1320     48732
+TCP steady 50k/s, round trip                  200000     7858     8190    10350    11846    229201
+UDP steady 50k/s, execution                   281930      576      888     1176     1480    126320
+UDP steady 50k/s, round trip                  200000     6661     6982     7516     8925    173129
+TCP steady 100k/s, execution                  281930      544      856     1296     3464    168453
+TCP steady 100k/s, round trip                 200000     7843     8167    10246    14647    204849
+UDP steady 100k/s, execution                  281930      576      872     1128     1376     43509
+UDP steady 100k/s, round trip                 200000     6692     7014     9350    12944     93395
+TCP 50 every 1ms, execution                   281930      584      936     1248     1576      2784
+TCP 50 every 1ms, round trip                  200000   110992   193943   215469   224808    250321
+UDP 50 every 1ms, execution                   281930      632     1000     1296     1672     28414
+UDP 50 every 1ms, round trip                  200000    78819   133163   144868   149743    181412
+TCP 50 in one send, every 1ms, execution      281930     4048     4767     5480     6576     19567
+TCP 50 in one send, every 1ms, round trip     200000    14862    16086    17287    20925     58604
+TCP 500 in one send, every 5ms, execution     281930     5176     5776     6328     7120      8511
+TCP 500 in one send, every 5ms, round trip    200000    54387    76532    81438   108131    127065
+TCP 10 clients, 50 each, every 5ms, execution    282228     9367    44061    60620    71123     86650
+TCP 10 clients, 50 each, every 5ms, round trip    200000    74106   114713   132607   142111    169637
+
+=== run 2: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+clock overhead                                100000       32       32       32       32      2808
+new order, rests                              548958       48       56       80      104     10112
+new order, trades                              52710      144      248      336      408      7815
+cancel                                        398332       48       80      104      128     13527
+
+throughput 38.3 million commands/s, 26.1 ns each  (check 145784318)
+
+=== run 2: ring_vs_mutex
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+ring round trip                               500000      416      424      440      552     22846
+mutex round trip                              500000     1680     2096     2696     3903   2556796
+queue_throughput ring 88.2 mutex 3.1
+
+=== run 2: cache_misses, time and hardware counters
+burst 1000 none ns_per_command 1.3 checksum 52a174f3fe99a977 L1D_refill 0.003 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 1000 stl-malloc ns_per_command 79.0 checksum b204619497edb7e1 L1D_refill 3.365 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 5.364 instructions 579.488
+burst 1000 stl-arena ns_per_command 56.4 checksum b204619497edb7e1 L1D_refill 2.539 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 5.169 instructions 326.898
+burst 1000 book-malloc ns_per_command 32.2 checksum b204619497edb7e1 L1D_refill 1.428 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.037 instructions 273.078
+burst 1000 book-plain-arena ns_per_command 24.1 checksum b204619497edb7e1 L1D_refill 0.787 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.952 instructions 187.170
+burst 1000 book ns_per_command 27.3 checksum b204619497edb7e1 L1D_refill 0.711 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.153 instructions 203.705
+burst 10000 none ns_per_command 1.3 checksum d22477c2e9aebebb L1D_refill 0.002 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 10000 stl-malloc ns_per_command 99.2 checksum 8256fe2f516ae91e L1D_refill 5.435 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.845 instructions 560.432
+burst 10000 stl-arena ns_per_command 71.2 checksum 8256fe2f516ae91e L1D_refill 4.779 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.732 instructions 319.103
+burst 10000 book-malloc ns_per_command 43.4 checksum 8256fe2f516ae91e L1D_refill 2.711 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.708 instructions 271.641
+burst 10000 book-plain-arena ns_per_command 27.0 checksum 8256fe2f516ae91e L1D_refill 2.059 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.662 instructions 185.758
+burst 10000 book ns_per_command 30.2 checksum 8256fe2f516ae91e L1D_refill 1.443 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.973 instructions 201.094
+burst 30000 none ns_per_command 1.3 checksum 9d346b0fe0e8b2d3 L1D_refill 0.005 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 30000 stl-malloc ns_per_command 133.9 checksum 5243188d5274e00b L1D_refill 5.675 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.760 instructions 549.201
+burst 30000 stl-arena ns_per_command 105.4 checksum 5243188d5274e00b L1D_refill 5.147 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.667 instructions 314.866
+burst 30000 book-malloc ns_per_command 65.4 checksum 5243188d5274e00b L1D_refill 3.163 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.767 instructions 295.523
+burst 30000 book-plain-arena ns_per_command 46.2 checksum 5243188d5274e00b L1D_refill 2.345 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.641 instructions 212.008
+burst 30000 book ns_per_command 50.6 checksum 5243188d5274e00b L1D_refill 1.642 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.008 instructions 226.996
+burst 100000 none ns_per_command 1.4 checksum 7b58acb7e2c5a8f6 L1D_refill 0.006 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 100000 stl-malloc ns_per_command 157.3 checksum 717b993776bf419f L1D_refill 5.899 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.675 instructions 538.252
+burst 100000 stl-arena ns_per_command 128.5 checksum 717b993776bf419f L1D_refill 5.171 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.576 instructions 309.017
+burst 100000 book-malloc ns_per_command 84.0 checksum 717b993776bf419f L1D_refill 3.728 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.513 instructions 340.455
+burst 100000 book-plain-arena ns_per_command 68.3 checksum 717b993776bf419f L1D_refill 2.623 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.277 instructions 259.690
+burst 100000 book ns_per_command 72.6 checksum 717b993776bf419f L1D_refill 1.860 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.656 instructions 274.471
+burst 300000 none ns_per_command 1.5 checksum 305ab0c3afc30249 L1D_refill 0.010 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 300000 stl-malloc ns_per_command 169.8 checksum 1354a3edd901d916 L1D_refill 5.862 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.448 instructions 524.484
+burst 300000 stl-arena ns_per_command 142.9 checksum 1354a3edd901d916 L1D_refill 5.463 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.326 instructions 301.552
+burst 300000 book-malloc ns_per_command 99.7 checksum 1354a3edd901d916 L1D_refill 4.277 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.831 instructions 400.577
+burst 300000 book-plain-arena ns_per_command 83.5 checksum 1354a3edd901d916 L1D_refill 2.904 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.542 instructions 322.750
+burst 300000 book ns_per_command 87.3 checksum 1354a3edd901d916 L1D_refill 2.144 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.972 instructions 339.220
+
+=== run 3: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     7120     7344     7855    10687     91122
+UDP echo, no order book                       200000     5255     5472     5736     9015   2849462
+
+=== run 3: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930      544      840     1064     1392     53764
+TCP one at a time, round trip                 200000     7904     8135     9208    11375    172781
+UDP one at a time, execution                  281930      592      880     1088     1551     35422
+UDP one at a time, round trip                 200000     6632     6895     7400    10631    131431
+TCP steady 50k/s, execution                   281930      544      848     1120     1424    451106
+TCP steady 50k/s, round trip                  200000     7893     8225    10499    13057    477005
+UDP steady 50k/s, execution                   281930      592      888     1136     1384     60564
+UDP steady 50k/s, round trip                  200000     6727     7027     7435     8984    210968
+TCP steady 100k/s, execution                  281930      544      832     1048     1248     36046
+TCP steady 100k/s, round trip                 200000     7868     8174    10835    15140    178560
+UDP steady 100k/s, execution                  281930      592      888     1112     1304     41158
+UDP steady 100k/s, round trip                 200000     6779     7085     9357    13059     93018
+TCP 50 every 1ms, execution                   281930      576      896     1208     1487     33806
+TCP 50 every 1ms, round trip                  200000   117995   199388   221201   229353    291018
+UDP 50 every 1ms, execution                   281930      624      952     1256     1520      3328
+UDP 50 every 1ms, round trip                  200000    82729   137323   148646   153376    210823
+TCP 50 in one send, every 1ms, execution      281930     4359     4960     5504     6511     19023
+TCP 50 in one send, every 1ms, round trip     200000    16181    17359    18565    21813     41765
+TCP 500 in one send, every 5ms, execution     281930     6175     6952     7975     8728      9807
+TCP 500 in one send, every 5ms, round trip    200000    57004    81414    88448   149685    175876
+TCP 10 clients, 50 each, every 5ms, execution    282228    11023    44869    60180    72708     86051
+TCP 10 clients, 50 each, every 5ms, round trip    200000    75132   114610   133499   142961    178236
+
+=== run 3: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+clock overhead                                100000       32       32       32       32     18679
+new order, rests                              548958       48       56       80      104     15615
+new order, trades                              52710      144      248      336      407     12775
+cancel                                        398332       48       80      104      136     15215
+
+throughput 37.4 million commands/s, 26.7 ns each  (check 145784318)
+
+=== run 3: ring_vs_mutex
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+ring round trip                               500000      400      416      512      552     21047
+mutex round trip                              500000     1832     2096     2600     4007    965953
+queue_throughput ring 86.0 mutex 3.4
+
+=== run 3: cache_misses, time and hardware counters
+burst 1000 none ns_per_command 1.5 checksum 52a174f3fe99a977 L1D_refill 0.016 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 1000 stl-malloc ns_per_command 79.6 checksum b204619497edb7e1 L1D_refill 3.330 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 5.374 instructions 579.488
+burst 1000 stl-arena ns_per_command 56.6 checksum b204619497edb7e1 L1D_refill 2.511 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 5.174 instructions 326.898
+burst 1000 book-malloc ns_per_command 32.2 checksum b204619497edb7e1 L1D_refill 1.443 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.029 instructions 273.078
+burst 1000 book-plain-arena ns_per_command 24.2 checksum b204619497edb7e1 L1D_refill 0.796 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.971 instructions 187.170
+burst 1000 book ns_per_command 27.3 checksum b204619497edb7e1 L1D_refill 0.706 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.154 instructions 203.705
+burst 10000 none ns_per_command 1.4 checksum d22477c2e9aebebb L1D_refill 0.008 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 10000 stl-malloc ns_per_command 98.6 checksum 8256fe2f516ae91e L1D_refill 5.378 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.842 instructions 560.432
+burst 10000 stl-arena ns_per_command 72.8 checksum 8256fe2f516ae91e L1D_refill 4.762 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.735 instructions 319.103
+burst 10000 book-malloc ns_per_command 42.9 checksum 8256fe2f516ae91e L1D_refill 2.725 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.720 instructions 271.641
+burst 10000 book-plain-arena ns_per_command 25.9 checksum 8256fe2f516ae91e L1D_refill 2.048 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.647 instructions 185.758
+burst 10000 book ns_per_command 30.1 checksum 8256fe2f516ae91e L1D_refill 1.447 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.969 instructions 201.094
+burst 30000 none ns_per_command 1.4 checksum 9d346b0fe0e8b2d3 L1D_refill 0.008 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 30000 stl-malloc ns_per_command 133.7 checksum 5243188d5274e00b L1D_refill 5.657 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.765 instructions 549.201
+burst 30000 stl-arena ns_per_command 105.8 checksum 5243188d5274e00b L1D_refill 5.165 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.659 instructions 314.866
+burst 30000 book-malloc ns_per_command 65.8 checksum 5243188d5274e00b L1D_refill 3.153 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.759 instructions 295.523
+burst 30000 book-plain-arena ns_per_command 46.4 checksum 5243188d5274e00b L1D_refill 2.345 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.652 instructions 212.008
+burst 30000 book ns_per_command 51.0 checksum 5243188d5274e00b L1D_refill 1.651 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.012 instructions 226.996
+burst 100000 none ns_per_command 1.6 checksum 7b58acb7e2c5a8f6 L1D_refill 0.014 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 100000 stl-malloc ns_per_command 177.7 checksum 717b993776bf419f L1D_refill 5.835 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.684 instructions 538.252
+burst 100000 stl-arena ns_per_command 134.6 checksum 717b993776bf419f L1D_refill 5.179 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.574 instructions 309.017
+burst 100000 book-malloc ns_per_command 85.4 checksum 717b993776bf419f L1D_refill 3.741 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.516 instructions 340.455
+burst 100000 book-plain-arena ns_per_command 68.6 checksum 717b993776bf419f L1D_refill 2.624 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.296 instructions 259.690
+burst 100000 book ns_per_command 80.7 checksum 717b993776bf419f L1D_refill 1.861 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.665 instructions 274.471
+burst 300000 none ns_per_command 1.6 checksum 305ab0c3afc30249 L1D_refill 0.015 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 300000 stl-malloc ns_per_command 300.4 checksum 1354a3edd901d916 L1D_refill 5.908 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.457 instructions 524.484
+burst 300000 stl-arena ns_per_command 211.8 checksum 1354a3edd901d916 L1D_refill 5.466 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.323 instructions 301.552
+burst 300000 book-malloc ns_per_command 114.6 checksum 1354a3edd901d916 L1D_refill 4.267 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.861 instructions 400.577
+burst 300000 book-plain-arena ns_per_command 87.4 checksum 1354a3edd901d916 L1D_refill 2.895 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.550 instructions 322.750
+burst 300000 book ns_per_command 88.7 checksum 1354a3edd901d916 L1D_refill 2.141 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.984 instructions 339.220
+
+=== run 4: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     6936     7152     7847     9791    102673
+UDP echo, no order book                       200000     5256     5472     5743     8679   1288044
+
+=== run 4: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930      536      824     1040     1352     79683
+TCP one at a time, round trip                 200000     7592     7864     8911    10896     88683
+UDP one at a time, execution                  281930      544      848     1064     1304     38822
+UDP one at a time, round trip                 200000     6559     6815     7312    10144     82131
+TCP steady 50k/s, execution                   281930      544      840     1120     1423     36894
+TCP steady 50k/s, round trip                  200000     7904     8204     8626    10550    184328
+UDP steady 50k/s, execution                   281930      560      864     1224     1544     69404
+UDP steady 50k/s, round trip                  200000     6726     7055     7634     9929    160543
+TCP steady 100k/s, execution                  281930      544      840     1104     1328     51693
+TCP steady 100k/s, round trip                 200000     7794     8098    10621    15091    271512
+UDP steady 100k/s, execution                  281930      552      856     1064     1280     65948
+UDP steady 100k/s, round trip                 200000     6667     6961     8850    10353    247996
+TCP 50 every 1ms, execution                   281930      576      888     1184     1480     37750
+TCP 50 every 1ms, round trip                  200000   116783   199456   221651   230944    245163
+UDP 50 every 1ms, execution                   281930      608      952     1240     3160    257999
+UDP 50 every 1ms, round trip                  200000    82786   136804   148438   192866    365783
+TCP 50 in one send, every 1ms, execution      281930     3992     4528     5096     8559     18047
+TCP 50 in one send, every 1ms, round trip     200000    16390    17637    19148    26451     41621
+TCP 500 in one send, every 5ms, execution     281930     5495     6127     6647     7031     43085
+TCP 500 in one send, every 5ms, round trip    200000    53993    76879    83188   121567    143116
+TCP 10 clients, 50 each, every 5ms, execution    282228     9824    43861    59517    69580     87498
+TCP 10 clients, 50 each, every 5ms, round trip    200000    74982   114680   133361   147679    173837
+
+=== run 4: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+clock overhead                                100000       32       32       32       32     17047
+new order, rests                              548958       48       56       80      104     11631
+new order, trades                              52710      144      248      336      400      7680
+cancel                                        398332       48       80      104      128     10807
+
+throughput 38.1 million commands/s, 26.2 ns each  (check 145784318)
+
+=== run 4: ring_vs_mutex
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+ring round trip                               500000      440      448      496      656     29710
+mutex round trip                              500000     1624     2080     2543     4056   1020749
+queue_throughput ring 102.8 mutex 3.3
+
+=== run 4: cache_misses, time and hardware counters
+burst 1000 none ns_per_command 1.3 checksum 52a174f3fe99a977 L1D_refill 0.002 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 1000 stl-malloc ns_per_command 78.9 checksum b204619497edb7e1 L1D_refill 3.334 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 5.362 instructions 579.488
+burst 1000 stl-arena ns_per_command 56.5 checksum b204619497edb7e1 L1D_refill 2.527 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 5.169 instructions 326.898
+burst 1000 book-malloc ns_per_command 32.3 checksum b204619497edb7e1 L1D_refill 1.440 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.047 instructions 273.078
+burst 1000 book-plain-arena ns_per_command 24.1 checksum b204619497edb7e1 L1D_refill 0.789 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.952 instructions 187.170
+burst 1000 book ns_per_command 27.2 checksum b204619497edb7e1 L1D_refill 0.704 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.127 instructions 203.705
+burst 10000 none ns_per_command 1.3 checksum d22477c2e9aebebb L1D_refill 0.003 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 10000 stl-malloc ns_per_command 98.3 checksum 8256fe2f516ae91e L1D_refill 5.458 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.836 instructions 560.432
+burst 10000 stl-arena ns_per_command 72.8 checksum 8256fe2f516ae91e L1D_refill 4.765 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.732 instructions 319.103
+burst 10000 book-malloc ns_per_command 43.2 checksum 8256fe2f516ae91e L1D_refill 2.741 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.707 instructions 271.641
+burst 10000 book-plain-arena ns_per_command 26.3 checksum 8256fe2f516ae91e L1D_refill 2.052 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.652 instructions 185.758
+burst 10000 book ns_per_command 30.8 checksum 8256fe2f516ae91e L1D_refill 1.448 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.956 instructions 201.094
+burst 30000 none ns_per_command 1.4 checksum 9d346b0fe0e8b2d3 L1D_refill 0.006 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 30000 stl-malloc ns_per_command 133.7 checksum 5243188d5274e00b L1D_refill 5.665 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.762 instructions 549.201
+burst 30000 stl-arena ns_per_command 105.7 checksum 5243188d5274e00b L1D_refill 5.166 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.665 instructions 314.866
+burst 30000 book-malloc ns_per_command 65.4 checksum 5243188d5274e00b L1D_refill 3.152 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.766 instructions 295.523
+burst 30000 book-plain-arena ns_per_command 46.8 checksum 5243188d5274e00b L1D_refill 2.347 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.664 instructions 212.008
+burst 30000 book ns_per_command 50.8 checksum 5243188d5274e00b L1D_refill 1.642 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.016 instructions 226.996
+burst 100000 none ns_per_command 1.4 checksum 7b58acb7e2c5a8f6 L1D_refill 0.006 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 100000 stl-malloc ns_per_command 157.5 checksum 717b993776bf419f L1D_refill 5.822 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.689 instructions 538.252
+burst 100000 stl-arena ns_per_command 129.0 checksum 717b993776bf419f L1D_refill 5.191 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.586 instructions 309.017
+burst 100000 book-malloc ns_per_command 84.5 checksum 717b993776bf419f L1D_refill 3.707 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.511 instructions 340.455
+burst 100000 book-plain-arena ns_per_command 68.2 checksum 717b993776bf419f L1D_refill 2.624 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.276 instructions 259.690
+burst 100000 book ns_per_command 72.1 checksum 717b993776bf419f L1D_refill 1.862 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.663 instructions 274.471
+burst 300000 none ns_per_command 1.4 checksum 305ab0c3afc30249 L1D_refill 0.008 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 300000 stl-malloc ns_per_command 173.3 checksum 1354a3edd901d916 L1D_refill 5.889 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.458 instructions 524.484
+burst 300000 stl-arena ns_per_command 143.6 checksum 1354a3edd901d916 L1D_refill 5.461 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.319 instructions 301.552
+burst 300000 book-malloc ns_per_command 99.7 checksum 1354a3edd901d916 L1D_refill 4.263 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.836 instructions 400.577
+burst 300000 book-plain-arena ns_per_command 83.8 checksum 1354a3edd901d916 L1D_refill 2.891 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.558 instructions 322.750
+burst 300000 book ns_per_command 87.6 checksum 1354a3edd901d916 L1D_refill 2.132 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.942 instructions 339.220
+
+=== run 5: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     7183     7415     7863    10159     95122
+UDP echo, no order book                       200000     5136     5383     5679     8727   1043771
+
+=== run 5: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930      464      832     1040     1272     35670
+TCP one at a time, round trip                 200000     7752     8039     9015    11791     76907
+UDP one at a time, execution                  281930      520      840     1072     1496     52189
+UDP one at a time, round trip                 200000     6551     6808     7359    10399     77171
+TCP steady 50k/s, execution                   281930      472      880     1104     1336     31926
+TCP steady 50k/s, round trip                  200000     7791     8101    10650    13051    271961
+UDP steady 50k/s, execution                   281930      520      928     1176     1392     32910
+UDP steady 50k/s, round trip                  200000     6764     7080     7576     8957    184527
+TCP steady 100k/s, execution                  281930      464      800     1040     1256     35485
+TCP steady 100k/s, round trip                 200000     7809     8118     9940    14061    227880
+UDP steady 100k/s, execution                  281930      520      840     1064     1288     53948
+UDP steady 100k/s, round trip                 200000     6652     6953     9235    10366    171057
+TCP 50 every 1ms, execution                   281930      512      920     1184     1480     30238
+TCP 50 every 1ms, round trip                  200000   120018   204353   227415   236766    285805
+UDP 50 every 1ms, execution                   281930      600      976     1232     1432      3968
+UDP 50 every 1ms, round trip                  200000    83828   138440   149637   152514    171492
+TCP 50 in one send, every 1ms, execution      281930     4040     4592     5151    14703     60764
+TCP 50 in one send, every 1ms, round trip     200000    15902    17066    18342    25219     73828
+TCP 500 in one send, every 5ms, execution     281930     5384     5967     6496     6935      7208
+TCP 500 in one send, every 5ms, round trip    200000    54251    77236    83402   105060    123754
+TCP 10 clients, 50 each, every 5ms, execution    282228     9256    43302    59724    70171     85818
+TCP 10 clients, 50 each, every 5ms, round trip    200000    74110   114317   132500   139934    171812
+
+=== run 5: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+clock overhead                                100000       32       32       32       32      6679
+new order, rests                              548958       48       56       80      104      8416
+new order, trades                              52710      144      248      336      408      9615
+cancel                                        398332       48       80      112      136     15199
+
+throughput 37.4 million commands/s, 26.8 ns each  (check 145784318)
+
+=== run 5: ring_vs_mutex
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+ring round trip                               500000      408      416      432      560     38549
+mutex round trip                              500000     2096     2416     3135     5704   2870499
+queue_throughput ring 99.1 mutex 1.8
+
+=== run 5: cache_misses, time and hardware counters
+burst 1000 none ns_per_command 1.4 checksum 52a174f3fe99a977 L1D_refill 0.010 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 1000 stl-malloc ns_per_command 79.3 checksum b204619497edb7e1 L1D_refill 3.326 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 5.365 instructions 579.488
+burst 1000 stl-arena ns_per_command 56.5 checksum b204619497edb7e1 L1D_refill 2.546 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 5.165 instructions 326.898
+burst 1000 book-malloc ns_per_command 32.3 checksum b204619497edb7e1 L1D_refill 1.438 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.041 instructions 273.078
+burst 1000 book-plain-arena ns_per_command 24.1 checksum b204619497edb7e1 L1D_refill 0.790 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.953 instructions 187.170
+burst 1000 book ns_per_command 27.4 checksum b204619497edb7e1 L1D_refill 0.711 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.163 instructions 203.705
+burst 10000 none ns_per_command 1.3 checksum d22477c2e9aebebb L1D_refill 0.006 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 10000 stl-malloc ns_per_command 99.6 checksum 8256fe2f516ae91e L1D_refill 5.401 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.841 instructions 560.432
+burst 10000 stl-arena ns_per_command 72.2 checksum 8256fe2f516ae91e L1D_refill 4.771 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.734 instructions 319.103
+burst 10000 book-malloc ns_per_command 42.9 checksum 8256fe2f516ae91e L1D_refill 2.723 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.711 instructions 271.641
+burst 10000 book-plain-arena ns_per_command 26.6 checksum 8256fe2f516ae91e L1D_refill 2.050 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.653 instructions 185.758
+burst 10000 book ns_per_command 30.8 checksum 8256fe2f516ae91e L1D_refill 1.449 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 1.979 instructions 201.094
+burst 30000 none ns_per_command 1.5 checksum 9d346b0fe0e8b2d3 L1D_refill 0.008 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 30000 stl-malloc ns_per_command 133.3 checksum 5243188d5274e00b L1D_refill 5.687 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.760 instructions 549.201
+burst 30000 stl-arena ns_per_command 105.3 checksum 5243188d5274e00b L1D_refill 5.179 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.660 instructions 314.866
+burst 30000 book-malloc ns_per_command 66.1 checksum 5243188d5274e00b L1D_refill 3.173 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.766 instructions 295.523
+burst 30000 book-plain-arena ns_per_command 46.4 checksum 5243188d5274e00b L1D_refill 2.339 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 2.650 instructions 212.008
+burst 30000 book ns_per_command 50.4 checksum 5243188d5274e00b L1D_refill 1.648 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.010 instructions 226.996
+burst 100000 none ns_per_command 1.5 checksum 7b58acb7e2c5a8f6 L1D_refill 0.012 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 100000 stl-malloc ns_per_command 158.7 checksum 717b993776bf419f L1D_refill 5.885 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.693 instructions 538.252
+burst 100000 stl-arena ns_per_command 129.8 checksum 717b993776bf419f L1D_refill 5.175 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.587 instructions 309.017
+burst 100000 book-malloc ns_per_command 85.8 checksum 717b993776bf419f L1D_refill 3.711 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.512 instructions 340.455
+burst 100000 book-plain-arena ns_per_command 69.0 checksum 717b993776bf419f L1D_refill 2.628 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.288 instructions 259.690
+burst 100000 book ns_per_command 73.1 checksum 717b993776bf419f L1D_refill 1.869 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.651 instructions 274.471
+burst 300000 none ns_per_command 1.6 checksum 305ab0c3afc30249 L1D_refill 0.016 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 0.000 instructions 9.001
+burst 300000 stl-malloc ns_per_command 184.0 checksum 1354a3edd901d916 L1D_refill 5.887 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.458 instructions 524.484
+burst 300000 stl-arena ns_per_command 149.8 checksum 1354a3edd901d916 L1D_refill 5.461 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 4.330 instructions 301.552
+burst 300000 book-malloc ns_per_command 102.9 checksum 1354a3edd901d916 L1D_refill 4.269 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.840 instructions 400.577
+burst 300000 book-plain-arena ns_per_command 83.7 checksum 1354a3edd901d916 L1D_refill 2.920 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.550 instructions 322.750
+burst 300000 book ns_per_command 87.8 checksum 1354a3edd901d916 L1D_refill 2.141 L2D_refill 0.000 L2D_refill_read 0.000 branch_misses 3.978 instructions 339.220

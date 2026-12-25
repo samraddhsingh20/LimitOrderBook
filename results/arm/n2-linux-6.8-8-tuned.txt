@@ -1,0 +1,160 @@
+date      2026-12-25T00:41Z
+commit    60606b68975771dec3a6012f387982e21e0cd261
+system    Linux 6.8.0-1077-azure aarch64
+cpu       , 4 cpus, hypervisor: 
+caches    L1d cache 256 KiB (4 instances)
+caches    L1i cache 256 KiB (4 instances)
+caches    L2 cache 4 MiB (4 instances)
+caches    L3 cache 128 MiB (1 instance)
+tcp       timestamps 0
+compiler  g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0, -O3 -march=native
+
+=== run 1: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     6065     6280     7072    11672    177230
+UDP echo, no order book                       200000     4416     4672     5089     9569   1219297
+
+=== run 1: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930      552      872     1225     2240     83683
+TCP one at a time, round trip                 200000     6536     6897     8688    11936    229360
+UDP one at a time, execution                  281930      600      904     1200     1680     22425
+UDP one at a time, round trip                 200000     5704     6008     6768     9929    231488
+TCP steady 50k/s, execution                   281930      552      880     1232     1512     40913
+TCP steady 50k/s, round trip                  200000     6696     7044     9263    19317    421958
+UDP steady 50k/s, execution                   281930      609      928     1296     1624     57282
+UDP steady 50k/s, round trip                  200000     5952     6284     6888    20537    182862
+TCP steady 100k/s, execution                  281930      552      896     8712   325475   1750779
+TCP steady 100k/s, round trip                 200000     6657     7011   408331  2036813   3186548
+UDP steady 100k/s, execution                  281930      608      944     1360     3944     61410
+UDP steady 100k/s, round trip                 200000     5923     6245     9159    20891    378426
+TCP 50 every 1ms, execution                   281930      608      976     1360     1745     49618
+TCP 50 every 1ms, round trip                  200000    96864   169683   187329   192852    210470
+UDP 50 every 1ms, execution                   281930      696     1104     2584     4504     40850
+UDP 50 every 1ms, round trip                  200000    66672   111326   121327   128292    148102
+TCP 50 in one send, every 1ms, execution      281930     4817     5664     6817     8632      8953
+TCP 50 in one send, every 1ms, round trip     200000    14221    15682    17529    29945    450951
+TCP 500 in one send, every 5ms, execution     281930     6736     7568     8392     9001      9153
+TCP 500 in one send, every 5ms, round trip    200000    54313    78983    85264   140419    158635
+TCP 10 clients, 50 each, every 5ms, execution    282228    11456    43257    56762    66602     77546
+TCP 10 clients, 50 each, every 5ms, round trip    200000    66730   102248   118692   135933    160486
+
+=== run 2: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     5976     6137     6552     9881     54962
+UDP echo, no order book                       200000     4400     4632     4960     8449   2769157
+
+=== run 2: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930      465      864     1176     1608    368309
+TCP one at a time, round trip                 200000     6584     6840     7960    11992    374565
+UDP one at a time, execution                  281930      520      912     1192     1656    147445
+UDP one at a time, round trip                 200000     5704     5984     6624    11281    152813
+TCP steady 50k/s, execution                   281930      512      904     1312     3176     32321
+TCP steady 50k/s, round trip                  200000     6756     7103     8890    18657     60322
+UDP steady 50k/s, execution                   281930      544      936     1264     1560     50825
+UDP steady 50k/s, round trip                  200000     5940     6285     9693    18656     58858
+TCP steady 100k/s, execution                  281930      480      888     1208     1544     15065
+TCP steady 100k/s, round trip                 200000     6725     7038     9160    20061     66246
+UDP steady 100k/s, execution                  281930      528      944     1248     1536     14816
+UDP steady 100k/s, round trip                 200000     5899     6229     9133    18732     54617
+TCP 50 every 1ms, execution                   281930      608      976     1393     1776     38009
+TCP 50 every 1ms, round trip                  200000    99660   174935   193619   200554    639177
+UDP 50 every 1ms, execution                   281930      688     1056     1448     1832      5736
+UDP 50 every 1ms, round trip                  200000    65752   111042   121102   127831    138924
+TCP 50 in one send, every 1ms, execution      281930     4776     5544     6384     8208     21520
+TCP 50 in one send, every 1ms, round trip     200000    14229    15630    17247    19042     42297
+TCP 500 in one send, every 5ms, execution     281930     6729     7640     9184    11697     23377
+TCP 500 in one send, every 5ms, round trip    200000    54410    81610    89226   158338    176410
+TCP 10 clients, 50 each, every 5ms, execution    282228    12296    44545    58330    68770    101947
+TCP 10 clients, 50 each, every 5ms, round trip    200000    70094   107397   126359   140099    185670
+
+=== run 3: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     6096     6280     6856    11072     51066
+UDP echo, no order book                       200000     4416     4649     5008     9025   2693811
+
+=== run 3: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930      472      880     1192     1768     15913
+TCP one at a time, round trip                 200000     6616     6904     8216    11816     82298
+UDP one at a time, execution                  281930      520      920     1200     1744     19745
+UDP one at a time, round trip                 200000     5688     5976     6744    10009     55690
+TCP steady 50k/s, execution                   281930      496      888     1224     1576     84954
+TCP steady 50k/s, round trip                  200000     6843     7169     8702    18714     93177
+UDP steady 50k/s, execution                   281930      536      944     1280     1632     37937
+UDP steady 50k/s, round trip                  200000     5890     6239     8752    17222     57335
+TCP steady 100k/s, execution                  281930      472      904     1224     1504     16353
+TCP steady 100k/s, round trip                 200000     6819     7124     7766    20743     67591
+UDP steady 100k/s, execution                  281930      536      952     1264     3169    169166
+UDP steady 100k/s, round trip                 200000     5856     6194     9223    95742    748644
+TCP 50 every 1ms, execution                   281930      608      992     1400     1912      4328
+TCP 50 every 1ms, round trip                  200000   101837   178537   197457   208727    260587
+UDP 50 every 1ms, execution                   281930      704     1096     1480     1880      5273
+UDP 50 every 1ms, round trip                  200000    63769   108315   118251   122793    140811
+TCP 50 in one send, every 1ms, execution      281930     4856     5608     6456     7505     22393
+TCP 50 in one send, every 1ms, round trip     200000    14384    15755    17309    20244     45242
+TCP 500 in one send, every 5ms, execution     281930     6936     7848     8864     9840     19161
+TCP 500 in one send, every 5ms, round trip    200000    55436    80455    88186   132570    150099
+TCP 10 clients, 50 each, every 5ms, execution    282228    12360    43994    59650    71954     93804
+TCP 10 clients, 50 each, every 5ms, round trip    200000    65275   102501   126402   158669    184566
+
+=== run 4: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     5928     6160     6912    10569     55858
+UDP echo, no order book                       200000     4400     4624     5016     8432   1023658
+
+=== run 4: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930      528      848     1224     2176     50770
+TCP one at a time, round trip                 200000     6616     6872     8353    17112    372028
+UDP one at a time, execution                  281930      544      856     1160     1552     15793
+UDP one at a time, round trip                 200000     5696     5960     6664     9809     51146
+TCP steady 50k/s, execution                   281930      536      872     1257     3521     43817
+TCP steady 50k/s, round trip                  200000     6722     7078     9231    18890     60101
+UDP steady 50k/s, execution                   281930      552      880     1240     1592     30353
+UDP steady 50k/s, round trip                  200000     5855     6184     6803    19298     54700
+TCP steady 100k/s, execution                  281930      528      848     1184     1464     14185
+TCP steady 100k/s, round trip                 200000     6738     7057     9389    20534     58010
+UDP steady 100k/s, execution                  281930      544      872     1224     3688     19465
+UDP steady 100k/s, round trip                 200000     5860     6174     8511    18574     53573
+TCP 50 every 1ms, execution                   281930      600      976     1456     3801     19465
+TCP 50 every 1ms, round trip                  200000    97308   173787   194307   214779    396189
+UDP 50 every 1ms, execution                   281930      656     1056     1768     4080     64691
+UDP 50 every 1ms, round trip                  200000    63268   113129   123915   137794    170335
+TCP 50 in one send, every 1ms, execution      281930     4712     5457     6192     7304     21993
+TCP 50 in one send, every 1ms, round trip     200000    14228    15672    17578    19338     38809
+TCP 500 in one send, every 5ms, execution     281930     6768     7720     9184    11673     21233
+TCP 500 in one send, every 5ms, round trip    200000    54366    79543    87743   118252    135572
+TCP 10 clients, 50 each, every 5ms, execution    282228    11849    44449    57506    67370     79675
+TCP 10 clients, 50 each, every 5ms, round trip    200000    66285   101491   117818   144821    167117
+
+=== run 5: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     5896     6120     6752    10848     50866
+UDP echo, no order book                       200000     4456     4688     5104     9193   2850359
+
+=== run 5: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930      512      824     1169     1560    113947
+TCP one at a time, round trip                 200000     6576     6832     8144    11360    120124
+UDP one at a time, execution                  281930      561      864     1192     1568     14952
+UDP one at a time, round trip                 200000     5713     6000     6681    10464     57106
+TCP steady 50k/s, execution                   281930      520      872     1240     1600    387357
+TCP steady 50k/s, round trip                  200000     6749     7092    10059    21342    767704
+UDP steady 50k/s, execution                   281930      568      912     1248     1536     15264
+UDP steady 50k/s, round trip                  200000     5918     6247     6803    19377     54586
+TCP steady 100k/s, execution                  281930      512      833     1160     1432     46802
+TCP steady 100k/s, round trip                 200000     6748     7064     9969    20860     55564
+UDP steady 100k/s, execution                  281930      560      889     1224     1488     16985
+UDP steady 100k/s, round trip                 200000     5869     6184     9527    20930     51912
+TCP 50 every 1ms, execution                   281930      600      960     1353     1688     23817
+TCP 50 every 1ms, round trip                  200000    96760   168746   186496   193497    209107
+UDP 50 every 1ms, execution                   281930      672     1048     1432     1832     39833
+UDP 50 every 1ms, round trip                  200000    64134   108344   118088   121672    140786
+TCP 50 in one send, every 1ms, execution      281930     4592     5288     6104     6704     24529
+TCP 50 in one send, every 1ms, round trip     200000    13962    15231    16644    19245     37081
+TCP 500 in one send, every 5ms, execution     281930     6664     8280    10496    12697     22289
+TCP 500 in one send, every 5ms, round trip    200000    56374    81258    90075   126908    145060
+TCP 10 clients, 50 each, every 5ms, execution    282228    12361    44417    57482    69826    109859
+TCP 10 clients, 50 each, every 5ms, round trip    200000    66074   100523   120164   138787    193358

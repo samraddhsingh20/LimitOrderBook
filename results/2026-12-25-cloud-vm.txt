@@ -1,0 +1,437 @@
+date      2026-12-25T00:18Z
+commit    60606b68975771dec3a6012f387982e21e0cd261
+system    Linux 6.18.44-fc-v5705 x86_64
+cpu       Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cpus, hypervisor: KVM
+caches    L1d cache 192 KiB (4 instances)
+caches    L1i cache 128 KiB (4 instances)
+caches    L2 cache 8 MiB (4 instances)
+caches    L3 cache 260 MiB (1 instance)
+tcp       timestamps 1
+compiler  c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, -O3 -march=native
+
+=== run 1: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     7771     8700    18335    37766    276102
+UDP echo, no order book                       200000     4505     5169     9473    36200   3719083
+
+=== run 1: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930     1273     2180     3987    18787   3136436
+TCP one at a time, round trip                 200000     9320    10529    21506    39290   3413429
+UDP one at a time, execution                  281930     1310     1959     3362    31926    681774
+UDP one at a time, round trip                 200000     6548     7456    17658    46809   2054026
+TCP steady 50k/s, execution                   281930     1395     2261    12021    32646   5053402
+TCP steady 50k/s, round trip                  200000    10465    14641   418537  2485003   5578382
+UDP steady 50k/s, execution                   281930     1342     2076     4252    18483    753102
+UDP steady 50k/s, round trip                  200000     6584     7865    49975  1375322   2677078
+TCP steady 100k/s, execution                  281930     1307     1961    10050    26946   2512192
+TCP steady 100k/s, round trip                 200000    10599    16423   526593  2157392   3202063
+UDP steady 100k/s, execution                  281930     1349     2293     8746    28779   2494650
+UDP steady 100k/s, round trip                 200000     7043     9954   537964  2157849   2769859
+TCP 50 every 1ms, execution                   281930     2529     4802    14877    34481    261931
+TCP 50 every 1ms, round trip                  200000    95326   164155   224113   364968   1005311
+UDP 50 every 1ms, execution                   281930     4403     9411    14593    38761   1841509
+UDP 50 every 1ms, round trip                  200000    67226    97068   134275  1067038   3706450
+TCP 50 in one send, every 1ms, execution      281930     9126    13810    19025    36027    469884
+TCP 50 in one send, every 1ms, round trip     200000    36033    41445    49599    99706    785110
+TCP 500 in one send, every 5ms, execution     281930    10940    13609    20028    37500     62600
+TCP 500 in one send, every 5ms, round trip    200000    95853   138895   173486   233275    260635
+TCP 10 clients, 50 each, every 5ms, execution    282228    26651    65449   100529   156795    452144
+TCP 10 clients, 50 each, every 5ms, round trip    200000   101183   148036   204462   510007    569628
+
+=== run 1: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+clock overhead                                100000       26       27       27       33     45350
+new order, rests                              548958       53       68      115      213    277878
+new order, trades                              52710      173      306      425      560     17424
+cancel                                        398332       60       90      170      317     58391
+
+throughput 36.0 million commands/s, 27.8 ns each  (check 145784318)
+
+=== run 1: ring_vs_mutex
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+ring round trip                               500000      826      962     1109    12376    612805
+mutex round trip                              500000     2259    15166    26475    42095   2660175
+queue_throughput ring 100.7 mutex 4.8
+
+=== run 1: cache_misses, time and hardware counters
+burst 1000 none ns_per_command 2.4 checksum 52a174f3fe99a977 hw_counters unavailable: No such file or directory
+burst 1000 stl-malloc ns_per_command 99.6 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 stl-arena ns_per_command 67.7 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book-malloc ns_per_command 55.4 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book-plain-arena ns_per_command 42.7 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book ns_per_command 35.9 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 10000 none ns_per_command 2.5 checksum d22477c2e9aebebb hw_counters unavailable: No such file or directory
+burst 10000 stl-malloc ns_per_command 183.3 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 stl-arena ns_per_command 78.6 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book-malloc ns_per_command 39.0 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book-plain-arena ns_per_command 31.4 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book ns_per_command 35.7 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 30000 none ns_per_command 2.6 checksum 9d346b0fe0e8b2d3 hw_counters unavailable: No such file or directory
+burst 30000 stl-malloc ns_per_command 153.8 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 stl-arena ns_per_command 115.2 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book-malloc ns_per_command 73.6 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book-plain-arena ns_per_command 62.2 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book ns_per_command 64.3 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 100000 none ns_per_command 2.3 checksum 7b58acb7e2c5a8f6 hw_counters unavailable: No such file or directory
+burst 100000 stl-malloc ns_per_command 200.9 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 stl-arena ns_per_command 151.2 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book-malloc ns_per_command 105.2 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book-plain-arena ns_per_command 99.1 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book ns_per_command 106.3 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 300000 none ns_per_command 2.1 checksum 305ab0c3afc30249 hw_counters unavailable: No such file or directory
+burst 300000 stl-malloc ns_per_command 283.3 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 stl-arena ns_per_command 372.9 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book-malloc ns_per_command 128.5 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book-plain-arena ns_per_command 115.9 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book ns_per_command 113.8 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+
+=== run 2: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     7590     8523    18635    32588    581859
+UDP echo, no order book                       200000     4343     4897     8123    22481   1773579
+
+=== run 2: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930     1180     1855     2992    16511   2107668
+TCP one at a time, round trip                 200000    10151    12130    24654    43143   2281278
+UDP one at a time, execution                  281930     1072     1618     2326    12706    202399
+UDP one at a time, round trip                 200000     6592     7348    12741    28800    211000
+TCP steady 50k/s, execution                   281930     1293     2364    14453    40449   2392143
+TCP steady 50k/s, round trip                  200000    10105    12532   174649  2214829   3892357
+UDP steady 50k/s, execution                   281930     1337     2485     8808    38072   3065404
+UDP steady 50k/s, round trip                  200000     7581    12522   182716  2066662   3244415
+TCP steady 100k/s, execution                  281930     1232     1928     5988    28497   1015926
+TCP steady 100k/s, round trip                 200000     8984    14298    57039   460243   1044414
+UDP steady 100k/s, execution                  281930      382      983     3709    10311    281012
+UDP steady 100k/s, round trip                 200000     6351    12591    98368   815687   1686181
+TCP 50 every 1ms, execution                   281930     1203     2079    11592    26023    177484
+TCP 50 every 1ms, round trip                  200000   156626   266509   345882   640027   2329947
+UDP 50 every 1ms, execution                   281930     2865     4866    11182    17239   2883362
+UDP 50 every 1ms, round trip                  200000    70949   115533   234824  2987862   5034324
+TCP 50 in one send, every 1ms, execution      281930    13398    16056    21174    52324    232117
+TCP 50 in one send, every 1ms, round trip     200000    33822    41249   149963  1592254   1813977
+TCP 500 in one send, every 5ms, execution     281930    21429    28406    33176    37488    159616
+TCP 500 in one send, every 5ms, round trip    200000   156746   221449   268598   332419    371858
+TCP 10 clients, 50 each, every 5ms, execution    282228    39917    87038   112705   132595    171699
+TCP 10 clients, 50 each, every 5ms, round trip    200000   137905   189420   284669  2232368   2268930
+
+=== run 2: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+clock overhead                                100000       34       37       58      126     37674
+new order, rests                              548958       71       97      140      262     50053
+new order, trades                              52710      225      397      550      786     23067
+cancel                                        398332       82      137      214      371     28831
+
+throughput 22.2 million commands/s, 45.1 ns each  (check 145784318)
+
+=== run 2: ring_vs_mutex
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+ring round trip                               500000       73       77       90      120     31256
+mutex round trip                              500000     2166    10192    21175    36843   1568847
+queue_throughput ring 309.0 mutex 4.8
+
+=== run 2: cache_misses, time and hardware counters
+burst 1000 none ns_per_command 2.4 checksum 52a174f3fe99a977 hw_counters unavailable: No such file or directory
+burst 1000 stl-malloc ns_per_command 105.7 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 stl-arena ns_per_command 119.2 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book-malloc ns_per_command 37.7 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book-plain-arena ns_per_command 36.9 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book ns_per_command 44.1 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 10000 none ns_per_command 2.4 checksum d22477c2e9aebebb hw_counters unavailable: No such file or directory
+burst 10000 stl-malloc ns_per_command 113.6 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 stl-arena ns_per_command 141.2 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book-malloc ns_per_command 39.1 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book-plain-arena ns_per_command 34.3 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book ns_per_command 33.9 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 30000 none ns_per_command 2.4 checksum 9d346b0fe0e8b2d3 hw_counters unavailable: No such file or directory
+burst 30000 stl-malloc ns_per_command 151.7 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 stl-arena ns_per_command 144.2 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book-malloc ns_per_command 71.9 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book-plain-arena ns_per_command 60.5 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book ns_per_command 64.4 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 100000 none ns_per_command 2.2 checksum 7b58acb7e2c5a8f6 hw_counters unavailable: No such file or directory
+burst 100000 stl-malloc ns_per_command 184.3 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 stl-arena ns_per_command 189.6 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book-malloc ns_per_command 99.3 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book-plain-arena ns_per_command 84.5 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book ns_per_command 127.3 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 300000 none ns_per_command 2.4 checksum 305ab0c3afc30249 hw_counters unavailable: No such file or directory
+burst 300000 stl-malloc ns_per_command 406.7 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 stl-arena ns_per_command 200.9 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book-malloc ns_per_command 157.6 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book-plain-arena ns_per_command 148.7 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book ns_per_command 152.1 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+
+=== run 3: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     7200     8093    17536    44198   1786200
+UDP echo, no order book                       200000     4478     5015     8663    21485   2278761
+
+=== run 3: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930     1123     1729     2337    16928    640306
+TCP one at a time, round trip                 200000     4318     4732     9118    23481   5017566
+UDP one at a time, execution                  281930     1227     1891     3393    19965   2310031
+UDP one at a time, round trip                 200000     6391     7617    16337    40869   2935627
+TCP steady 50k/s, execution                   281930     1303     2046     6320    44669   3399907
+TCP steady 50k/s, round trip                  200000     9734    12521   153094  1485635   3441767
+UDP steady 50k/s, execution                   281930     1249     1936     4558    18863   2090914
+UDP steady 50k/s, round trip                  200000     6569     7790    56199  1175330   3152316
+TCP steady 100k/s, execution                  281930     1182     1895     6771    76086   2879071
+TCP steady 100k/s, round trip                 200000    13335    18410   296891  1594955   3112855
+UDP steady 100k/s, execution                  281930     1248     2235     6111    16389   1015300
+UDP steady 100k/s, round trip                 200000     6701     8382    29450   750424   2163364
+TCP 50 every 1ms, execution                   281930     1842     4203    18197    36932   1004201
+TCP 50 every 1ms, round trip                  200000   155143   248129   319643  2302768   3347959
+UDP 50 every 1ms, execution                   281930     2964     8564    31331   151006   3116040
+UDP 50 every 1ms, round trip                  200000    95457   137807   423683  2223027   3222546
+TCP 50 in one send, every 1ms, execution      281930    10741    18133    24619  1278574   2551189
+TCP 50 in one send, every 1ms, round trip     200000    40275    51521   113464  1804015   2590328
+TCP 500 in one send, every 5ms, execution     281930    14578    22685    36131   880776   1895270
+TCP 500 in one send, every 5ms, round trip    200000   121451   189752  1009940  3845119   3884208
+TCP 10 clients, 50 each, every 5ms, execution    282234    42036    88280   119475   146248    290447
+TCP 10 clients, 50 each, every 5ms, round trip    200000   123690   179379   361430   926089    974260
+
+=== run 3: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+clock overhead                                100000       27       34       39      131     28895
+new order, rests                              548958       52       69      125      242     43337
+new order, trades                              52710      178      318      457      644    173956
+cancel                                        398332       62      104      205      324     36216
+
+throughput 28.7 million commands/s, 34.8 ns each  (check 145784318)
+
+=== run 3: ring_vs_mutex
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+ring round trip                               500000       73       77       89      119     62478
+mutex round trip                              500000     2141    16118    26763    45186   4374904
+queue_throughput ring 74.1 mutex 4.4
+
+=== run 3: cache_misses, time and hardware counters
+burst 1000 none ns_per_command 4.8 checksum 52a174f3fe99a977 hw_counters unavailable: No such file or directory
+burst 1000 stl-malloc ns_per_command 110.3 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 stl-arena ns_per_command 76.7 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book-malloc ns_per_command 35.2 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book-plain-arena ns_per_command 25.8 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book ns_per_command 33.1 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 10000 none ns_per_command 2.1 checksum d22477c2e9aebebb hw_counters unavailable: No such file or directory
+burst 10000 stl-malloc ns_per_command 95.3 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 stl-arena ns_per_command 87.8 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book-malloc ns_per_command 38.9 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book-plain-arena ns_per_command 30.5 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book ns_per_command 35.9 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 30000 none ns_per_command 2.2 checksum 9d346b0fe0e8b2d3 hw_counters unavailable: No such file or directory
+burst 30000 stl-malloc ns_per_command 142.2 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 stl-arena ns_per_command 117.9 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book-malloc ns_per_command 60.2 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book-plain-arena ns_per_command 56.7 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book ns_per_command 66.5 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 100000 none ns_per_command 2.1 checksum 7b58acb7e2c5a8f6 hw_counters unavailable: No such file or directory
+burst 100000 stl-malloc ns_per_command 180.1 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 stl-arena ns_per_command 152.4 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book-malloc ns_per_command 108.1 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book-plain-arena ns_per_command 106.5 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book ns_per_command 114.7 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 300000 none ns_per_command 2.1 checksum 305ab0c3afc30249 hw_counters unavailable: No such file or directory
+burst 300000 stl-malloc ns_per_command 297.2 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 stl-arena ns_per_command 273.5 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book-malloc ns_per_command 207.0 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book-plain-arena ns_per_command 164.4 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book ns_per_command 145.9 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+
+=== run 4: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     7945     8960    21234    40856   3146724
+UDP echo, no order book                       200000     4264     4817     8629    27484   1259570
+
+=== run 4: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930     1145     1865     2894    15133   1221155
+TCP one at a time, round trip                 200000     9192    10471    20718    44350   8399384
+UDP one at a time, execution                  281930     1280     1804     2826    18155    652038
+UDP one at a time, round trip                 200000     6243     7111    16522    45474   2385151
+TCP steady 50k/s, execution                   281930     1261     2083     4278    12236    988484
+TCP steady 50k/s, round trip                  200000     9471    10971    30336   418823   1005585
+UDP steady 50k/s, execution                   281930     1403     2109     8928    26802   1680285
+UDP steady 50k/s, round trip                  200000     7025     9409   240766  1801019   2786985
+TCP steady 100k/s, execution                  281930     1202     1759     3787    19533   1295029
+TCP steady 100k/s, round trip                 200000    10613    16692    47830   518335   1363752
+UDP steady 100k/s, execution                  281930     1389     2531     7188    18982    582365
+UDP steady 100k/s, round trip                 200000     6909     8458    36452   504390   1840069
+TCP 50 every 1ms, execution                   281930     1769     3060    11650    39990   2352268
+TCP 50 every 1ms, round trip                  200000   113376   221618   325747  1516137   2419262
+UDP 50 every 1ms, execution                   281930     4541     7524    12640    28986    212487
+UDP 50 every 1ms, round trip                  200000    63344    96897   132873   811298   1602028
+TCP 50 in one send, every 1ms, execution      281930    10550    16137    30971   381548   1729560
+TCP 50 in one send, every 1ms, round trip     200000    32102    40897    80180  1554245   1754968
+TCP 500 in one send, every 5ms, execution     281930    11841    18250    26118    43444   1427137
+TCP 500 in one send, every 5ms, round trip    200000   109684   160503   224221  1758272   1804971
+TCP 10 clients, 50 each, every 5ms, execution    282228    42848    96813   125549   143347    168144
+TCP 10 clients, 50 each, every 5ms, round trip    200000   126686   186166   232999  2539911   2600794
+
+=== run 4: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+clock overhead                                100000       24       30       33      131     37485
+new order, rests                              548958       52       75      131      249     55632
+new order, trades                              52710      171      309      442      611     95684
+cancel                                        398332       65      134      214      323     50462
+
+throughput 27.0 million commands/s, 37.1 ns each  (check 145784318)
+
+=== run 4: ring_vs_mutex
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+ring round trip                               500000      859     1064     1316    12644   9455866
+mutex round trip                              500000     2285    12081    26990    46082   4306273
+queue_throughput ring 51.1 mutex 4.2
+
+=== run 4: cache_misses, time and hardware counters
+burst 1000 none ns_per_command 2.2 checksum 52a174f3fe99a977 hw_counters unavailable: No such file or directory
+burst 1000 stl-malloc ns_per_command 111.2 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 stl-arena ns_per_command 87.3 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book-malloc ns_per_command 37.5 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book-plain-arena ns_per_command 32.6 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book ns_per_command 38.3 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 10000 none ns_per_command 2.3 checksum d22477c2e9aebebb hw_counters unavailable: No such file or directory
+burst 10000 stl-malloc ns_per_command 109.4 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 stl-arena ns_per_command 86.9 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book-malloc ns_per_command 54.7 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book-plain-arena ns_per_command 41.1 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book ns_per_command 35.6 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 30000 none ns_per_command 2.4 checksum 9d346b0fe0e8b2d3 hw_counters unavailable: No such file or directory
+burst 30000 stl-malloc ns_per_command 154.9 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 stl-arena ns_per_command 120.1 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book-malloc ns_per_command 105.3 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book-plain-arena ns_per_command 67.7 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book ns_per_command 80.9 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 100000 none ns_per_command 2.0 checksum 7b58acb7e2c5a8f6 hw_counters unavailable: No such file or directory
+burst 100000 stl-malloc ns_per_command 247.1 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 stl-arena ns_per_command 157.9 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book-malloc ns_per_command 88.4 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book-plain-arena ns_per_command 96.5 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book ns_per_command 114.3 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 300000 none ns_per_command 2.2 checksum 305ab0c3afc30249 hw_counters unavailable: No such file or directory
+burst 300000 stl-malloc ns_per_command 289.9 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 stl-arena ns_per_command 384.3 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book-malloc ns_per_command 182.7 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book-plain-arena ns_per_command 109.5 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book ns_per_command 139.9 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+
+=== run 5: loopback_echo
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP echo, no order book                       200000     7687     9068    20214    49242   4219081
+UDP echo, no order book                       200000     4445     5030     8301    27794   3233596
+
+=== run 5: gateway_latency
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+TCP one at a time, execution                  281930     1233     2125     3225    15073    241201
+TCP one at a time, round trip                 200000     9803    10665    22746    34825   2589534
+UDP one at a time, execution                  281930     1302     2236     3484    18396   1078206
+UDP one at a time, round trip                 200000     7572     8612    20559    35865   2304058
+TCP steady 50k/s, execution                   281930     1388     2271     5896    24184   1770342
+TCP steady 50k/s, round trip                  200000    10383    15097   390332  1578611   2760769
+UDP steady 50k/s, execution                   281930     1370     2416     6328    24190   1946046
+UDP steady 50k/s, round trip                  200000     7496    10272   223853  1954008   2789735
+TCP steady 100k/s, execution                  281930     1302     2026     4509    30333    629316
+TCP steady 100k/s, round trip                 200000    12808    18518    61561  1247276   2001962
+UDP steady 100k/s, execution                  281930     1300     2075     4149    19934    429622
+UDP steady 100k/s, round trip                 200000     7139    10570   180091  3962830   5364187
+TCP 50 every 1ms, execution                   281930     1454     2439    12785    56190    770337
+TCP 50 every 1ms, round trip                  200000   146650   279704   338192   763541   1563453
+UDP 50 every 1ms, execution                   281930     2420     3920     7623    16009    407977
+UDP 50 every 1ms, round trip                  200000    73341   115470   134382   309789    527531
+TCP 50 in one send, every 1ms, execution      281930    18189    22762    30662   213096    705060
+TCP 50 in one send, every 1ms, round trip     200000    41538    48860   104367   737565   2171187
+TCP 500 in one send, every 5ms, execution     281930    13181    16970    22521    38125    110128
+TCP 500 in one send, every 5ms, round trip    200000   117735   174051   237987   402765    449635
+TCP 10 clients, 50 each, every 5ms, execution    282228    19370    59137   112086   317916   1754231
+TCP 10 clients, 50 each, every 5ms, round trip    200000   103555   175526   262641  4441637   4471568
+
+=== run 5: engine_latency
+resting orders 10000, measured commands 1000000
+
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+clock overhead                                100000       26       27       27       45     34944
+new order, rests                              548958       51       65       82      182     30319
+new order, trades                              52710      172      304      417      524     29929
+cancel                                        398332       60       83      120      217     37528
+
+throughput 30.0 million commands/s, 33.3 ns each  (check 145784318)
+
+=== run 5: ring_vs_mutex
+nanoseconds                                  samples      p50      p90      p99    p99.9       max
+ring round trip                               500000      836      957     1106    12361    228842
+mutex round trip                              500000     4474    16922    30318    48535   2936326
+queue_throughput ring 71.9 mutex 4.5
+
+=== run 5: cache_misses, time and hardware counters
+burst 1000 none ns_per_command 2.3 checksum 52a174f3fe99a977 hw_counters unavailable: No such file or directory
+burst 1000 stl-malloc ns_per_command 85.7 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 stl-arena ns_per_command 83.5 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book-malloc ns_per_command 37.2 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book-plain-arena ns_per_command 32.6 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 1000 book ns_per_command 35.4 checksum b204619497edb7e1 hw_counters unavailable: No such file or directory
+burst 10000 none ns_per_command 2.2 checksum d22477c2e9aebebb hw_counters unavailable: No such file or directory
+burst 10000 stl-malloc ns_per_command 110.1 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 stl-arena ns_per_command 89.7 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book-malloc ns_per_command 39.2 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book-plain-arena ns_per_command 26.7 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 10000 book ns_per_command 30.7 checksum 8256fe2f516ae91e hw_counters unavailable: No such file or directory
+burst 30000 none ns_per_command 2.0 checksum 9d346b0fe0e8b2d3 hw_counters unavailable: No such file or directory
+burst 30000 stl-malloc ns_per_command 145.5 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 stl-arena ns_per_command 115.1 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book-malloc ns_per_command 63.1 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book-plain-arena ns_per_command 54.9 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 30000 book ns_per_command 65.8 checksum 5243188d5274e00b hw_counters unavailable: No such file or directory
+burst 100000 none ns_per_command 2.1 checksum 7b58acb7e2c5a8f6 hw_counters unavailable: No such file or directory
+burst 100000 stl-malloc ns_per_command 202.1 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 stl-arena ns_per_command 151.1 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book-malloc ns_per_command 107.5 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book-plain-arena ns_per_command 109.0 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 100000 book ns_per_command 113.2 checksum 717b993776bf419f hw_counters unavailable: No such file or directory
+burst 300000 none ns_per_command 2.3 checksum 305ab0c3afc30249 hw_counters unavailable: No such file or directory
+burst 300000 stl-malloc ns_per_command 310.4 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 stl-arena ns_per_command 239.6 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book-malloc ns_per_command 159.7 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book-plain-arena ns_per_command 119.1 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+burst 300000 book ns_per_command 136.7 checksum 1354a3edd901d916 hw_counters unavailable: No such file or directory
+
+=== cache misses per command, SIMULATED by valgrind-3.22.0 Cachegrind
+simulated 1000 book L1 1.235 L2 0.377
+simulated 1000 book-malloc L1 2.110 L2 0.379
+simulated 1000 book-plain-arena L1 1.324 L2 0.377
+simulated 1000 none L1 0.375 L2 0.375
+simulated 1000 stl-arena L1 3.541 L2 0.377
+simulated 1000 stl-malloc L1 4.249 L2 0.377
+simulated 10000 book L1 1.895 L2 0.410
+simulated 10000 book-malloc L1 3.255 L2 0.538
+simulated 10000 book-plain-arena L1 2.527 L2 0.407
+simulated 10000 none L1 0.375 L2 0.375
+simulated 10000 stl-arena L1 5.494 L2 0.398
+simulated 10000 stl-malloc L1 5.977 L2 0.409
+simulated 30000 book L1 2.096 L2 0.707
+simulated 30000 book-malloc L1 3.599 L2 1.321
+simulated 30000 book-plain-arena L1 2.805 L2 0.712
+simulated 30000 none L1 0.375 L2 0.375
+simulated 30000 stl-arena L1 5.736 L2 1.520
+simulated 30000 stl-malloc L1 6.197 L2 1.889
+simulated 100000 book L1 2.286 L2 1.295
+simulated 100000 book-malloc L1 3.981 L2 2.583
+simulated 100000 book-plain-arena L1 3.030 L2 1.794
+simulated 100000 none L1 0.375 L2 0.375
+simulated 100000 stl-arena L1 5.736 L2 2.962
+simulated 100000 stl-malloc L1 6.268 L2 3.299
+simulated 300000 book L1 2.461 L2 1.725
+simulated 300000 book-malloc L1 4.428 L2 3.388
+simulated 300000 book-plain-arena L1 3.211 L2 2.390
+simulated 300000 none L1 0.375 L2 0.375
+simulated 300000 stl-arena L1 5.915 L2 3.566
+simulated 300000 stl-malloc L1 6.299 L2 3.861
